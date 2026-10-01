@@ -32,6 +32,7 @@ from codex_RAG import create_agent as make_rag  # noqa: E402
 from codex_normal import create_agent as make_normal  # noqa: E402
 
 logging.basicConfig(level=logging.WARNING)
+logger = logging.getLogger("graph.gradio_chat")
 
 
 def _make_provider():
@@ -69,8 +70,11 @@ def _load():
             graph.pagerank()
         except ValueError:
             pass
+    # the tools IPP node — bind the shared graph/encoder first so tool
+    # handlers resolve them live (same pattern as ui/server.py)
+    from general_tools.construct import bind_tools
+    bind_tools(graph, encoder)
     _shared_tools_node()
-    ensure_shared_tools()
     llm = _make_provider()
     agents = {
         # chat surface is READ-ONLY: file-write + graph-mutation tools disabled

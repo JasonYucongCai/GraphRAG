@@ -1,6 +1,6 @@
 # IPP_Social — the Multi Agent social layer (strict IPP v0.2.8)
 
-One platform, one shared GraphContext 𝒢, 45 IPP nodes: the LLM, the
+One platform, one shared GraphContext 𝒢, 44 IPP nodes: the LLM, the
 `social_activity` node (Agent Cards, 3 properties, goals/tasks, chat
 board, event bus, four A2A modes), the **`database` node** (the note
 store as an IPP component — 6 channels: project, nodes, edges, graph,
@@ -96,6 +96,9 @@ ManyAgents/
   `chat_stream` channels (exact logical-type matching) — and
   `SwarmManager.start` refuses agents outside that resolved set
   (Axiom X5 conformance).
+- **Construction gate**: all 44 registered nodes must pass the 17 IPP v0.2.8
+  invariants before `build_platform()` returns; every agent engine receives
+  the constructed social node for its social tools.
 - **Everything through guardrail envelopes**: portal → social (goals,
   tasks, board posts), portal → agent engines (`chat_stream` with a
   live `context["on_event"]` pushing each thinking/tool/message step to

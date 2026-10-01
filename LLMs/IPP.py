@@ -35,20 +35,25 @@ _PROVIDER = None
 
 
 def _default_provider():
-    """Live DeepSeek if the key works, else the deterministic MockProvider.
+    """Selected live provider if the key works, else the deterministic MockProvider.
     Result is cached so the live-ping happens at most once per process."""
     global _PROVIDER
     if _PROVIDER is not None:
         return _PROVIDER
+    from general_tools.config import Config
     from LLMs.deepseek import DeepSeekProvider, MockProvider
+    from LLMs.deepseek.provider import OpenAIProvider
+    if Config.LLM_PROVIDER not in ("deepseek", "openai") or Config.LLM_PROTOCOL != "chat_completions":
+        raise ValueError("Unsupported LLM provider or protocol in LLMs/.env")
+    provider_class = OpenAIProvider if Config.LLM_PROVIDER == "openai" else DeepSeekProvider
     try:
-        p = DeepSeekProvider()
+        p = provider_class()
         p.chat([{"role": "user", "content": "ping"}], max_tokens=4)
-        logger.info("LLM node: deepseek:%s (live)", p.model)
+        logger.info("LLM node: %s (live)", p.name)
         _PROVIDER = p
         return p
     except Exception as exc:  # noqa: BLE001
-        logger.warning("LLM node: DeepSeek unavailable (%s) → MockProvider", exc)
+        logger.warning("LLM node: %s unavailable (%s) → MockProvider", Config.LLM_PROVIDER, exc)
         _PROVIDER = MockProvider()
         return _PROVIDER
 

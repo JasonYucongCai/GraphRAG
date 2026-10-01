@@ -2,7 +2,7 @@
   "$schema": "https://ipp-spec.org/v0.2.8/schema.json",
   "ipp_version": "0.2.8",
   "node_id": "social",
-  "description": "Social — the unified Multi Agent social layer IPP node. 11 channels: card (agent registration/discovery/comment), profile (3-property profile), tasks (shared goal/task folders), chat_board (global chat with addressing), events (streaming event bus), a2a (4 formal A2A modes), discover (portal: agents/goals/status), command (portal: goal/task/instruct/board), monitor (live swarm activity stream), swarm (start/stop team), settings (platform config). Every operation flows through the guardrail envelope (ι_pre → π → Ω → ι_post → ρ → τ*) with hash-chained audits.",
+  "description": "Social — the unified Multi Agent social layer IPP node. 13 channels: card (agent registration/discovery/comment), profile (3-property profile), tasks (shared goal/task folders), history (per-goal chat/change memory — history/goal.json), memory (per-agent persistent memory — memory/<agent>/memory.json), chat_board (global chat with addressing), events (streaming event bus), a2a (4 formal A2A modes), discover (portal: agents/goals/status), command (portal: goal/task/instruct/board), monitor (live swarm activity stream), swarm (start/stop team), settings (platform config). Every operation flows through the guardrail envelope (ι_pre → π → Ω → ι_post → ρ → τ*) with hash-chained audits.",
   "channels": [
     {
       "channel_id": "card",
@@ -33,6 +33,26 @@
         "output": { "logical_type": "TaskResult", "description": "{ok, goal|task|goals|tasks}", "schema": null }
       },
       "ipp_executor": { "integrity": { "checksum_algorithm": "sha256", "signature_required": false, "verification_endpoint": null, "payload_validation_schema": { "type": "object", "required": ["op"] } }, "policy": { "max_cost_per_call_usd": 0, "max_latency_ms": 30000, "rate_limit_rps": 0, "security_clearance": "social", "retry_policy": { "max_retries": 0, "backoff_strategy": "constant" } }, "provenance": { "audit_level": "full", "log_endpoint": "graph_data/logs/IPP/social.tasks.jsonl", "chain_of_custody": true }, "error_handling": { "fallback_nodes": [], "circuit_breaker": { "failure_threshold": 5, "recovery_timeout_ms": 30000 }, "escalation_policy": { "max_escalation_depth": 1, "escalation_delay_ms": 1000 } }, "edge_capabilities": { "upstream_compatible": [], "downstream_compatible": [], "routing_modes": ["unicast"], "constraint_envelope": { "max_parallel_edges": 8, "acknowledgment": "optional", "backpressure_modes": ["block", "buffer"], "resolution_policy": "constructor_resolved" } } }
+    },
+    {
+      "channel_id": "history",
+      "handler": "IPP_Social.IPP_object:make_history_handler",
+      "ipp_object": {
+        "input": { "logical_type": "SocialOp", "description": "{op: append|read|events|agent|excerpt|clear, goal_id, kind?, agent_id?, task_id?, text?} — per-goal chat/change memory (history/goal.json)", "schema": { "type": "object", "required": ["op", "goal_id"], "properties": { "op": { "enum": ["append", "read", "events", "agent", "excerpt", "clear"] }, "goal_id": { "type": "string" }, "kind": { "type": "string" }, "agent_id": { "type": "string" }, "task_id": { "type": "string" }, "text": { "type": "string" }, "limit": { "type": "integer" } } } },
+        "process": { "description": "Per-goal history: append events (task lifecycle, messages, instructions) and read the memory + prompt excerpts. Resolves history from bindings.", "kind": "deterministic" },
+        "output": { "logical_type": "HistoryResult", "description": "{ok, goal_id, events|memory|excerpt}", "schema": null }
+      },
+      "ipp_executor": { "integrity": { "checksum_algorithm": "sha256", "signature_required": false, "verification_endpoint": null, "payload_validation_schema": { "type": "object", "required": ["op", "goal_id"] } }, "policy": { "max_cost_per_call_usd": 0, "max_latency_ms": 30000, "rate_limit_rps": 0, "security_clearance": "social", "retry_policy": { "max_retries": 0, "backoff_strategy": "constant" } }, "provenance": { "audit_level": "full", "log_endpoint": "graph_data/logs/IPP/social.history.jsonl", "chain_of_custody": true }, "error_handling": { "fallback_nodes": [], "circuit_breaker": { "failure_threshold": 5, "recovery_timeout_ms": 30000 }, "escalation_policy": { "max_escalation_depth": 1, "escalation_delay_ms": 1000 } }, "edge_capabilities": { "upstream_compatible": [], "downstream_compatible": [], "routing_modes": ["unicast"], "constraint_envelope": { "max_parallel_edges": 8, "acknowledgment": "optional", "backpressure_modes": ["block", "buffer"], "resolution_policy": "constructor_resolved" } } }
+    },
+    {
+      "channel_id": "memory",
+      "handler": "IPP_Social.IPP_object:make_memory_handler",
+      "ipp_object": {
+        "input": { "logical_type": "SocialOp", "description": "{op: append|read|excerpt|pull|push|sync_status|delete, agent_id, goal_id?, kind?, task_id?, text?} — per-agent memory: goal-scoped (goals/<goal_id>/history/memory/<agent>/memory.json) + global (memory/<agent>/memory.json), mirrored into ManyAgents/<agent>/chat_history/", "schema": { "type": "object", "required": ["op", "agent_id"], "properties": { "op": { "enum": ["append", "read", "excerpt", "pull", "push", "sync_status", "delete"] }, "agent_id": { "type": "string" }, "goal_id": { "type": "string" }, "kind": { "type": "string" }, "task_id": { "type": "string" }, "text": { "type": "string" }, "limit": { "type": "integer" } } } },
+        "process": { "description": "Per-agent memory: append entries (messages, received, instructions, task lifecycle, replies) into the GOAL-scoped file (or the global file when no goal_id) with a live mirror into the agent's own chat_history folder; pull/push keep agent folders and the social database in sync. Resolves goal_memory from bindings.", "kind": "deterministic" },
+        "output": { "logical_type": "MemoryResult", "description": "{ok, agent_id, entries|memory|excerpt|copied|merged}", "schema": null }
+      },
+      "ipp_executor": { "integrity": { "checksum_algorithm": "sha256", "signature_required": false, "verification_endpoint": null, "payload_validation_schema": { "type": "object", "required": ["op", "agent_id"] } }, "policy": { "max_cost_per_call_usd": 0, "max_latency_ms": 30000, "rate_limit_rps": 0, "security_clearance": "social", "retry_policy": { "max_retries": 0, "backoff_strategy": "constant" } }, "provenance": { "audit_level": "full", "log_endpoint": "graph_data/logs/IPP/social.memory.jsonl", "chain_of_custody": true }, "error_handling": { "fallback_nodes": [], "circuit_breaker": { "failure_threshold": 5, "recovery_timeout_ms": 30000 }, "escalation_policy": { "max_escalation_depth": 1, "escalation_delay_ms": 1000 } }, "edge_capabilities": { "upstream_compatible": [], "downstream_compatible": [], "routing_modes": ["unicast"], "constraint_envelope": { "max_parallel_edges": 8, "acknowledgment": "optional", "backpressure_modes": ["block", "buffer"], "resolution_policy": "constructor_resolved" } } }
     },
     {
       "channel_id": "chat_board",
@@ -98,7 +118,7 @@
       "channel_id": "swarm",
       "handler": "IPP_Social.IPP_object:make_swarm_handler",
       "ipp_object": {
-        "input": { "logical_type": "SwarmCommand", "description": "{op: start|stop|status|addresses}", "schema": { "type": "object", "required": ["op"], "properties": { "op": { "enum": ["start", "stop", "status", "addresses"] }, "goal": { "type": "string" }, "instructions": { "type": "string" }, "goal_id": { "type": "string" }, "agent_ids": { "type": "array", "items": { "type": "string" } } } } },
+        "input": { "logical_type": "SwarmCommand", "description": "{op: start|stop|status|addresses|templates|template_get|template_save|template_delete, template_id?, template?}", "schema": { "type": "object", "required": ["op"], "properties": { "op": { "enum": ["start", "stop", "status", "addresses", "templates", "template_get", "template_save", "template_delete"] }, "goal": { "type": "string" }, "instructions": { "type": "string" }, "goal_id": { "type": "string" }, "agent_ids": { "type": "array", "items": { "type": "string" } }, "template_id": { "type": "string" }, "template": { "type": "object" } } } },
         "process": { "description": "Start/stop concurrent agent team. Resolves swarm from bindings.", "kind": "agent" },
         "output": { "logical_type": "SwarmResult", "description": "{ok, goal_id, agents, status}", "schema": null }
       },

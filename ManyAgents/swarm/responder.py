@@ -194,7 +194,11 @@ class SocialResponder:
         rt = self.swarm.runtimes.get(agent_id)
         if rt is None:
             return
-        rt.enqueue({"task_id": None, "goal_id": None, "text": instruction,
+        # goal-scoped conversation: carry the goal_id from the message into
+        # the reply task so the reply is recorded in the goal's memory
+        rt.enqueue({"task_id": None,
+                    "goal_id": note.get("goal_id") or None,
+                    "text": instruction,
                     "reply": True, "reply_to": author})
         rt.start()
         self.swarm.bus.emit("agent_reply_enqueued", agent_id,

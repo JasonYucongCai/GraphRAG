@@ -186,5 +186,10 @@ Use the social_* tools to collaborate:
 - social_create_goal / social_create_task / social_update_task /
   social_get_task / social_goals: the shared goal folders — collaborate
   on tasks toward the goal (every task is a Markdown file with a VCL).
+- social_memory_read: read YOUR OWN memory. With goal_id you get your
+  memory of that goal; without it, your cross-goal long-term memory.
+- social_memory_write: write a note into your own memory (it is stored
+  in the goal's folder AND mirrored into your agent definition folder's
+  chat_history/ so it survives standalone activations).
 Be sociable: introduce yourself, answer your peers, and report progress
 back to the team on the chat board."""

@@ -1,0 +1,327 @@
+
+==========================================================================================
+### Donlagic_2025_Periods_Schoen_CY3.txt  (2446 lines)
+--- HEAD (62) ---
+NUMERICAL CALCULATION OF PERIODS ON
+SCHOENΓÇÖS CLASS OF CALABIΓÇôYAU THREEFOLDS
+AZUR DONLAGI┬┤C
+Abstract.Through classical modularity conjectures, the period integrals of a holomorphic
+3-form on a rigid CalabiΓÇôYau threefold are interesting from the perspective of number theory.
+Although the (approximate) values of these integrals would be very useful for studying such
+relations, they are difficult to calculate and generally not known outside of the rare cases in
+which we can express them exactly. In this paper, we present an efficient numerical method to
+compute such periods on a wide class of CalabiΓÇôYau threefolds constructed by small resolutions
+of fiber products of elliptic surfaces overP 1, introduced by C. Schoen in his 1988 paper. Many
+example results are given, which can easily be calculated with arbitrary precision. We provide
+tables in which each result is written to a precision of 30 decimal places and then compared to
+integrals of the appropriate modular form, to confirm accuracy.
+Contents
+1. Introduction and Notation 1
+2. SchoenΓÇÖs Construction and the Problem Statement 3
+3. PicardΓÇôFuchs Equations and the Partial Periods 6
+4. An Illustrative Example of the Computation 10
+5. Determining theZ-Module of Periods 15
+6. Computing the Vanishing Cycles 19
+7. Final Results 24
+7.1. Type I 25
+7.2. Type II 27
+7.3. Type III 29
+References 31
+1.Introduction and Notation
+Given a CalabiΓÇôYau threefoldXoverCwith a fixed nowhere-zero holomorphic 3-form╧ë
+(which is unique up to multiplication by a scalar, by the definition ofX), we consider the
+periodsof╧ëonX. These are the complex numbers in the image of the map
+I: H 3(X,Z)ΓåÆC
+defined by integration of╧ëover 3-cycles. Such values are interesting from the point of view of
+arithmetic (ifXis defined overQ, they can be related to periods of certain modular forms; for
+examples, see [BKSZ], [Chm21], [CvS19], [Hof13]), however they are usually difficult to compute
+explicitly. In particular, naive numerical calculations fail to converge quickly. For some cases in
+which it has been done, see [LPV24] (especially┬º1.2 there), [Srt19] and [RS20].
+In his paper [Sch88], C. Schoen constructed a ΓÇ£large, yet quite tractableΓÇ¥ class of CalabiΓÇôYau
+threefolds. The goal of this paper is to describe a numerical method for computing the group of
+periods on a given threefold in SchoenΓÇÖs class and to give many explicit examples. For singular
+models of these threefolds, such a procedure has independently and simultaneously been out-
+lined in [PP25]. The main advantage of our method is that, in addition to the singular models, it
+allows for treatment of their ΓÇ£small resolutionsΓÇ¥ (the ultimate result of SchoenΓÇÖs construction;
+see below), as well as similarly-constructed non-CalabiΓÇôYau threefolds. Another advantage is
+our explicit construction of 3-cycles which paints a clear geometric picture. The algorithm splits
+into two steps, which we now explain along with the structure of the paper:
+1
+arXiv:2504.09383v3  [math.AG]  6 Jul 2026
+
+2
+SchoenΓÇÖs construction rests on small resolutions bXof a fiber productXof two elliptic surfaces
+E#1, E#2 overP 1 with semistable singular fibers. We review the details of this construction in
+Section 2 and select three ΓÇ£typesΓÇ¥ (Type I, II, III) of examples of such threefolds on which we
+illustrate our computation method. Our object of interest in later sections is thus in particular
+a fibrationXΓåÆP 1 (with section) with generic fiber a product of two elliptic curves.
+Let ╬ú be the finite set of points inP 1 with singular fibers inX. In Section 3, we explain the
+first step of the computation: to produce integrals of╧ëover 3-chains inXwhich (imprecisely,
+but intuitively) lie above a path inP 1 \╬ú. Given such a path╬│, we may think of these 3-chains
+simply as continuous families, indexed byzΓêê╬│, of 2-cycles inX z. As we will see, we may even
+assume that each such 2-cycle is a product of two loops (one in each of the two elliptic curves).
+We refer to these integrals as ourpartial periods(see Definition 3.4).
+Avoiding the slow convergence of the naive approximation of these partial periods, we show
+in Example 3.6 how to calculate them by solving differential equations (by implementing the
+ΓÇ£Frobenius algorithmΓÇ¥; see Theorem 3.11) coming from the GaussΓÇôManin connection. As this
+--- TAIL (42) ---
+[FK890] R. Fricke and F. Klein,Vorlesungen ┬¿ uber die Theorie der elliptischen Modulfunctionen, Teubner,
+Leipzig, 1890.
+[Grf68] P. Griffiths,On the periods of integrals on algebraic manifolds, Rice Univ. Studies54(1968), 21-38.
+[Grf70] P. Griffiths,Periods of integrals on algebraic manifolds: Summary of main results and discussion of
+open problems, Bull. Amer. Math. Soc.76(1970), 228ΓÇô296
+[Har77] R. Hartshorne,Algebraic Geometry(Springer, 1977).
+[Her91] S. Herfurtner,Elliptic surfaces with four singular fibres, Mathematische Annalen, vol.291(1991),
+319ΓÇô342
+[Hof13] J. Hofmann,Monodromy calculations for some differential equations.Thesis, Johannes Gutenberg-
+Universit┬¿ at Mainz, Mainz, 2013.
+[Hus04] D. Husem┬¿ uller,Elliptic Curves, 2nd ed. (Springer, 2004).
+[Inc27] E. L. Ince,Ordinary Differential Equations, Longmans, London, 1927.
+[KO68] N. Katz, T. Oda,On the differentiation of De Rham cohomology classes with respect to parameters,
+J. Math. Kyoto Univ.8-2(1968), 199-213
+[LLL82] A.K. Lenstra, H.W. Lenstra, L. Lovasz,Factoring Polynomials with Rational Coefficients, Math.
+Ann., Vol.261(1982), 515-534
+[LMFDB] The LMFDB Collaboration,The L-functions and Modular Forms Database,http://www.lmfdb.org,
+2021, [Online; accessed 15 January 2021]
+[LPV24] P. Lairez, E. Pichon-Pharabod, P. Vanhove,Effective homology and periods of complex projective
+hypersurfaces, Math. Comp.93(2024), no. 350, 2985-3025
+[Maple] Maple 2022, 2023. Maplesoft, a division of Waterloo Maple Inc., Waterloo, Ontario.
+[Mey05] C. Meyer,Modular CalabiΓÇôYau Threefolds, Fields Institute Monographs Vol.22(AMS 2005)
+[Mez16] M. Mezzarobba,Rigorous Multiple-Precision Evaluation of D-Finite Functions in SageMath. Extended
+abstract for a talk presented at the 5th International Congress on Mathematical Software (ICMS 2016),
+Berlin, Germany, available at:https://hal.science/hal-01342769
+[Mil21] L. Milla,A detailed proof of the Chudnovsky formula with means of basic complex analysis, preprint
+(2021) at arXiv:1809.00533v6
+[Mir89] R. Miranda,The basic theory of elliptic surfaces. Dottorato di Ricerca in Matematica. ETS Editrice,
+Pisa, 1989
+[PP25] E. Pichon-Pharabod,Periods of fibre products of elliptic surfaces and the Gamma conjecture, preprint
+(2025) at arXiv:2505.07685v1
+[PS08] C.A.M. Peters, J.H.M. Steenbrink,Mixed Hodge Structures, A Series of Mod. Sur. in Math.52
+(Springer, 2008)
+[RS20] H. Ruddat, B. Siebert,Period integrals from wall structures via tropical cycles, canonical coordinates
+in mirror symmetry and analyticity of toric degenerations. Publ. Math. IHES.132(2020), 1ΓÇô82
+[Sch88] C. Schoen,On fiber products of rational elliptic surfaces with section, Mathematische Zeitschrift, vol.
+197(1988), 177ΓÇô199
+[Srt19] E. C. Sert┬¿ oz,Computing periods of hypersurfaces, Math. Comp.88(2019), no. 320, 2987-3022
+[Sho81] V. V. Shokurov,The study of the homology of Kuga varieties, Math. USSR-Izv.16:2 (1981), 399ΓÇô418
+[Stt04] M. Sch┬¿ utt,New examples of modular rigid CalabiΓÇôYau threefolds, Collect. Math.55.2 (2004), 219-228
+[Voi02] C. Voisin (translated by L. Schneps),Hodge Theory and Complex Algebraic Geometry I, Cambridge
+Stud. in Adv. Math.76(2002)
+
+==========================================================================================
+### Arguz_Prince_2018_Schoen_CY3_Real_Lagrangian.txt  (277 lines)
+--- HEAD (62) ---
+arXiv:1807.10172v3  [math.GT]  15 Apr 2021
+COHOMOLOGY OF THE FIXED POINT LOCUS OF AN
+ANTI-SYMPLECTIC INVOLUTION ON SCHOENΓÇÖS CALABIΓÇôYAU
+H ┬¿ULYA ARG┬¿UZ AND THOMAS PRINCE
+Abstract. We study the topology of a real Lagrangian in SchoenΓÇÖs CalabiΓÇôYau th reefold
+X and compute its mod 2 cohomology using two methods; ∩¼ürst via a conc rete MayerΓÇô
+Vietoris calculation, then by an exact sequence relating the mod 2 co homology of the real
+Lagrangian to the cohomology of X. We conclude that these two methods agree. This in
+particular corrects a previous computation made by Casta╦£ no-Be rnardΓÇôMatessi.
+1. Introduction
+SchoenΓÇÖs CalabiΓÇôYau threefoldX [13] is the ∩¼übred product of two rational elliptic surfaces
+over P1, and is of particular interest from the point of view of the Strominge rΓÇôYauΓÇôZaslow
+conjecture in mirror symmetry [8,9]. Kovalev has described a Lagra ngian 3-torus ∩¼übration
+on X [11], which has further been studied by Gross in [8, ┬º4] from the perspective of toric
+degenerations of CalabiΓÇôYau toric complete intersections. In part icular, Gross describes a
+singular torus ∩¼übration on X using constructions given in [7].
+Later on, Casta╦£ no-BernardΓÇôMatessiΓÇôSolomon studied anti-symplectic involutions on the
+total space of such torus ∩¼übrations in [4]. The ∩¼üxed point set of suc h involutions are real
+Lagrangians. As these Lagrangians provide an algebro-geometric path to open Gromov-
+Witten invariants and the Fukaya category [6], understanding their topology attracts sig-
+ni∩¼ücant interest from both symplectic and algebraic geometers. Th e mod 2 cohomology of
+real Lagrangians is particularly widely studied in the literature due to its deep connections
+to real enumerative algebraic geometry [3, 10, 12].
+For the case of the real Lagrangian in SchoenΓÇÖs CalabiΓÇôYau X, Casta╦£ no-BernardΓÇôMatessi
+outline the computation of the cohomology of a real Lagrangian in [5, ┬º4.2] via an argument
+based on the MayerΓÇôVietoris theorem. Here we ∩¼ürst detail this May er-Vietoris computa-
+tion by further investigating the topology of the torus ∩¼übration on SchoenΓÇÖs CalabiΓÇôYau
+threefold, noting that our result di∩¼Çers slightly from the one obtain ed in [5] (in which
+H 1(╬ú , Z2) Γê╝
+= Z34
+2 ). We explain this discrepancy below, and give a detailed account of th e
+MayerΓÇôVietoris calculation outlined in [5]. Our main result is the following :
+Theorem 1. The mod 2 cohomology groups of the real Lagrangian ╬ú Γèé X are given by
+H 0(╬ú , Z2) = H 3(╬ú , Z2) Γê╝= Z2, and H 1(╬ú , Z2) = H 1(╬ú , Z2) Γê╝= Z36
+2 .
+Date: April 19, 2021.
+1
+
+2 H ┬¿ULYA ARG┬¿UZ AND THOMAS PRINCE
+We provide an alternative proof to this result using techniques deve loped in [2], where
+we give a general framework to compute the mod 2 cohomology grou ps of real Lagrangians
+in a CalabiΓÇôYau X, and its mirror ╦ÿX, which admit (singular) torus ∩¼übrations
+f : X ΓåÆ B, and ╦ÿf : ╦ÿX ΓåÆ B
+over a Z2 homology sphere B. We let ╬╣ denote the anti-symplectic involution on X sending
+x ΓåªΓåÆ ΓêÆx in each ∩¼übre. Our main result in [2] involves the comparison of the follo wing
+maps:
+(1) The map Sq : D ΓåªΓåÆD2, where D Γêê H 1(B, R1 ╦ÿfΓïåZ2).
+(2) The map ╬▓ : H 1(B, R2fΓïåZ2) ΓåÆ H 2(B, R1fΓïåZ2); the connecting homomorphism in-
+troduced by Casta╦£ no-BernardΓÇôMatessi in [5] associated to the short exact sequence
+0 ΓåÆ R1fΓïåZ2 Γèò Z2
+2 ΓåÆ ╧ÇΓïåZ2 ΓåÆ R2fΓïåZ2 ΓåÆ 0,
+where ╧Ç denotes the restriction of f to the ∩¼üxed locus LR of ╬╣.
+We prove in [2, Theorem 1 .1] that the linear maps ╬▓ and Sq coincide. Applying this result
+to the case of SchoenΓÇÖs CalabiΓÇôYau, we verify Theorem 1. This result also provides the
+∩¼ürst instance of a real Lagrangian in CalabiΓÇôYau with Picard number g reater than one
+which provides positive evidence for Conjecture 1 .3 in [1], stating that the cohomology of
+real Lagrangians in CalabiΓÇôYau toric hypersurfaces are 2-primary .
+Acknowledgements. TP was supported by a Fellowship by Examination at Magdalen
+College, Oxford and HA was supported by the Fondation Math┬┤ ematiques Jacques Hadamard.
+2. A Real Lagrangian in SchoenΓÇÖs CalabiΓÇôYau
+Take an elliptically ∩¼übred K3 surface over P1, with 24 singular ∩¼übres of Kodaira type
+I1. Let ╬│ be a simple closed curve bounding a disk D2 containing the image of 12 singular
+--- TAIL (42) ---
+2(H 4(E2, Z2)) Γê╝= Z2. That is, the rank of Sq is
+equal to 2 and, by [2, Theorem 1 .1], the rank of ╬▓ is also equal to 2. In particular, we
+can conclude from (2.3) that H 1(B, ╧âΓïåZ2) has dimension 19 + (19 ΓêÆ 2) = 36. Hence, from
+the Leray spectral sequence for ╧â, we have that H 1(B, ╧âΓïåZ2) Γê╝
+= H 1(╬ú , Z2) Γê╝= Z36
+2 , verifying
+Theorem 1.
+
+6 H ┬¿ULYA ARG┬¿UZ AND THOMAS PRINCE
+References
+[1] H┬¿ ulya Arg┬¿ uz and Thomas Prince. On the cohomology groups of r eal Lagrangians in CalabiΓÇôYau
+threefolds. arXiv preprint arXiv:2002.03957 , 2020.
+[2] H┬¿ ulya Arg┬¿ uz and Thomas Prince. Real Lagrangians in CalabiΓÇôYauthreefolds. Proc. Lond. Math. Soc.,
+121(2):293ΓÇô317, 2020.
+[3] Fr┬┤ ed┬┤ eric Bihan. Asymptotic behaviour of betti numbers of real algebraic surfaces. Commentarii Math-
+ematici Helvetici , 78(2):227ΓÇô244, 2003.
+[4] Ricardo Casta╦£ no Bernard, Diego Matessi, and Jake P. Solomon. Symmetries of Lagrangian ∩¼übrations.
+Adv. Math., 225(3):1341ΓÇô1386, 2010.
+[5] Ricardo Casta╦£ no-Bernard and Diego Matessi. The ∩¼üxed point se t of anti-symplectic involutions of
+Lagrangian ∩¼übrations. Rend. Semin. Mat. Univ. Politec. Torino , 68(3):235ΓÇô250, 2010.
+[6] Kenji Fukaya, Yong-Geun Oh, Hiroshi Ohta, and Kaoru Ono. An tisymplectic involution and Floer
+cohomology. Geom. Topol., 21(1):1ΓÇô106, 2017.
+[7] Mark Gross. Topological mirror symmetry. Invent. Math. , 144(1):75ΓÇô137, 2001.
+[8] Mark Gross. Toric degenerations and Batyrev-Borisov duality. Math. Ann. , 333(3):645ΓÇô688, 2005.
+[9] Shinobu Hosono, Masa-Hiko Saito, and Jan Stienstra. On Mirror S ymmetry Conjecture for SchoenΓÇÖs
+CalabiΓÇôYau 3 folds. arXiv preprint alg-geom/9709027 , 1997.
+[10] Ilia Itenberg. Topology of Real Algebraic T-surfaces . Revista Matem┬┤ atica de la Universidad Com-
+plutense de Madrid., 1997.
+[11] Alexei Kovalev. A special Lagrangian ∩¼übration of smooth compa ct CalabiΓÇôYau 3-fold. University
+Lecture, 2003.
+[12] Arthur Renaudineau and Kristin Shaw. Bounding the Betti numb ers of real hypersurfaces near the
+tropical limit. arXiv preprint arXiv:1805.02030 , 2018.
+[13] Chad Schoen. On ∩¼über products of rational elliptic surfaces wit h section. Math. Z. , 197(2):177ΓÇô199,
+1988.
+Labaratoure de Math ┬┤
+ematiques de Versailles, Universit ┬┤
+e de Versailles Saint-Quentin-
+en-Yvelines, Versailles, 78000, France
+Email address : nuromur-hulya.arguz@uvsq.fr
+Mathematical Institute, University of Oxford, Woodstock R oad, Oxford, OX 2 6 GG,
+UK
+Email address : thomas.prince@magd.ox.ac.uk
+
+==========================================================================================
+### Cynk_KocelCynk_2025_Fibrations_Double_Octics.txt  (743 lines)
+--- HEAD (62) ---
+arXiv:2504.10759v1  [math.AG]  14 Apr 2025
+ELLIPTIC AND K3 FIBRATIONS ON DOUBLE OCTIC CALABI-YAU
+THREEFOLDS
+S LA WOMIR CYNK AND BEATA KOCELΓÇôCYNK
+Abstract. We study fibrations by elliptic curves and K3 surfaces of double octic Calabi-
+Yau threefolds determined by singular lines and points of multiplicity at least 4 of the
+defining octic arrangement. As a consequence we conclude that every double octic admits
+many elliptic and K3 fibrations. We apply descriptions of some K3 fibrations to construct
+a birational map between elements of two families of double octics.
+Introduction
+In this note we study fibrations on double octic Calabi-Yau threefolds, by a Calabi-Yau
+threefold we mean a smooth, complex, projective manifold X with trivial canonical line
+bundle ╧ëX Γê╝= OX and vanishing first cohomology of the structure sheaf H 1(OX) = 0. A
+double octic is a Calabi-Yau threefold which is a resolution of singularities of a double
+covering of the projective space P3 branched along a union of eight planes (satisfying some
+mild assumptions).
+Double octics form a relatively small but very suitable for explicit studies family of Calabi-
+Yau threefolds. They provide a rich source of examples of Calabi-Yau threefilds with special
+properties including: Calabi-Yau threefold in characterictic 3 with no lifting to characteristic
+zero, counter-example to Bogomolov-Tian-Todorov in positive characteristic ([7]), example of
+Calabi-Yau threefold with trivial monodromy and no smooth filling ([9]), counter example to
+N┬┤ eron-Ogg-Shafarevich criterion for Calabi-Yau threefolds ([3]), examples of one parameter
+families of Calabi-Yau threefolds without a point of Maximal Unipotent Monodromy ([8]),
+examples of Hilbert modular Calabi-Yau threefolds ([6]). In several of these construction a
+crucial role plays an explicit description of an elliptic or Kummer fibrations.
+If X ΓêÆ ΓåÆB is a fibration of a Calabi-Yau threefold, then the generic fiber Xb := F ΓêÆ1(b) is
+of one of the following three types: elliptic curve, K3 surface abelian surface. P.M.H. Wilson
+gave a characterization of the three possibilities in terms of the k┬¿ ahler cone ([25]) and a
+condition for existence of an elliptic fibration on a Calabi-Yau threefold ([25]). Oguiso and
+Peternell ([23]) proved that on a Calabi-Yau threefold there exists only finite number of
+elliptic or K3 fibrations.
+Existence of elliptic or K3 fibrations for a Calabi-Yau manifold have singificant conse-
+quences for its geometry ([13, 15, 16]), elliptic Callabi-Yau threefolds play special role in
+applications in physics ([18, 20]). Majority of examples originating from best known con-
+structions of Calabi-Yau threefolds admits an elliptic fibration (f.i. see [14]). In fact it is
+2010 Mathematics Subject Classification. Primary: 14J32, Secondary: 14D06.
+Key words and phrases. CalabiΓÇôYau threefold, double octic, automorphism, K3 fibration.
+Authors were partially supported by National Science Centre, Poland, grant No. 2020/39/B/ST1/03358.
+1
+
+2 S LA WOMIR CYNK AND BEATA KOCELΓÇôCYNK
+expected that any Calabi-Yau threefold of sufficiently large Picard number admits an elliptic
+fibration.
+In the section 2. we briefly recall properties of double octic Calabi-Yau threefolds. In the
+further sections we describe the following type of fibrations on a double octic
+ΓÇó an elliptic fibration determined by lines through an arrangement point P of multi-
+plicity at least 4,
+ΓÇó an elliptic fibration determined by lines intersecting two disjoint double or triple
+arrangement lines,
+ΓÇó a Kummer fibration determined by a pair of fourfold points,
+ΓÇó a K3 fibration determined by planes through a double or triple arrangement line,
+ΓÇó a K3 fibration determined by a pencil of quadrics containing two pairs of double or
+triple arrangement line.
+As an application of fibrations of the last type we find a birational map between elements
+of families of double octics No. 35 and No. 71.
+1. Double octic Calabi-Yau manifold
+A double octic is a Calabi-Yau threefold defined as a (crepant) resolution of singularities
+of a double covering of the projective space P3 branched along a union of eight planes
+D = P1 Γê¬ ┬╖ ┬╖ ┬╖ Γê¬P8.
+If we denote by Fi(x, y, z, t) the linear equation of the plane Pi then the singular double octic
+is given in the weighted projective space P(1, 1, 1, 1, 4) by the following equation
+u2 = F1(x, y, z, t) ┬╖ ┬╖ ┬╖F8(x, y, z, t).
+--- TAIL (42) ---
+temp. Math. 24 (2022), no. 8, Paper No. 2150055, 15 pp.
+[10] S. Cynk, T. Szemberg, Double covers and CalabiΓÇôYau varieties , Banach Center Publ. 44 (1998), 93ΓÇô
+101.
+[11] A. Czarnecki, Counting points on double octic Calabi-Yau threefolds over finite fields , Ann. Polon.
+Math. 125 (2020), no. 3, 215-227.
+[12] S. Filipazzi, C. D. Hacon, R. Svaldi, Boundedness of elliptic CalabiΓÇôYau threefolds . J. Eur. Math. Soc.
+(2024), published online first. DOI 10.4171/JEMS/1467
+[13] A. Grassi, T. Weigand, Elliptic threefolds with high Mordell-Weil rank , Commun. Number Theory
+Phys. 16 (2022), no. 4, 733ΓÇô759.
+[14] Y,-Ch. Huang, W. Taylor, Comparing elliptic and toric hypersurface Calabi-Yau threefolds at large
+Hodge numbers. J. High Energy Phys. 2019, no. 2, 087, front matter+91 pp.
+[15] K. Hulek, R. Kloosterman Calculating the Mordell-Weil rank of elliptic threefolds and the cohomology
+of singular hypersurfaces . Ann. Inst. Fourier (Grenoble) 61 (2011), no. 3, 1133ΓÇô1179.
+[16] A. Klemm, J. Manschot, T. Wotschke, Quantum geometry of elliptic Calabi-Yau manifolds . Commun.
+Number Theory Phys. 6 (2012), no. 4, 849ΓÇô917.
+[17] P. Lairez, Computing periods of rational integrals, Mathematics of Computation, Vol. 85, Number 300
+(2016), 1719-1752.
+[18] N. Leung, S.-T. Yau, Mirror symmetry of Fourier-Mukai transformation for elliptic Calabi-Yau man-
+ifolds. The many facets of geometry, 299ΓÇô323, Oxford Univ. Press, Oxford, 2010.
+[19] C. Meyer, Modular Calabi-Yau threefolds. Fields Institute Monographs, 22. American Mathematical
+Society, Providence, RI, 2005.
+
+14 S LA WOMIR CYNK AND BEATA KOCELΓÇôCYNK
+[20] G. Martini, W. Taylor, 6D F-theory models and elliptically fibered Calabi-Yau threefolds over semi-toric
+base surfaces, J. High Energy Phys. 2015, no. 6, 061, front matter+38 pp.
+[21] D. R. Morrison, D. S. Park, F-theory and the Mordell-Weil group of elliptically-fibered Calabi-Yau
+threefolds, J. High Energy Phys. 2012, no. 10, 128, front matter + 39 pp.
+[22] K. Oguiso, On algebraic fiber space structures on a Calabi-Yau 3-fold . With an appendix by Noboru
+Nakayama. Internat. J. Math. 4 (1993), no. 3, 439ΓÇô465.
+[23] K. Oguiso and T. Peternell, Calabi-Yau threefolds with positive second Chern class, Comm. in Analysis
+and Geometry, 6 (1998), p. 153-172.
+[24] U. Persson, Double sextics and singular K-3 surfaces . Algebraic geometry, Sitges (Barcelona), 1983,
+262-328. Lecture Notes in Math., 1124 Springer-Verlag, Berlin, 1985 P. M. H. Wilson, The existence
+of elliptic fibre space structures on Calabi-Yau threefolds. II . Math. Proc. Cambridge Philos. Soc. 123
+(1998), no. 2, 259ΓÇô262.
+[25] P. M. H. Wilson, The existence of elliptic fibre space structures on Calabi-Yau threefolds . Math. Ann.
+300 (1994), no. 4, 693ΓÇô703.
+Institute of Mathematics, Jagiellonian University,  Lojasiewicza 6, 30-348 Krak┬┤ow, Poland
+Email address : slawomir.cynk@uj.edu.pl
+Department of Applied Mathematics, F aculty of Computer Science and Telecommunica-
+tions, Cracow University of Technology, ul. W arszawska 24, 31-155 Krak┬┤ow, POLAND
+Email address : beata.kocel-cynk@pk.edu.pl

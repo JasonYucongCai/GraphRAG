@@ -1,0 +1,327 @@
+
+==========================================================================================
+### Burek_2017_Rigid_Realizations_Modular_Forms.txt  (283 lines)
+--- HEAD (62) ---
+arXiv:1705.04059v1  [math.AG]  11 May 2017
+RIGID REALIZA TIONS OF MODULAR FORMS IN
+CALABIΓÇôY AU THREEFOLDS
+DOMINIK BUREK
+Abstract. W e construct examples of modular rigid CalabiΓÇôYau threefol ds,
+which give a realization of some new weight 4 cusp forms.
+1. Introduction
+The aim of this note is to construct new rigid CalabiΓÇôYau realizations of weight
+4 cusp forms as a resolution of a quotient of nonΓÇôrigid examples listed by C. Mayer
+in [12].
+Recall that a smooth, projective threefold is called a CalabiΓÇôYau threefold if it
+satis∩¼ües the following two conditions:
+(i) The canonical bundle of X is trivial and
+(ii) H 1(X, OX) = H 2(X, OX) = 0.
+A CalabiΓÇôYau threefold is said to be rigid if it has no in∩¼ünitesimal deformations i.e.
+H 1(X, TX) = 0. By Serre duality it is equivalent to the vanishing of H 2(X, ΓäªX) or
+h2, 1(X) = 0.
+A lot of research on CalabiΓÇôYau threefolds was motivated by the follo wing con-
+jecture:
+Modularity conjecture. Any rigid CalabiΓÇôYau threefold X de∩¼üned over Q is
+modular i.e. its LΓÇôseries L(X, s ) coincides up to ∩¼ünitely many Euler factors with
+the Mellin transform L(f, s ) of a modular cusp form f of weight 4 with respect to
+╬ô0(N), where the level N is only divisible by the primes of bad reduction.
+In [5] and [6] L. Dieulefait and J. Manoharmayum proved the modularit y con-
+jecture for all rigid CalabiΓÇôYau threefold de∩¼üned over Q satisfying some mild as-
+sumptions on primes of bad reduction.
+Finally the conjecture was obtained in [7] from the proof of SerreΓÇÖs c onjecture
+given by C. Khare and J.-P. Wintenberger; see [10] and [11]. Howeve r the question
+asked by B. Mazur and D. van Straten ΓÇö which modular forms can be r ealized as
+a modular form of some rigid CalabiΓÇôYau threefold, is still open.
+Acknowledgments. This paper is a part of authorΓÇÖs master thesis. I am deeply
+grateful to my advisor S/suppress lawomir Cynk for recommending me to learnthis area and
+his help.
+2. Involutions of double octic CalabiΓÇôYau threefolds
+Let S Γèé P3 be an arrangement of eight planes such that no six intersect and no
+four contain a line. Then there exists a resolution of singularities X of the double
+covering of P3 branched along S which is a CalabiΓÇôYau threefold.
+A crepant resolution described in [4] is not uniquely determined but de pends
+on the order of double lines. We can avoid this di∩¼âculty replacing the blo wΓÇôup
+2010 Mathematics Subject Classi∩¼ücation. Primary 14J32; Secondary 11F03, 14J15.
+Key words and phrases. CalabiΓÇôYau threefolds.
+1
+
+2 D. BUREK
+of all double lines separately with the blowΓÇôup of their sum in the singula r double
+cover. Now, by the universal property of a blowΓÇôup, every autom orphism ╧å of the
+projective space P3 lifts to an automorphism ╦£╧å of the double octic X.
+Any automorphism of a CalabiΓÇôYau threefold acts on a canonical for m ╧ë of X
+by a multiplication with a scalar ╧ë ΓåªΓåÆ┬╡╧ë . If the automorphism has ∩¼ünite order n
+then ┬╡ n = 1. We shall call an automorphism symplectic if it preserves the canonical
+form ╧ë i.e. ┬╡ = 1.
+We shall investigate in more details the case of an automorphism of or der two.
+The ∩¼üxed locus Fix( f) of a symplectic involution of a CalabiΓÇôYau threefold is a
+disjoint union of smooth curves, while the ∩¼üxed locus of a nonΓÇôsymplectic involution
+is a disjoint union of smooth surfaces and isolated points.
+2.1. Proposition. Let ╧å be an automorphism of the projective space P3 of order
+two such that
+(i) the ∩¼üxed locus of ╧å contains no double nor triple line of S,
+(ii) planes intersecting in fourfold point are not invariant by ╧å,
+(iii) a ∩¼üxed line of ╧å intersects S with odd multiplicity in at most two points.
+Then the ∩¼üxed locus of the induced involution ╦£╧å : X ΓåÆ X contains no curve with
+positive genus.
+--- TAIL (42) ---
+admits a crepant resolution Y╧ä0 by blowingΓÇôup of double curves. From the special
+case of an orbifold formula (see [1]) we have the following formula
+H 1, 2(Y╧ä0) Γëâ H 1, 2(X╧ä0)Γƒ¿╧å ╧ä 0 Γƒ⌐ Γèò
+Γ¿ü
+CΓêêFix(╧å ╧ä 0 )
+H 0, 1(C),
+where Fix( ╧å ╧ä0) consists of curves, which are ∩¼üxed by the involution ╦£╧å ╧ä0. Proposi-
+tion 2.1 yields that Y╧ä0 is a rigid CalabiΓÇôYau manifold de∩¼üned over Q. From the
+involution we get a monomorphism H 3(Y╧ä0) ΓåÆ H 3(X╧ä0), so the modularity (and
+the cusp form) of Y╧ä0 follows from the modularity of X╧ä0. Γûí
+3.3. Remark. According to our knowledge the last two examples in 3.2 give ∩¼ürst
+rigid CalabiΓÇôYau realizations of modular forms 96k4B1 and 96k4E1.
+References
+[1] W. Chen, Y. Ruan, A new cohomology theory of orbifold , Comm. Math. Phys. 248(1), 1ΓÇô31,
+2004.
+[2] S. Cynk, B. Kocel-Cynk, Classi∩¼ücation of double octic CalabiΓÇôYau threefolds , arXiv preprint
+arXiv:1612.04364.
+[3] S. Cynk, C. Meyer, Modularity of some nonΓÇôrigid double octic CalabiΓÇôYau three folds, Rocky
+Mt. J. Math. 38, 1937ΓÇô1958 (2008).
+[4] S. Cynk, T. Szemberg, Double covers and CalabiΓÇôYau varieties , Banach Center Publ. no. 44
+(1998), pp. 93ΓÇô101.
+[5] L. Dieulefait, J. Manoharmayum, Modularity of rigid CalabiΓÇôYau threefolds over Q, Calabi-
+Yau varieties and mirror symmetry (Toronto, ON, 2001), 1591 66, Fields Inst. Commun. 38,
+Amer. Math. Soc. Providence, RI, 2003.
+[6] L. Dieulefait, Improvements on DieulefaitΓÇôManoharmayum and application s, preprint(2005),
+arXiv math/0508163.
+[7] F. Gouv╦å ea, N. Yui, Rigid CalabiΓÇôYau threefolds over Q are modular , Exp. Math. 29 (1)
+(2011), 142ΓÇô149.
+[8] K. Hulek, H. Verrill, On modularity of rigid and nonrigid Calabi-Yau varieties as sociated to
+the root lattice A4, Nagoya Math. Journal 179 (2005) 103ΓÇô146.
+[9] K. Hulek, H. Verrill, On the modularity of CalabiΓÇôYau threefolds containing elli ptic ruled
+surfaces, Mirror Symmetry V. AMS/IP Studies in Advanced Mathematics , vol. 38 (American
+Mathematical Society, Providence, 2006), pp. 19ΓÇô34.
+[10] C. Khare, J.-P. Wintenberger, SerreΓÇÖs modularity conjecture I, Invent. Math. 178 (2009), no.
+3, 485ΓÇô504.
+[11] C. Khare, J.-P. Wintenberger, SerreΓÇÖs modularity conjecture II, Invent. Math. 178 (2009), no.
+3, 505ΓÇô586.
+[12] C. Meyer, Modular CalabiΓÇôYau threefolds , Fields Institute Monographs, 22. American Math-
+ematical Society, Providence, RI, 2005.
+Instytut Matematyki, Wydzia/suppress l Matematyki i Informatyki, Uniwersytet Jagiello┬┤nski,
+ul. /suppress Lojasiewicza 6, 30-348 Krak┬┤ow, Poland
+E-mail address : dominik.burek@student.uj.edu.pl
+
+==========================================================================================
+### Goto_Livne_Yui_2012_Borcea_Voisin_Automorphy.txt  (3459 lines)
+--- HEAD (62) ---
+arXiv:1212.3399v5  [math.NT]  5 Apr 2014
+AUTOMORPHY OF CALABIΓÇôY AU THREEFOLDS OF
+BORCEAΓÇôVOISIN TYPE OVER Q
+YASUHIRO GOTO, RON LIVN ┬┤E, AND NORIKO YUI
+Abstract. W e consider certain CalabiΓÇôYau threefolds of BorceaΓÇôVoisi n type
+de∩¼üned over Q. W e will discuss the automorphy of the Galois representatio ns
+associated to these CalabiΓÇôYau threefolds. W e construct su ch CalabiΓÇôYau
+threefolds as the quotients of products of K3 surfaces S and elliptic curves by
+a speci∩¼üc involution. W e choose K3 surfaces S over Q with non-symplectic
+involution ╧â acting by ΓêÆ 1 on H 2,0(S). W e ∩¼üsh out K3 surfaces with the
+involution ╧â from the famous 95 families of K3 surfaces in the list of Reid [32],
+and of Yonemura [43], where Yonemura described hypersurfac es de∩¼üning these
+K3 surfaces in weighted projective 3-spaces.
+Our ∩¼ürst result is that for all but few (in fact, nine) of the 95 families of
+K3 surfaces S over Q in ReidΓÇôYonemura list, there are subsets of equations
+de∩¼üning quasi-smooth hypersurfaces which are of Delsarte o r Fermat type and
+endowed with non-symplectic involution ╧â. One implication of this result is
+that with this choice of de∩¼üning equation, ( S, ╧â) becomes of CM type.
+Let E be an elliptic curve over Q with the standard involution ╬╣, and let X
+be a standard (crepant) resolution, de∩¼üned over Q, of the quotient threefold
+E ├ù S/╬╣ ├ù ╧â, where ( S, ╧â) is one of the above K3 surfaces over Q of CM type.
+One of our main results is the automorphy of the L-series of X.
+The moduli spaces of these CalabiΓÇôYau threefolds are Shimur a varieties.
+Our result shows the existence of a CM point in the moduli spac e.
+W e also consider the L-series of mirror pairs of CalabiΓÇôYau threefolds of
+BorceaΓÇôVoisin type, and study how L-series behave under mirror symmetry.
+Contents
+1. Introduction 2
+2. K3 surfaces 3
+3. Computations of NikulinΓÇÖs invariants for K3 surfaces of non-Borcea type 16
+4. CalabiΓÇôYau threefolds of BorceaΓÇôVoisin type 20
+5. Automorphy of CalabiΓÇôYau threefolds of BorceaΓÇôVoisin type ove r Q 29
+6. Mirror symmetry for CalabiΓÇôYau threefolds of BorceaΓÇôVoisin typ e 41
+7. Appendix: Base change and automorphic induction, and RankinΓÇôS elberg
+L-series of convolution 48
+8. Tables 53
+References 55
+Date: September 10, 2018.
+1991 Mathematics Subject Classi∩¼ücation. Primary 14J32, 14J20; Secondary .
+Key words and phrases. CalabiΓÇôYau threefolds of BorceaΓÇôVoisin type, involutions , K3-
+∩¼übrations, Elliptic ∩¼übrations, CM points, Shimura varieti es, CalabiΓÇôYau varieties of CM type,
+L-series, automorphy, motives.
+1
+
+2 YASUHIRO GOTO, RON LIVN ┬┤E, AND NORIKO YUI
+1. Introduction
+We will address the automorphy of the Galois representations asso ciated to cer-
+tain Calabi-Yau threefolds of BorceaΓÇôVoisin type over Q. Here by the automorphy,
+we mean the Langlands reciprocity conjecture which claims that the L-series (of the
+Γäô-adic ┬┤ etale cohomology group) of the Calabi-Yau threefolds over Q come from au-
+tomorphic representations. For our CalabiΓÇôYau threefolds, we will show that these
+representations arise as induced automorphic cuspidal represen tations of GL2(K)
+of some abelian number ∩¼üelds K.
+Our CalabiΓÇôYau threefolds were previously considered by Voisin [41] and also
+by Borcea [6] from the point of view of geometry and also towards ph ysics (mirror
+symmetry) applications.
+We now describe brie∩¼éy the BorceaΓÇôVoisin construction of CalabiΓÇôYa u threefolds
+over C. Let E be any elliptic curve with involution ╬╣, and let S be a K3 surface
+with involution ╧â acting byΓêÆ1 on H 2,0(S). The quotient threefold E├ùS/╬╣├ù╧â is
+singular, but the singularities are all cyclic quotient singularities, and there is an
+explicit crepant resolution, which yields a smooth CalabiΓÇôYau threefo ldX.
+To ∩¼ünd our K3 surfaces, we use the famous 95 families of K3 surfaces which
+--- TAIL (42) ---
+92 23 17 (19, 11, 5, 3)
+43 46 (18, 11, 4, 3) 16 25 4 (4, 3, 1, 1)
+45 36 (14, 9, 4, 1) 10 14 26 10 (21, 14, 6, 1)
+28 10 (10, 7, 3, 1)
+45 36 10 (14, 9, 4, 1)
+51 47 10 (18, 12, 5, 1)
+46 29 (33, 22, 6, 5) 18 10 42 2 (6, 4, 1, 1)
+48 48 (24, 16, 5, 3) 16 25 4 (4, 3, 1, 1)
+49 25 (21, 14, 5, 2) 14 12 8 6 (9, 6, 2, 1)
+50 19 (15, 10, 4, 1) 9 38 17 11 (15, 8, 6, 1)
+77 13 11 (13, 7, 5, 1)
+51 47 (18, 12, 5, 1) 10 14 26 10 (21, 12, 6, 1)
+28 10 (10, 7, 3, 1)
+45 36 10 (14, 9, 4, 1)
+51 47 10 (18, 12, 5, 1)
+52 (12, 9, 8, 7) 19 5 1 (3, 1, 1, 1)
+56 (11, 8, 6, 5) 19 1 1 (1, 1, 1, 1)
+58 (6, 5, 4, 1) 11 37 31 9 (8, 4, 3, 1)
+59 (8, 7, 5, 1) 12 13 45 8 (12, 8, 3, 1)
+72 8 (7, 5, 2, 1)
+60 (7, 6, 4, 1) 11 39 7 9 (9, 5, 3.1)
+64 (10, 7, 4, 3) 17 7 30 3 (4, 2, 1, 1)
+65 (14, 11, 5, 3) 17 10 42 3 (6, 4, 1, 1)
+66 (3, 2, 1, 1) 4 35 35 16 (14, 7, 4, 3)
+68 (13, 10, 4, 3) 17 42 3 3 (5, 3, 1, 1)
+71 (7, 4, 3, 1) 10 9 34 10 (10, 5, 4, 1)
+71 10 (7, 4, 3, 1)
+72 (7, 5, 2, 1) 8 20 12 (9, 8, 6, 1)
+59 12 (8, 7, 5, 1)
+73 27 (25, 10, 8, 7) 19 1 1 (1, 1, 1, 1)
+76 12 (13, 6, 5, 2) 14 6 2 6 (5, 2, 2, 1)
+77 13 (13, 7, 5, 1) 11 50 19 9 (15, 10, 4, 1)
+82 11 9 (11, 7, 3, 1)
+78 10 (11, 6, 4, 1) 10 10 42 10 (11, 6, 4, 1)
+80 40 (22, 13, 5, 4) 18 10 42 2 (6, 4, 1, 1)
+81 14 (13, 8, 3, 2) 13 40 5 7 (7, 4, 2, 1)
+82 11 (11, 7, 3, 1) 9 38 17 11 (15, 8, 6, 1)
+77 13 11 (13, 7, 5, 1)
+83 28 (27, 18, 5, 4) 17 42 3 3 (5, 3, 1, 1)
+86 (9, 7, 5, 4) 18 21 2 (2, 1, 1, 1)
+87 (5, 4, 3, 1) 10 87 10 (1, 3, 4, 5)
+92 23 (19, 11, 5, 3) 17 42 3 3 (5, 3, 1, 1)
+
+==========================================================================================
+### Lam_2020_CY3_Finite_Fields_Torsion.txt  (1434 lines)
+--- HEAD (62) ---
+CALABI-YAU THREEFOLDS OVER FINITE FIELDS AND TORSION IN
+COHOMOLOGIES
+YEUK HAY JOSHUA LAM
+Abstract. We study various examples of Calabi-Yau threefolds over ∩¼ünite ∩¼üelds. In
+particular, we provide a counterexample to a conjecture of K. Joshi on lifting Calabi-
+Yau threefolds to characteristic zero. We also compute the p-adic cohomologies of some
+Calabi-Yau threefolds constructed by Cynk-van Straten which have remarkable arith-
+metic properties, as well as those of the Hirokado threefold. These examples and com-
+putations answer some outstanding questions of B. Bhatt, T. Ekedahl, van der Geer-
+Katsura and Patakfalvi-Zdanowicz, and shed new light on the Beauville-Bogomolov
+decomposition in positive characteristic. Our tools include p-adic Hodge theory as well
+as classical algebraic topology. We also give potential examples showing that Hodge
+numbers of threefolds in positive characteristic are not derived invariants, contrary to
+the case of characteristic zero.
+Contents
+1. Introduction 2
+1.1. A conjecture of K. Joshi 2
+1.2. Beauville-Bogomolov decomposition in positive characteristic 2
+1.3. The CvS Calabi-Yau threefolds 3
+1.4. Questions of Ekedahl and Takayama 4
+1.5. Sketch of the arguments 4
+1.6. Some speculations 5
+1.7. Acknowledgements 5
+2. Godeaux Calabi-Yau threefolds 5
+2.1. Construction 6
+2.2. JoshiΓÇÖs conjecture 6
+2.3. A question of van der Geer-Katsura 8
+2.4. Beauville-Bogomolov decomposition 8
+2.5. Hodge diamond 11
+3. The CvS Calabi-Yau threefolds 12
+4. Supersingularity 14
+5. Conjugate spectral sequence and liftings 15
+5.1. A criterion for non-degeneration of the conjugate spectral sequence 15
+5.2. The Hirokado threefold 17
+6. Topology 17
+7. The CvS variety in characteristic 3 18
+8. The CvS variety in characteristic 5 19
+9. Further questions 23
+9.1. Hodge numbers and derived equivalences 23
+Date: September 22, 2020.
+1
+arXiv:2009.09951v1  [math.AG]  21 Sep 2020
+
+2 YEUK HAY JOSHUA LAM
+9.2. Torsion in cohomology and deformations 24
+9.3. Modularity 25
+9.4. Cohomology of the Hirokado variety 25
+9.5. Relations between H and Y3 25
+Appendix A. Construction of quotients of quintic hypersurfaces 25
+References 28
+1. Introduction
+In this paper we investigate various arithmetic properties of Calabi-Yau varieties over
+∩¼ünite ∩¼üelds. The common theme tying together all the results of this paper is that for a
+variety over a mixed characteristic local ring, the classical topology (including torsion) of
+the generic ∩¼über has control over all the cohomologies of the special ∩¼über; the most general
+form of this phenomenon is due to the recent work of Bhatt-Morrow-Scholze, although we
+will only need older results of Caruso and Faltings.
+1.1. A conjecture of K. Joshi. In a fascinating work [Jos14] K. Joshi studies many
+properties of surfaces and threefolds over ∩¼ünite ∩¼üelds, and states the following
+Conjecture 1.1 (Conjecture 7.7.1 of [Jos14]). LetX be a smooth proper Calabi-Yau three-
+fold over a ∩¼ünite ∩¼üeld k. Then X lifts to characteristic zero if and only if
+(1) H0(X, Γäª1) = 0, and
+--- TAIL (42) ---
+[GP08a] Mark Gross and Simone Pavanelli. ΓÇ£A Calabi-Yau threefold with Brauer group
+(Z/8Z)2ΓÇ¥. In: Proc. Amer. Math. Soc. 136.1 (2008), pp. 1ΓÇô9.
+[GP08b] Mark Gross and Simone Pavanelli. ΓÇ£A Calabi-Yau threefold with Brauer group
+(Z/8Z)2ΓÇ¥. In: Proc. Amer. Math. Soc. 136.1 (2008), pp. 1ΓÇô9.
+[GP01] Mark Gross and Sorin Popescu. ΓÇ£Calabi-Yau threefolds and moduli of abelian
+surfaces. IΓÇ¥. In: Compositio Math. 127.2 (2001), pp. 169ΓÇô228.
+[Hir99] Masayuki Hirokado. ΓÇ£A non-liftable Calabi-Yau threefold in characteristic 3ΓÇ¥. In:
+Tohoku Math. J. (2) 51.4 (1999), pp. 479ΓÇô487.
+[Jos14] Kirti Joshi. ΓÇ£Crystalline aspects of geography of low dimensional varieties I:
+NumerologyΓÇ¥. In: arXiv preprint arXiv:1403.6402 (2014).
+[KM74] Nicholas M. Katz and William Messing. ΓÇ£Some consequences of the Riemann
+hypothesis for varieties over ∩¼ünite ∩¼üeldsΓÇ¥. In: Invent. Math. 23 (1974), pp. 73ΓÇô77.
+[Lan81] William E. Lang. ΓÇ£Classical Godeaux surface in characteristic P ΓÇ¥. In: Math. Ann.
+256.4 (1981), pp. 419ΓÇô427.
+[Mor81] Laurent Moret-Bailly. ΓÇ£Familles de courbes et de vari┬┤ et┬┤ es ab┬┤ eliennes surP1. I.
+Descente des polarisationsΓÇ¥. In: 86. Seminar on Pencils of Curves of Genus at
+Least Two. 1981, pp. 109ΓÇô124.
+[PZ19] Zsolt Patakfalvi and Maciej Zdanowicz. ΓÇ£On the BeauvilleΓÇôBogomolov decom-
+position in characteristic pΓëÑ 0ΓÇ¥. In: arXiv preprint arXiv:1912.12742 (2019).
+[PS11] Mihnea Popa and Christian Schnell. ΓÇ£Derived invariance of the number of holo-
+morphic 1-forms and vector ∩¼üeldsΓÇ¥. In: Ann. Sci. ┬┤Ec. Norm. Sup┬┤ er. (4) 44.3
+(2011), pp. 527ΓÇô536.
+[Rei19] Miles Reid. ΓÇ£The Tate-Oort Group Scheme TOpΓÇ¥. In: Proceedings of the Steklov
+Institute of Mathematics 307.1 (2019), pp. 245ΓÇô266.
+[RK] Miles Reid and Soonyoung Kim. ΓÇ£The Tate-Oort group scheme TOp and Godeaux
+surfacesΓÇ¥. In: (). url: https : / / homepages . warwick . ac . uk / staff / Miles .
+Reid/TOp/.
+[Sch12] Christian Schnell. ΓÇ£The fundamental group is not a derived invariantΓÇ¥. In: De-
+rived categories in algebraic geometry . EMS Ser. Congr. Rep. Eur. Math. Soc.,
+Z┬¿ urich, 2012, pp. 279ΓÇô285.
+[Sch06] Michael B Schulz. ΓÇ£Calabi-Yau duals of torus orientifoldsΓÇ¥. In: Journal of High
+Energy Physics 2006.05 (2006), p. 023.
+[Sti87] Jan Stienstra. ΓÇ£Formal group laws arising from algebraic varietiesΓÇ¥. In: American
+Journal of Mathematics 109.5 (1987), pp. 907ΓÇô925.
+
+30 REFERENCES
+[Tak15] Yukihide Takayama. ΓÇ£An Example of non-simply connected non-liftable Calabi-
+Yau 3-fold in positive characteristicΓÇ¥. In:arXiv preprint arXiv:1506.08357 (2015).
+[Tak17] Yukihide Takayama. ΓÇ£Calabi-Yau threefolds in positive characteristicΓÇ¥. In: arXiv
+preprint arXiv:1701.07593 (2017).
+[Yob19] Fuetaro Yobuko. ΓÇ£Quasi-Frobenius splitting and lifting of Calabi-Yau varieties
+in characteristic pΓÇ¥. In: Math. Z. 292.1-2 (2019), pp. 307ΓÇô316.

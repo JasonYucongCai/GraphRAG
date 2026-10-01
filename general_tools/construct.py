@@ -277,11 +277,15 @@ def impl_execute_tool(args: dict) -> dict:
     payload = dict(tool_args)
     if adapter is not None:
         payload = adapter(tool_args, meta)
-    # per-agent graph/encoder instances ride through the envelope (the
-    # target impls prefer them over the process-wide bridge bindings)
-    for key in ("graph", "encoder"):
-        if args.get(key) is not None:
-            payload[key] = args[key]
+    # per-agent graph/encoder instances ride through the envelope — but
+    # ONLY to the tools node's OWN graph/encoder CHANNELS. The codex
+    # channels (read_file, search_files, ...) wrap functions via
+    # ``fn(**payload)`` and would choke on a stray "graph" kwarg; external
+    # targets (database / social_activity) reject it too.
+    if node_key == "self" and channel in ("graph", "encoder"):
+        for key in ("graph", "encoder"):
+            if args.get(key) is not None:
+                payload[key] = args[key]
 
     out = _target_node(node_key, channel, op, payload)
     if not isinstance(out, dict):

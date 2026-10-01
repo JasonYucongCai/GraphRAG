@@ -36,7 +36,7 @@ python -m IPP_Social.integration_demo          # offline mock
 python -m IPP_Social.integration_demo --live   # real DeepSeek
 ```
 
-Set your DeepSeek key in `LLMs/.env` (`DEEPSEEK_API_KEY=sk-...`); without it the UI falls back to an offline `MockProvider`.
+Set your DeepSeek or OpenAI key in `LLMs/.env` using the control center's LLM tab; without a working key the UI falls back to an offline `MockProvider`. Restart the server after saving provider changes.
 
 ---
 
@@ -49,6 +49,7 @@ A Flask REST API + vanilla-JS SPA (no build step, no CDN beyond marked.js). Thre
 | **🖥 Control Center** | Graph | global / local (depth-k) view, SVG / Interactive / Mermaid, node detail drawer |
 | | Search | vector RAG over the encoder layer |
 | | Agent | the three shared codex agents with full foldable process + streaming |
+| | LLM | choose DeepSeek or OpenAI, save API settings to `LLMs/.env`, check connectivity |
 | | Database | note projects: create/open, edit notes with VCL, export graph → notes — all routed through the `database` IPP node |
 | | Runs | the run log (VCL) |
 | **🤝 Multi Agent** | Agent Stage | one-column live status cards for the 20 agents; click one to watch its full foldable process + final answer on the right |
@@ -65,7 +66,7 @@ A Flask REST API + vanilla-JS SPA (no build step, no CDN beyond marked.js). Thre
 
 ## The Multi Agent platform (`IPP_Social/`)
 
-Strict IPP v0.2.8: one shared GraphContext 𝒢 with **45 IPP nodes**.
+Strict IPP v0.2.8: one shared GraphContext 𝒢 with **44 IPP nodes** (all verified during construction).
 
 ```
 IPP_Social/

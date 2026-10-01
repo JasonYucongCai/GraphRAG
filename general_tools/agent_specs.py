@@ -54,6 +54,8 @@ _SOCIAL = [   # the IPP_Social layer — agents discover it by default
     "social_post", "social_board", "social_agents", "social_goals",
     "social_create_goal", "social_create_task", "social_update_task",
     "social_get_task", "social_inbox",
+    # the agent's OWN memory (goal-scoped + mirrored into its folder)
+    "social_memory_read", "social_memory_write",
 ]
 
 # ── per-agent tool sets (each agent sees only its own surface) ───────────────

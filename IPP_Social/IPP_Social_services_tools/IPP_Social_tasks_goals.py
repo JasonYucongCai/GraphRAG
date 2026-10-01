@@ -131,6 +131,7 @@ class GoalManager:
         folder = self._folder(goal.goal_id)
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "tasks").mkdir(exist_ok=True)
+        (folder / "history").mkdir(exist_ok=True)   # per-goal memory folder
         body = f"# {goal.title}\n\n{goal.description or '(no description)'}"
         atomic_write(self._goal_file(goal.goal_id),
                      self._fence(goal.to_meta(), body))

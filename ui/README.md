@@ -28,8 +28,21 @@ incoming/outgoing edges) via `postMessage` to the parent SPA — no popups.
 
 The server auto-loads the persisted graph of the ACTIVE project from
 `database/<project>/graph_data/` or builds it from the project's notes on
-first start. The DeepSeek provider is live if the API key is configured
-(`LLMs/.env`), otherwise an offline `MockProvider` keeps the UI functional.
+first start. The selected DeepSeek or OpenAI provider is live if its API key is
+configured in `LLMs/.env`; otherwise an offline `MockProvider` keeps the UI functional.
+
+The **LLM tab** reads and edits `LLMs/.env`: provider, OpenAI-compatible Chat
+Completions protocol, provider-specific base URL, model, and named API key
+slots. Existing keys appear as masked suffixes. Choose a saved slot, or enter
+a new name and click **Add key**, then enter its key and **Save**. The original
+`*_API_KEY` is the **Default** slot; named keys are stored separately as
+`*_API_KEY__NAME`, with `*_ACTIVE_KEY` selecting the key used at startup.
+**Reveal** explicitly loads the selected key; ordinary settings requests never
+return key values. Leaving the key input blank preserves that slot. **Check
+connection** tests the selected slot (or the newly entered key) with the URL
+and model currently shown. Restart the server after Save to activate changes
+across all IPP nodes and agents. Configuration endpoints accept only loopback
+requests; Reveal also rejects cross-origin requests.
 
 The **Agent tab** of the main control center runs the three shared codex agents
 directly (agent dropdown + anchor node + task): `codex_normal` (general),
@@ -86,6 +99,9 @@ All audit tools are read-only (they only grep/read files and the graph).
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/api/health` | provider, tools, agents, workspace |
+| GET/POST | `/api/llm/config` | redacted provider settings / save to `LLMs/.env` |
+| POST | `/api/llm/key/reveal` | explicitly show one locally saved key (no-store) |
+| POST | `/api/llm/check` | test provider, model and URL; never returns key |
 | GET | `/api/agent/list` | the three codex agents + tool counts |
 | POST | `/api/agent/chat` | unified agent chat: `{agent, node, task}` |
 | POST | `/api/agent/chat/stream` | STREAMING agent chat (SSE): same body, emits each event as it happens |

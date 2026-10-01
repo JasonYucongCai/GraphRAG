@@ -30,26 +30,31 @@ class Message:
 
     def __init__(self, message_id: int, author_agent_id: str, text: str,
                  tags: list | None = None, ts: str | None = None,
-                 to_agent_id: str = ""):
+                 to_agent_id: str = "", goal_id: str = ""):
         self.message_id = int(message_id)
         self.author_agent_id = author_agent_id
         self.text = text
         self.tags = list(tags or [])
         self.ts = ts or now_iso()
         self.to_agent_id = to_agent_id or ""
+        self.goal_id = goal_id or ""   # goal context (per-goal memory hook)
 
     def to_dict(self) -> dict:
-        return {"message_id": self.message_id,
-                "author_agent_id": self.author_agent_id, "text": self.text,
-                "tags": list(self.tags), "ts": self.ts,
-                "to_agent_id": self.to_agent_id}
+        d = {"message_id": self.message_id,
+             "author_agent_id": self.author_agent_id, "text": self.text,
+             "tags": list(self.tags), "ts": self.ts,
+             "to_agent_id": self.to_agent_id}
+        if self.goal_id:
+            d["goal_id"] = self.goal_id
+        return d
 
     @classmethod
     def from_dict(cls, d: dict) -> "Message":
         return cls(message_id=d.get("message_id", 0),
                    author_agent_id=d.get("author_agent_id", ""),
                    text=d.get("text", ""), tags=d.get("tags", []),
-                   ts=d.get("ts"), to_agent_id=d.get("to_agent_id", ""))
+                   ts=d.get("ts"), to_agent_id=d.get("to_agent_id", ""),
+                   goal_id=d.get("goal_id", ""))
 
 
 class ChatBoard:
@@ -58,18 +63,23 @@ class ChatBoard:
     def __init__(self, root: Path | str | None = None,
                  dataset: Optional[AgentDataset] = None,
                  event_bus: Optional[EventBus] = None,
-                 push: Optional[PushNotifier] = None):
+                 push: Optional[PushNotifier] = None,
+                 history: Optional[Any] = None,
+                 agent_memory: Optional[Any] = None):
         self.root = Path(root) if root else CHAT_DIR
         self.root.mkdir(parents=True, exist_ok=True)
         self._path = self.root / "board.jsonl"
         self.dataset = dataset or AgentDataset()
         self.event_bus = event_bus or EventBus()
         self.push = push or PushNotifier()
+        self.history = history          # GoalHistory (per-goal memory hook)
+        self.agent_memory = agent_memory  # AgentMemory (per-agent memory)
         self._lock = threading.RLock()
 
     # ── ops ──────────────────────────────────────────────────────────────
     def post(self, author_agent_id: str, text: str,
-             tags: list | None = None, to_agent_id: str = "") -> dict:
+             tags: list | None = None, to_agent_id: str = "",
+             goal_id: str = "") -> dict:
         """Post to every agent; delivers to agent INBOXES by addressing.
 
         ``to_agent_id``:
@@ -79,6 +89,10 @@ class ChatBoard:
                               posts on the board)
           "agents"          → every agent's inbox (kind="broadcast")
           "<agent_id>"      → that agent's inbox (kind="direct_message")
+
+        ``goal_id`` (optional) scopes the post to a goal: it is recorded on
+        the message and appended to the goal's history/goal.json so agents
+        keep per-goal memory of the conversation.
 
         The inbox delivery is what powers the agent conversation loop
         (SocialResponder reads inboxes and the addressed agent replies).
@@ -95,18 +109,33 @@ class ChatBoard:
                                agent_id=author_agent_id)
         msg = Message(message_id=self._next_id(),
                       author_agent_id=author_agent_id, text=text,
-                      tags=list(tags or []), to_agent_id=to_agent_id or "")
+                      tags=list(tags or []), to_agent_id=to_agent_id or "",
+                      goal_id=goal_id or "")
         with self._lock:
             with self._path.open("a", encoding="utf-8") as fh:
                 fh.write(json.dumps(msg.to_dict(), ensure_ascii=False) + "\n")
         self.event_bus.append("message_posted", author_agent_id,
                               {"message_id": msg.message_id,
                                "text": text[:200]})
+        # per-goal memory: goal-scoped posts are recorded in the goal's
+        # history/goal.json (agents track the conversation per goal)
+        if msg.goal_id and self.history is not None:
+            try:
+                self.history.append(
+                    msg.goal_id, "message",
+                    agent_id=author_agent_id,
+                    text=text[:300],
+                    to_agent_id=msg.to_agent_id or "chat_board",
+                    tags=list(msg.tags or []),
+                    message_id=msg.message_id)
+            except Exception:  # noqa: BLE001 — non-fatal
+                pass
 
         def _notification(kind: str) -> dict:
             return {"kind": kind, "message_id": msg.message_id,
                     "author_agent_id": author_agent_id, "text": text,
                     "ts": msg.ts, "to_agent_id": msg.to_agent_id,
+                    "goal_id": msg.goal_id,
                     "tags": list(msg.tags)}
 
         delivered: list[str] = []
@@ -153,6 +182,35 @@ class ChatBoard:
                                   {"message_id": msg.message_id,
                                    "kind": "chat_board_push"})
             delivered.append(sub)
+
+        # ── per-agent MEMORY: every agent remembers its own conversations ──
+        #   • the AUTHOR's post is its "message" entry
+        #   • direct messages are "received" entries in the TARGET's memory
+        # (board broadcasts are deliberately NOT spammed into 20 memories —
+        #  the inbox already holds them; memory stays curated)
+        if self.agent_memory is not None:
+            try:
+                if author_agent_id not in ("user", "portal"):
+                    payload = {"agent_id": author_agent_id,
+                               "kind": "message",
+                               "text": text[:300],
+                               "to_agent_id": msg.to_agent_id or "chat_board",
+                               "message_id": msg.message_id}
+                    if msg.goal_id:
+                        payload["goal_id"] = msg.goal_id
+                    self.agent_memory.append(**payload)
+                if msg.to_agent_id and msg.to_agent_id not in ("agents",
+                                                               "chat_board"):
+                    payload = {"agent_id": msg.to_agent_id,
+                               "kind": "received",
+                               "text": text[:300],
+                               "from_agent_id": author_agent_id,
+                               "message_id": msg.message_id}
+                    if msg.goal_id:
+                        payload["goal_id"] = msg.goal_id
+                    self.agent_memory.append(**payload)
+            except Exception:  # noqa: BLE001 — non-fatal
+                pass
         return {"message": msg.to_dict(), "push_delivered_to": delivered}
 
     def get(self, limit: Optional[int] = None) -> list[Message]:

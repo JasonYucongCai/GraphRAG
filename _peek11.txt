@@ -1,0 +1,436 @@
+
+==========================================================================================
+### Hashimoto_Kanazawa_2014_TypeK_Classification.txt  (1683 lines)
+--- HEAD (62) ---
+arXiv:1409.7601v3  [math.AG]  4 Feb 2016
+CalabiΓÇôYau Threefolds of Type K (I): Classi∩¼ücation
+Kenji Hashimoto Atsushi Kanazawa
+Abstract
+Any CalabiΓÇôYau threefoldX with in∩¼ünite fundamental group admits an ┬┤ etale Galois cover-
+ing either by an abelian threefold or by the product of a K3 surface a nd an elliptic curve. We
+callX of type A in the former case and of type K in the latter case. In this p aper, we provide
+the full classi∩¼ücation of CalabiΓÇôYau threefolds of type K, based on O guiso and SakuraiΓÇÖs work
+[24]. Together with a re∩¼ünement of their result on CalabiΓÇôYau threef olds of type A, we ∩¼ünally
+complete the classi∩¼ücation of CalabiΓÇôYau threefolds with in∩¼ünite fund amental group.
+1 Introduction
+The present paper is concerned with the CalabiΓÇôYau threefol ds with in∩¼ünite fundamental group.
+Throughout the paper, a CalabiΓÇôYau threefold is a smooth com plex projective threefold X with
+trivial canonical bundle and H 1(X, OX ) = 0. Let X be a CalabiΓÇôYau threefold with in∩¼ünite
+fundamental group. Then the Bogomolov decomposition theor em [3] implies that X admits an
+┬┤ etale Galois covering either by an abelian threefold or by t he product of a K3 surface and an
+elliptic curve. We call X of type A in the former case and of type K in the latter case. Amo ng
+many candidates for such coverings, we can always ∩¼ünd a uniqu e smallest one, up to isomorphism
+as a covering [4]. We call the smallest covering the minimal s plitting covering of X. The main
+result of this paper is the following:
+Theorem 1.1 (Theorem 3.1) . There exist exactly eight CalabiΓÇôYau threefolds of type K, up t o
+deformation equivalence. The equivalence class is uniquely determined by the Galois group G of
+the minimal splitting covering. Moreover, the Galois group is isomorphic to one of the following
+combinations of cyclic and dihedral groups
+C2, C2 ├ùC2, C2 ├ùC2 ├ùC2, D6, D8, D10, D12, or C2 ├ùD8.
+Most CalabiΓÇôYau threefolds we know have ∩¼ünite fundamental g roups: for example, complete
+intersection CalabiΓÇôYau threefolds in toric varieties or h omogeneous spaces, and (resolutions of
+singularities of) ∩¼ünite quotients thereof. CalabiΓÇôYau thr eefolds with in∩¼ünite fundamental group
+were only partially explored before the pioneering work of O guiso and Sakurai [24]. In their
+paper, they made a list of possible Galois groups for type K bu t it was not settled whether they
+really occur or not. In this paper, we complement their work b y providing the full classi∩¼ücation
+(Theorem 1.1) and also give an explicit presentation for the deformation classes of the eight
+CalabiΓÇôYau threefolds of type K.
+The results described in this paper represent the ∩¼ürst step i n our program which is aimed
+at more detailed understanding of CalabiΓÇôYau threefolds of type K. CalabiΓÇôYau threefolds of
+type K are relatively simple yet rich enough to display the es sential complexities of CalabiΓÇôYau
+geometries, and we expect that they will provide good testin g-grounds for general theories and
+1
+
+conjectures. Indeed, the simplest example, known as the Enr iques CalabiΓÇôYau threefold (or the
+FHSV-model [9]), has been one of the most tractable compact C alabiΓÇôYau threefolds both in
+string theory and mathematics (see for example [9, 1, 15, 20] ). A particularly nice property of
+CalabiΓÇôYau threefolds of type K is their ∩¼übration structure ; they all admit a K3 ∩¼übration, an
+abelian surface ∩¼übration, and an elliptic ∩¼übration. This ri ch structure suggests that they play an
+important role in dualities among various string theories. In the forthcoming paper [12], we will
+discuss mirror symmetry of CalabiΓÇôYau threefolds of type K.
+We will also provide the full classi∩¼ücation of CalabiΓÇôYau th reefolds of type A, again based
+on Oguiso and SakuraiΓÇÖs work [24]. In contrast to CalabiΓÇôYau threefolds of type K, CalabiΓÇôYau
+threefolds of type A are classi∩¼üed not by the Galois groups of the minimal splitting coverings,
+but by the minimal totally splitting coverings , where abelian threefolds that cover CalabiΓÇôYau
+threefolds of type A split into the product of three elliptic curves (Theorem 6.2). Together with
+the classi∩¼ücation of CalabiΓÇôYau threefolds of type K, we ∩¼üna lly complete the full classi∩¼ücation of
+CalabiΓÇôYau threefolds with in∩¼ünite fundamental group:
+Theorem 1.2 (Theorem 6.4) . There exist exactly fourteen deformation classes of CalabiΓÇôY au
+threefolds with in∩¼ünite fundamental group. More precisely , six of them are of type A, and eight
+of them are of type K.
+It is remarkable that we can study CalabiΓÇôYau threefolds ver y concretely by simply assuming
+that their fundamental groups are in∩¼ünite. Recall that a fun damental gap in the classi∩¼ücation
+of algebraic threefolds is the lack of understanding of Cala biΓÇôYau threefolds. We hope that our
+results unveil an interesting class of CalabiΓÇôYau threefol ds and shed some light on the further
+investigation of general compact CalabiΓÇôYau threefolds.
+Structure of Paper
+--- TAIL (42) ---
+[9] S. Ferrara, J. A. Harvey, A. Strominger and C. Vafa, Secon d quantized mirror symmetry,
+Phys. Lett. B 361 (1995), 59ΓÇô65.
+[10] A. Grassi and D. Morrison, Automorphisms and the K┬¿ ahle r cone of certain CalabiΓÇôYau
+manifolds, Duke Math. J. 71 (1993), no. 3, 831ΓÇô838.
+[11] R. Hartshorne, Algebraic geometry, GTM 52, Springer-V erlag, New York-Heidelberg, 1977.
+[12] K. Hashimoto and A. Kanazawa, CalabiΓÇôYau Threefolds of Type K (II) Mirror Symmetry,
+preprint.
+[13] H. Ito and H. Ohashi, Classi∩¼ücation of involutions on En riques surfaces, arXiv:1302.2316.
+[14] Y. Kawamata, Flops connect minimal models, Publ. Res. I nst. Math. Sci. 44 (2008), 419ΓÇô423.
+28
+
+[15] A. Klemm and M. Mari╦£ no, Counting BPS states on the Enriq ues CalabiΓÇôYau, Comm. Math.
+Phys. 280 (2008), no. 1, 27ΓÇô76.
+[16] J. Koll┬┤ ar and S. Mori, Birational geometry of algebrai c varieties (English translation), Cam-
+bridge Tracts in Mathematics, 134, 1998.
+[17] S. Kondo, Enriques surfaces with ∩¼ünite automorphism gr oups, Japan. J. Math. 12 (1986),
+191ΓÇô282.
+[18] V. Lazi┬┤ c, K. Oguiso and T. Peternell, Automorphisms of CalabiΓÇôYau threefolds with Picard
+number three, arXiv:1310.8151.
+[19] M. Mari╦£ no, GromovΓÇôWitten invariants and topological strings: a progress report, Interna-
+tional Congress of Mathematicians Vol. III, 409ΓÇô419, Eur. M ath. Soc., Z┬¿ urich, 2006.
+[20] D. Maulik and R. Pandharipande, New calculations in Gro movΓÇôWitten theory, PAMQ 4
+(2008), 469ΓÇô500.
+[21] V. V. Nikulin, Finite groups of automorphisms of K┬¿ ahle rian surfaces of Type K3, Trudy
+Moskov. Mat. Obshch. 38 (1979), 75ΓÇô137.
+[22] V. V. Nikulin, Integer symmetric bilinear forms and som e of their geometric applications,
+Izv. Akad. Nauk SSSR Ser. Mat. 43 (1979), no. 1, 111ΓÇô177.
+[23] K. Oguiso, Automorphism groups of CalabiΓÇôYau manifold s of Picard number two, to appear
+in J. Alg. Geom.
+[24] K. Oguiso and J. Sakurai, CalabiΓÇôYau threefolds of quot ient type, Asian J. Math. 5 (2001),
+no.1, 43ΓÇô77.
+[25] O. T. OΓÇÖMeara, Introduction to quadratic forms, Spring er-Verlag, Berlin, 1973.
+[26] B. Saint-Donat, Projective models of K3 surfaces, Math . Z, 189 (1985), 1083ΓÇô1119.
+[27] S. -T. Yau, On the Ricci curvature of compact K┬¿ ahler man ifold and the complex MongeΓÇô
+Ampere equation I, Comm. Pure Appl. Math 31 (1978), no. 3, 339 ΓÇô411.
+Max Planck Institute for Mathematics
+Vivatsgasse 7, 53111 Bonn, Germany
+hashimoto@mpim-bonn.mpg.de
+Department of Mathematics, Harvard University
+1 Oxford Street, Cambridge MA 02138 USA
+kanazawa@cmsa.fas.harvard.edu
+29
+
+==========================================================================================
+### Hashimoto_Kanazawa_2015_TypeK_Mirror_Symmetry.txt  (1490 lines)
+--- HEAD (62) ---
+arXiv:1511.08778v4  [math.AG]  20 Jun 2016
+CalabiΓÇôYau Threefolds of Type K (II): Mirror Symmetry
+Kenji Hashimoto Atsushi Kanazawa
+Abstract
+A CalabiΓÇôYau threefold is called of type K if it admits an ┬┤ etale Galois covering by the product
+of a K3 surface and an elliptic curve. In our previous paper [16], bas ed on OguisoΓÇôSakuraiΓÇÖs
+fundamental work [24], we have provided the full classi∩¼ücation of Ca labiΓÇôYau threefolds of type
+K and have studied some basic properties thereof. In the present paper, we continue the study,
+investigating them from the viewpoint of mirror symmetry. It is show n that mirror symmetry
+relies on duality of certain sublattices in the second cohomology of th e K3 surface appearing in
+the minimal splitting covering. The duality may be thought of as a vers ion of the lattice duality
+of the anti-symplectic involution on K3 surfaces discovered by Nikulin [23]. Based on the duality,
+we obtain several results parallel to what is known for BorceaΓÇôVois in threefolds. Along the way,
+we also investigate the Brauer groups of CalabiΓÇôYau threefolds of t ype K.
+1 Introduction
+The present paper studies mirror symmetry and some topologi cal properties of CalabiΓÇôYau three-
+folds of type K. A CalabiΓÇôYau threefold 1 is a compact K┬¿ ahler threefold X with trivial canonical
+bundle Γäª3
+X Γê╝
+= OX and H 1(X, OX ) = 0. In [24], Oguiso and Sakurai call X a CalabiΓÇôYau three-
+fold of type K if it admits an ┬┤ etale Galois covering by the product of a K3 su rface and an elliptic
+curve. Among many candidates of such coverings, we can alway s ∩¼ünd a unique smallest one, up to
+isomorphism as a covering, and we call it the minimal splitti ng covering. The importance of this
+class of CalabiΓÇôYau threefolds comes from the fact that it is one of the two classes of CalabiΓÇôYau
+threefolds with in∩¼ünite fundamental group. In our previous work [16], based on OguisoΓÇôSakuraiΓÇÖs
+fundamental work, we have given the full classi∩¼ücation of Ca labiΓÇôYau threefolds of type K.
+Theorem 1.1 ([24, 16]) . There exist exactly eight CalabiΓÇôYau threefolds of type K, up t o deforma-
+tion equivalence. The equivalence class is uniquely determi ned by the Galois group of the minimal
+splitting covering, which is isomorphic to one of the follow ing combinations of cyclic and dihedral
+groups:
+C2, C 2 ├ù C2, C 2 ├ù C2 ├ù C2, D 6, D 8, D 10, D 12, and C2 ├ù D8.
+The Hodge numbers h1, 1 = h2, 1 are respectively given by 11, 7, 5, 5, 4, 3, 3, 3.
+In [16], we also obtain explicit presentations of the eight C alabiΓÇôYau threefolds of type K.
+Although CalabiΓÇôYau threefolds of type K are very special, t heir explicit nature makes them an
+exceptionally good laboratory for general theories and con jectures. Indeed, the simplest example,
+known as the Enriques CalabiΓÇôYau threefold, has been one of t he most tractable compact CalabiΓÇô
+Yau threefolds (for example [10, 19]). The objective of this paper is to investigate CalabiΓÇôYau
+threefolds of type K with a view toward self-mirror symmetry .
+1 We do not assume that X is simply-connected. One reason is that simply-connected C alabiΓÇôYau threefolds
+are not closed under mirror symmetry; a mirror partner of a si mply-connected CalabiΓÇôYau threefold may not be
+simply-connected [11]
+1
+
+Here is a brief summary of the paper. Let X be a CalabiΓÇôYau threefold of type K and ╧Ç : S ├ùE ΓåÆ
+X its minimal splitting covering, with a K3 surface S and an elliptic curve E. The geometry of
+X is equivalent to the G-equivariant geometry of the covering space S ├ù E, where G := Gal( ╧Ç)
+is the Galois group of the covering ╧Ç. Moreover, G turns out to be of the form G = H Γïè C2
+and it acts on each factor, S and E. Let MG := H 2(S, Z)G and NG := H 2(S, Z)H
+C2 (see Section
+2.1 for the notation). The former represents the G-equivariant algebraic cycles and the latter the
+transcendental cycles. The ∩¼ürst main result is an existence of duality between these lattices.
+Theorem 1.2 (Theorem 3.9) . There exists a lattice isomorphism U Γèò MG Γê╝
+= NG over the rational
+numbers Q (or some extension of Z), where U is the hyperbolic lattice.
+Recall that CalabiΓÇôYau threefolds of type K are close cousin s of BorceaΓÇôVoisin threefolds [6, 29],
+whose mirror symmetry stems from the lattice duality of the a nti-symplectic involution on K3
+surfaces discovered by Nikulin [23]. Theorem 1.2 can be thou ght of as an H-equivariant version
+of NikulinΓÇÖs duality, although it does not hold over Z. It also indicates the fact that X is self-
+mirror symmetric 2. Based on this fundamental duality, we obtain several resul ts on the Yukawa
+couplings (Theorem 4.3) and special Lagrangian ∩¼übrations ( Propositions 5.5 & 5.6) parallel to what
+is known for BorceaΓÇôVoisin threefolds (Voisin [29] and Gros sΓÇôWilson [13]). The mirror symmetry for
+BorceaΓÇôVoisin threefolds has a di∩¼Çerent ∩¼éavour from that for the complete intersection CalabiΓÇôYau
+--- TAIL (42) ---
+Math. Ann. 309 (1997), no. 3, 505ΓÇô531.
+[14] R. Harvey and H. B. Lawson, Calibrated geometries, Acta Math. 148 (1982), 47ΓÇô157.
+[15] K. Hashimoto, Finite Symplectic Actions on the K3 Latti ce, Nagoya Math. J. 206 (2012),
+99ΓÇô153.
+[16] K. Hashimoto and A. Kanazawa, CalabiΓÇôYau threefolds of type K (I) Classi∩¼ücation,
+arXiv:1409.7601
+[17] A. Kanazawa, CalabiΓÇôYau threefolds with in∩¼ünite funda mental group, CalabiΓÇôYau Manifolds
+and their Moduli Conference 2014, Proc. of Symposia in Pure M ath. 2016; 93: 331ΓÇô338.
+[18] A. Kanazawa and P. H. M. Wilson, Trilinear forms and Cher n classes of CalabiΓÇôYau threefolds,
+Osaka J. Math. Vol 51. No 1, 203ΓÇô213.
+[19] A. Klemm and M. Mari╦£ no, Counting BPS states on the Enriq ues CalabiΓÇôYau, Comm. Math.
+Phys. 280 (2008), 27ΓÇô76.
+[20] B. Lian and S. -T. Yau, Arithmetic properties of mirror m ap and quantum coupling, Comm.
+Math. Phys. 176 (1996) 163ΓÇô192.
+[21] V. V. Nikulin, Finite groups of automorphisms of K┬¿ ahle rian surfaces of Type K3, Trudy
+Moskov. Mat. Obshch. 38 (1979), 75ΓÇô137.
+[22] V. V. Nikulin, Integer symmetric bilinear forms and som e of their geometric applications, Izv.
+Akad. Nauk SSSR Ser. Mat. 43 (1979), no. 1, 111ΓÇô177.
+[23] V. V. Nikulin, Discrete re∩¼éection groups in Lobachevsk y spaces and algebraic surfaces, Proc.
+Int. Congr. Math. Berkeley 1986, Vol. 1, pp. 654ΓÇô669.
+[24] K. Oguiso and J. Sakurai, CalabiΓÇôYau threefolds of quot ient type, Asian J. Math. Vol. 5, No.1,
+43ΓÇô78.
+[25] O. T. OΓÇÖMeara, Introduction to quadratic forms, Spring er-Verlag, Berlin, 1973.
+[26] F. Scattone, On the compacti∩¼ücation of moduli spaces fo r algebraic K3 surfaces, Mem. AMS
+70 (1987) No.374.
+[27] J. Stienstra and F. Beukers, On the PicardΓÇôFuchs equati on and the formal Brauer group of
+certain elliptic K3-surfaces, Math. Ann. 271 (1985), no.2, 269ΓÇô304.
+[28] A. Strominger, S. -T. Yau and E. Zaslow, Mirror symmetry is T-duality, Nuclear Physics B
+479 (1-2): 243ΓÇô259 (1996).
+[29] C. Voisin, Miroirs et involutions sur les surfaces K3, i n Journees de Geometrie Algerique dΓÇÖOrsey
+(Orsay, 1992), Asterisque 218, Soc. Math. France, Paris, 19 92, 273ΓÇô323.
+[30] S. -T. Yau, On the Ricci curvature of compact K┬¿ ahler manifold and the complex MongeΓÇôAmpere
+equation I, Comm. Pure Appl. Math 31 No. 3, 339ΓÇô411 (1978).
+24
+
+Graduate School of Mathematical Sciences, The University o f Tokyo,
+3-8-1 Komaba, Maguro-ku, Tokyo, 153-8914, Japan
+kenji.hashimoto.math@gmail.com
+Department of Mathematics, Harvard University
+One Oxford Street, Cambridge MA 02138 USA
+kanazawa@cmsa.fas.harvard.edu
+25
+
+==========================================================================================
+### Lee_2021_NonGorenstein_Involutions.txt  (659 lines)
+--- HEAD (62) ---
+arXiv:2111.11125v1  [math.AG]  22 Nov 2021
+CALABIΓÇôY AU THREEFOLDS WITH NON-GORENSTEIN
+INVOLUTIONS
+NAM-HOON LEE
+Abstract. The concept of non-Gorenstein involutions on CalabiΓÇôYau
+threefolds is a higher dimensional generalization of non-s ymplectic invo-
+lutions on K3 surfaces. We present some elementary facts about CalabiΓÇô
+Yau threefolds with non-Gorenstein involutions. We give a c lassi∩¼ücation
+of the CalabiΓÇôYau threefolds of Picard rank one with non-Gor enstein
+involutions whose ∩¼üxed locus is not zero-dimensional.
+1. Introduction
+A CalabiΓÇôYau manifold is a compact K┬¿ ahler manifold with trivial canon-
+ical class such that the intermediate cohomology groups of i ts structure
+sheaf are trivial ( hi(OX ) = 0 for 0 <i<n = dim(X)). If ╧ü is an involution
+on X, then ╧üΓêù acts as a multiplication by +1 or ΓêÆ1 on H 0(X, Γäª n
+X ) since
+dimH 0(X, Γäª n
+X ) = 1. In this note, an involution ╧ü of a CalabiΓÇôYau manifold
+will be said to be Gorenstein if ╧üΓêù(╧ë) = ╧ë for each ╧ë Γêê H 0(X, Γäª n
+X ) and
+non-Gorenstein otherwise. The non-symplectic involutions on K3 surfaces,
+which are CalabiΓÇôYau twofolds, are non-Gorenstein in this d e∩¼ünition. Note
+that Enriques surfaces, which form an important class of alg ebraic surfaces,
+are quotients of K3 surfaces by ∩¼üxed-point-free non-Gorenstein involutions .
+Non-Gorenstein (so non-symplectic) involutions on K3 surfaces have been
+classi∩¼üed by V.V. Nikulin ([17, 18, 19, 20]) and they have a re markable
+property of the mirror symmetry of lattice polarized K3 surfaces, which
+enabled C. Voisin ([24]) and C. Borcea ([5]) to build their mi rror pairs of
+CalabiΓÇôYau threefolds. They have also been used in producin g many new
+examples ofG2-manifolds ([9, 13]). Seeing that there are rich geometries and
+applications concerning non-Gorenstein involutions on K3 surfaces, it seems
+natural to consider non-Gorenstein involutions on CalabiΓÇô Yau threefolds. In
+this note, we present some elementary ∩¼ündings about non-Gor enstein invo-
+lutions on CalabiΓÇôYau threefolds with some examples. It tur ns out that a
+non-Gorenstein involution is not ∩¼üxed-point-free and has 1 6 ∩¼üxed points if
+the ∩¼üxed locus is zero-dimensional (Theorem 2.5). So there a re no smooth
+three-dimensional generalizations of Enriques surfaces. The next simplest
+CalabiΓÇôYau threefolds with non-Gorenstein involutions wo uld be the ones
+that are of Picard rank one. We consider the case that the ∩¼üxed locus
+2000 Mathematics Subject Classi∩¼ücation. 14J32, 14J50, 14J45.
+Key words and phrases. CalabiΓÇôYau threefold, involution, Q -Fano threefold.
+1
+
+2 NAM-HOON LEE
+is not zero-dimensional and the Picard rank of CalabiΓÇôYau th reefolds are
+one. Almost nothing is known for the classi∩¼ücation of genera l CalabiΓÇôYau
+threefolds, even for the case of Picard rank one. However one s with such
+non-Gorenstein involutions turn out to be closely related w ith Q -Fano three-
+folds with some speci∩¼üc cyclic singularities. With this rel ation, we show that
+there are ∩¼ünitely many families of such CalabiΓÇôYau threefol ds (Theorem 2.9)
+and give a classi∩¼ücation of CalabiΓÇôYau threefolds of Picard number one with
+non-Gorenstein involutions with respect to H 3,H ┬╖c2,N ands (Tables 1, 2,
+3) with sharp bounds, where H is an ample generator of the Picard group
+of the CalabiΓÇôYau threefolds, c2 is the second Chern class, N is the number
+of isolated ∩¼üxed points of the involutions and s is the involution index.
+2. Non-Gorenstein involutions on CalabiΓÇôYau threefolds
+Let X be a CalabiΓÇôYau threefold and ╧ü be an involution on it. Let p be
+a ∩¼üxed point of ╧ü. Borrowing arguments from [8], one can show that there
+exists a local holomorphic coordinate system z1,z 2,z 3 around p such that
+(1) ╧ü(z1,z 2,z 3) = (z1,z 2, ΓêÆz3) if ╧ü is Gorenstein and
+(2) ╧ü(z1,z 2,z 3) = ( ΓêÆz1, ΓêÆz2, ΓêÆz3) or ╧ü(z1,z 2,z 3) = ( z1,z 2, ΓêÆz3) if ╧ü is
+non-Gorenstein.
+--- TAIL (42) ---
+Verlag, pp. 1-247.
+
+CALABIΓÇôYAU THREEFOLDS WITH NON-GORENSTEIN INVOLUTIONS 13
+[12] Kawamata, Yujiro Boundedness of Q -Fano threefolds. Proceedings of the Inter-
+national Conference on Algebra, Part 3 (Novosibirsk, 1989) , 439ΓÇô445, Contemp.
+Math., 131, Part 3, Amer. Math. Soc., Providence, RI, 1992.
+[13] Kovalev, Alexei; Lee, Nam-Hoon K3 surfaces with non-symplectic involution and
+compact irreducible G2-manifolds. Math. Proc. Cambridge Philos. Soc. 151 (2011),
+no. 2, 193ΓÇô218.
+[14] Lee, Nam-Hoon CalabiΓÇôYau coverings over some singular varieties and new C alabiΓÇô
+Yau 3-folds with Picard number one. Manuscripta Math. 125 (2008), no. 4, 531ΓÇô547.
+[15] Lee, Nam-Hoon A type of the Lefschetz hyperplane section theorem on Q -Fano
+3-folds with Picard number one and 1
+2 (1,1,1)-singularities. Geom. Dedicata 159
+(2012), 41ΓÇô49.
+[16] Lee, Nam-Hoon CalabiΓÇôYau double coverings of FanoΓÇôEnriques threefolds. Proc.
+Edinb. Math. Soc. (2) 62, no. 1, 107ΓÇô114 (2019).
+[17] Nikulin, V.V. Finite groups of automorphisms of K┬¿ ahlerian K3 surfaces . Proc.
+Moscow Math. Soc. 2 (1980), 71.135.
+[18] Nikulin, V.V. Integer symmetric bilinear forms and some of their geometri c appli-
+cations. Izv. Akad. Nauk SSSR Ser. Mat. 43 (1979), 111ΓÇô177, 238. English trans-
+lation: Math. USSR Izvestia 14 (1980) 103ΓÇô167.
+[19] Nikulin, V.V. Quotient-groups of groups of automorphisms of hyperbolic f orms
+by subgroups generated by 2-re∩¼éections . Algebro-geometric applications, J. Soviet
+Math. 22 (1983), 1401ΓÇô1476
+[20] Nikulin, V. V. Discrete re∩¼éection groups in Lobachevsky spaces and algebr aic sur-
+faces. Proceedings of the International Congress of Mathematicia ns, Vol. 1, 2
+(Berkeley, Calif., 1986), 654ΓÇô671, Amer. Math. Soc., Provi dence, RI, 1987.
+[21] Sano, Takeshi On classi∩¼ücations of non-Gorenstein Q-Fano 3-folds of Fano index
+1. J. Math. Soc. Japan 47 (1995), no. 2, 369ΓÇô380.
+[22] Sano, Takeshi Classi∩¼ücation of non-Gorenstein Q-Fano d-folds of Fano ind ex
+greater than d ΓêÆ 2. Nagoya Math. J. 142 (1996), 133ΓÇô143.
+[23] Takagi, Hiromichi On classi∩¼ücation of Q-Fano 3-folds of Gorenstein index 2. I, II.
+Nagoya Math. J. 167 (2002), 117ΓÇô155, 157ΓÇô216.
+[24] Voisin, Claire Miroirs et involutions sur les surfaces K3. Journ┬┤ ees de G┬┤ eom┬┤ etrie
+Alg┬┤ ebrique dΓÇÖOrsay (Orsay, 1992). Ast┬┤ erisque No. 218 (1993), 273ΓÇô323.
+Department of Mathematics Education, Hongik University 42 -1, Sangsu-
+Dong, Mapo-Gu, Seoul 121-791, Korea
+Email address : nhlee@hongik.ac.kr
+School of Mathematics, Korea Institute for Advanced Study, Dongdaemun-
+gu, Seoul 130-722, South Korea
+Email address : nhlee@kias.re.kr
+
+==========================================================================================
+### Oguiso_2024_Positive_Entropy_Automorphisms.txt  (842 lines)
+--- HEAD (62) ---
+arXiv:2401.04298v2  [math.AG]  23 Nov 2024
+FIBERED CALABI-YAU THREEFOLDS WITH RELATIVE
+AUTOMORPHISMS OF POSITIVE ENTROPY AND
+c2-CONTRACTIONS
+KEIJI OGUISO
+Abstract. We show that an abelian ∩¼übered Calabi-Yau threefold with a positive en tropy
+automorphism preserving the ∩¼übration is unique up to isomorphisms a s ∩¼übered varieties.
+We also give a fairly explicit structure theorem of an elliptically ∩¼übered C alabi-Yau three-
+fold with a birational automorphism of ΓÇ¥positive entropyΓÇ¥ preservin g the ∩¼übration.
+1. Introduction
+There are a lot of interesting projective surface automorphisms o f positive entropy (see
+e.g. [Mc16], [Ue16], [OY20] and references therein). Target surfac es are necessarily bira-
+tional to either P2, K3 surfaces, abelian surfaces or Enriques surfaces by a result o f Cantat
+([Ca99]). In [Og14], we discussed some di∩¼âculty to construct ΓÇ¥intere stingΓÇ¥ biregular auto-
+morphisms of positive entropy of a smooth projective vaeriety of d imension greater than
+or equal to three. There we considered that primitive automorphis ms of positive entropy
+introduced by Zhang [Zh09] are interesting ones and gave such a Ca labi-Yau threefold
+example and a rational threefold example found ∩¼ürst by Truong and me [OT15] (see also
+[Og19] for further progress).
+In this paper, we continue to discuss the same kind of problems but f rom a completely
+di∩¼Çerent view point. We study ∩¼übered Calabi-Yau threefolds with equ ivariant automor-
+phisms of positive entropy, hence, non primitive ones. The aim of this paper is to point
+out that the existence of such an automorphism gives rather stro ng constraint of the tar-
+get Calabi-Yau threefold; the existence of such an automorphism u niquely determines the
+∩¼übered Calabi-Yau threefold when it is an abelian ∩¼übered Calabi-Yau th reefold (Theorem
+1.2) and gives fairly explict concrete structure of the ∩¼übered Calab i-Yau threefolds when
+they are elliptically ∩¼übered threefolds (Theorem 1.5), with various ex amples related (Ex-
+amples 1.3, 2.11). This is not the case for pluricanocical ∩¼übrations an d maximally rational
+connected ∩¼übrations (Examples 1.3 and 1.7).
+Unless stated otherwise, we work over C. In order to state our main results, we ∩¼üx a few
+terminologies ∩¼ürst.
+We denote by N 1(V ) the free Z-module of ∩¼ünite rank generated by the numerically
+equivalence classes of Cartier divisors on a normal projective varie ty V . Then Aut( V )
+acts naturally on N 1(V ). We denote N 1(V ) ΓèùZ Q (resp. N 1(V ) ΓèùZ R) by N 1(V )Q (resp.
+N 1(V )R).
+2010 Mathematics Subject Classi∩¼ücation. 14J32, 14J50.
+The author is partially supported by JSPS Grant-in-Aid (S) 15H0573 8, JSPS Grant-in-Aid (B) 15H03611
+and NCTS scholar program.
+1
+
+FIBERED CALABI-YAU THREEFOLDS 2
+We call a surjective morphism f : V ΓåÆ B from a normal projective variety V to a normal
+projective variety B with connected ∩¼übers a ∩¼über space, a ∩¼übration, or a contraction. Two
+∩¼über spaces f : V ΓåÆ B and f ΓÇ▓ : V ΓÇ▓ ΓåÆ BΓÇ▓ are isomorphic (resp. birationally isomorphic) if
+there are isomorphisms ╧äV : V ΓåÆ V ΓÇ▓ and ╧äB : B ΓåÆ BΓÇ▓ (resp. birational maps ╧äV : V /axisshort/axisshort/arrowaxisrightV ΓÇ▓
+and ╧äB : B /axisshort/axisshort/arrowaxisrightBΓÇ▓) such that ╧äB Γùª f = f ΓÇ▓ Γùª ╧äV .
+Let f : V ΓåÆ B be a ∩¼über space. We denote by Aut( V ) the group of biregular automor-
+phisms of V and de∩¼üne its subgroups Aut( f ) and Aut( V /B) by
+Aut(f ) := {g Γêê Aut(V ) | f Γùª g = gB Γùª f ΓêâgB Γêê Aut(B)},
+Aut(V /B) := {g Γêê Aut(V ) | f Γùª g = f } Γèé Aut(f ).
+We de∩¼üne Bir ( f ) and Bir ( V /B) by replacing Aut( V ) and Aut( B) above by Bir ( V ) and
+Bir (B), the groups of birational automorphisms of V and B. We call a group G virtually
+abelian if G has an abelian subgroup of ∩¼ünite index.
+An automorphism g Γêê Aut(V ) of a smooth projective variety V is of positive entropy
+if and only if the ∩¼ürst dynamical degree d1(g) of g, which is equal to the spectral radius
+of gΓêù|N 1(V ) when g Γêê Aut(V ), is strictly great than 1. Otherwise, we have d1(g) = 1 and
+we say that g is of zero entropy. See the original paper [DS05] and a survey [Og14 ] and
+references therein, for the precise de∩¼ünition of entropy, dynam ical degrees and their basic
+properties that we need in this paper.
+We call a smooth projective threefold X a Calabi-Yau threefold if OX(KX ) Γëâ O X and
+╧Ç1(X an) = {1}, where X an is the underlying complex manifold of X. Let f : X ΓåÆ B be a
+∩¼übration from a Calabi-Yau threefold X. Then smooth ∩¼übers of f are either K3 surfaces
+--- TAIL (42) ---
+braic geometry, Contemp. Math. 422, (2007) 173ΓÇô185.
+[Og14] K. Oguiso, : Some aspects of explicit birational geometry inspired by co mplex dynamics . Pro-
+ceedings of the International Congress of Mathematicians, Seou l 2014. Vol.II, 695ΓÇô721, Kyung
+Moon Sa, Seoul 2014.
+[Og19] K. Oguiso, : Pisot units, Salem numbers, and higher dimensional project ive manifolds with
+primitive automorphisms of positive entropy , Int. Math. Res. Not. IMRN (2019) 1373ΓÇô1400.
+[Og23] K. Oguiso, : Abelian or elliptically ∩¼übered Calabi-Yau threefolds with relative automorphisms of
+positive entropy, a report of Kinosaki algebraic geometry proceedings 2023 (in Jap anese).
+[OS01] K. Oguiso and J. Sakurai, : Calabi-Yau threefolds of quotient type , Asian J. Math. 5 (2001)
+43ΓÇô77.
+[OP98] K. Oguiso, Th. Peternell, : Calabi-Yau threefolds with positive second Chern class , Comm. Anal.
+Geom. 6 (1998) 153ΓÇô172.
+[OT15] K. Oguiso, T.-T. Truong, : Explicit examples of rational and Calabi-Yau threefolds wi th primitive
+automorphisms of positive entropy , J. Math. Sci. Univ. Tokyo 22 (2015) 361ΓÇô385.
+[OY20] K. Oguiso, X. Yu, : Minimum positive entropy of complex Enriques surface autom orphisms,
+Duke Math. J. 169 (2020) 3565ΓÇô3606.
+[Sa84] F. Sakai, : Weil divisors on normal surfaces , Duke Math. J. 51 (1984) 877ΓÇô887.
+[Sc88] C. Schoen. : On ∩¼über products of rational elliptic surfaces with section . Math. Z. 197 (1988)
+177ΓÇô199.
+[Tr15] T.-T. Truong,: (Relative) dynamical degrees of rational maps over an algeb raic closed ∩¼üeld ,
+arXiv:1501.01523.
+[Tr20] T.-T. Truong,: Relative dynamical degrees of correspondences over a ∩¼üeld o f arbitrary charac-
+teristic, J. Reine Angew. Math. 758 (2020) 139ΓÇô182.
+[Ue75] K. Ueno, : Classi∩¼ücation theory of algebraic varieties and compact co mplex spaces. Lecture Notes
+in Mathematics, 439, Springer-Verlag, 1975.
+[Ue16] T. Uehara, : Rational surface automorphisms with positive entropy , Ann. Inst. Fourier 66 (2016)
+377ΓÇô432.
+[VZ01] E. Viehweg, K. Zuo, : On the isotriviality of families of projective manifolds ov er curves , J.
+Algebraic Geom. 10 (2001) 781ΓÇô799.
+
+FIBERED CALABI-YAU THREEFOLDS 17
+[Wi97] P. M. H. Wilson, : The role of c2 in Calabi-Yau classi∩¼ücation ΓÇô a preliminary survey , Mirror
+symmetry, II, AMS/IP Stud. Adv. Math., vol. 1, Amer. Math. Soc., Providence, RI, 1997, pp.
+381ΓÇô392.
+[Yu23] X. Yu, : K3 surface entropy and automorphism groups , arXiv:2211.07526, to appear in J.
+Algebraic Geom.
+[Zh09] D.-Q. Zhang, : Dynamics of automorphisms on projective complex manifolds , J. Di∩¼Çerential
+Geom. 82 (2009) 691ΓÇô722.
+Mathematical Sciences, the University of Tokyo, Meguro Kom aba 3-8-1, Tokyo, Japan,
+and National Center for Theoretical Sciences, Mathematics Division, National Taiwan
+University, Taipei, Taiwan
+Email address : oguiso@ms.u-tokyo.ac.jp

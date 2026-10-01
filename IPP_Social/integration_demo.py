@@ -165,6 +165,7 @@ def run(use_live: bool = False) -> int:
         "agent_ids": ["Codex_01_Alice", "Codex_16_Ruby"]}).payload
     ok_all &= check(f"swarm started (goal={r.get('goal_id')}, "
                     f"{len(r.get('agents', []))} agents)", r.get("ok"))
+    goal_id = r.get("goal_id")
     t0 = time.time()
     while time.time() - t0 < 180:
         st = portal.invoke("swarm", {"op": "status"}).payload["status"]
@@ -174,7 +175,7 @@ def run(use_live: bool = False) -> int:
     ok_all &= check("both agents completed",
                     st["done"] >= 2 and st["error"] == 0)
     goals = portal.invoke("discover", {"op": "goals"}).payload["goals"]
-    goal = next(g for g in goals if g["goal_id"] == "integration-demo")
+    goal = next(g for g in goals if g["goal_id"] == goal_id)
     ok_all &= check("goal folder has 2 tasks", goal["task_count"] == 2)
     mon = portal.invoke("monitor", {"since": 0}).payload
     ok_all &= check(f"monitor streamed {len(mon['events'])} events",

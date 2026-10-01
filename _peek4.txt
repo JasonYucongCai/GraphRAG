@@ -1,0 +1,327 @@
+
+==========================================================================================
+### Cynk_KocelCynk_2025_Fibrations_Double_Octics.txt  (743 lines)
+--- HEAD (62) ---
+arXiv:2504.10759v1  [math.AG]  14 Apr 2025
+ELLIPTIC AND K3 FIBRATIONS ON DOUBLE OCTIC CALABI-YAU
+THREEFOLDS
+S LA WOMIR CYNK AND BEATA KOCELΓÇôCYNK
+Abstract. We study fibrations by elliptic curves and K3 surfaces of double octic Calabi-
+Yau threefolds determined by singular lines and points of multiplicity at least 4 of the
+defining octic arrangement. As a consequence we conclude that every double octic admits
+many elliptic and K3 fibrations. We apply descriptions of some K3 fibrations to construct
+a birational map between elements of two families of double octics.
+Introduction
+In this note we study fibrations on double octic Calabi-Yau threefolds, by a Calabi-Yau
+threefold we mean a smooth, complex, projective manifold X with trivial canonical line
+bundle ╧ëX Γê╝= OX and vanishing first cohomology of the structure sheaf H 1(OX) = 0. A
+double octic is a Calabi-Yau threefold which is a resolution of singularities of a double
+covering of the projective space P3 branched along a union of eight planes (satisfying some
+mild assumptions).
+Double octics form a relatively small but very suitable for explicit studies family of Calabi-
+Yau threefolds. They provide a rich source of examples of Calabi-Yau threefilds with special
+properties including: Calabi-Yau threefold in characterictic 3 with no lifting to characteristic
+zero, counter-example to Bogomolov-Tian-Todorov in positive characteristic ([7]), example of
+Calabi-Yau threefold with trivial monodromy and no smooth filling ([9]), counter example to
+N┬┤ eron-Ogg-Shafarevich criterion for Calabi-Yau threefolds ([3]), examples of one parameter
+families of Calabi-Yau threefolds without a point of Maximal Unipotent Monodromy ([8]),
+examples of Hilbert modular Calabi-Yau threefolds ([6]). In several of these construction a
+crucial role plays an explicit description of an elliptic or Kummer fibrations.
+If X ΓêÆ ΓåÆB is a fibration of a Calabi-Yau threefold, then the generic fiber Xb := F ΓêÆ1(b) is
+of one of the following three types: elliptic curve, K3 surface abelian surface. P.M.H. Wilson
+gave a characterization of the three possibilities in terms of the k┬¿ ahler cone ([25]) and a
+condition for existence of an elliptic fibration on a Calabi-Yau threefold ([25]). Oguiso and
+Peternell ([23]) proved that on a Calabi-Yau threefold there exists only finite number of
+elliptic or K3 fibrations.
+Existence of elliptic or K3 fibrations for a Calabi-Yau manifold have singificant conse-
+quences for its geometry ([13, 15, 16]), elliptic Callabi-Yau threefolds play special role in
+applications in physics ([18, 20]). Majority of examples originating from best known con-
+structions of Calabi-Yau threefolds admits an elliptic fibration (f.i. see [14]). In fact it is
+2010 Mathematics Subject Classification. Primary: 14J32, Secondary: 14D06.
+Key words and phrases. CalabiΓÇôYau threefold, double octic, automorphism, K3 fibration.
+Authors were partially supported by National Science Centre, Poland, grant No. 2020/39/B/ST1/03358.
+1
+
+2 S LA WOMIR CYNK AND BEATA KOCELΓÇôCYNK
+expected that any Calabi-Yau threefold of sufficiently large Picard number admits an elliptic
+fibration.
+In the section 2. we briefly recall properties of double octic Calabi-Yau threefolds. In the
+further sections we describe the following type of fibrations on a double octic
+ΓÇó an elliptic fibration determined by lines through an arrangement point P of multi-
+plicity at least 4,
+ΓÇó an elliptic fibration determined by lines intersecting two disjoint double or triple
+arrangement lines,
+ΓÇó a Kummer fibration determined by a pair of fourfold points,
+ΓÇó a K3 fibration determined by planes through a double or triple arrangement line,
+ΓÇó a K3 fibration determined by a pencil of quadrics containing two pairs of double or
+triple arrangement line.
+As an application of fibrations of the last type we find a birational map between elements
+of families of double octics No. 35 and No. 71.
+1. Double octic Calabi-Yau manifold
+A double octic is a Calabi-Yau threefold defined as a (crepant) resolution of singularities
+of a double covering of the projective space P3 branched along a union of eight planes
+D = P1 Γê¬ ┬╖ ┬╖ ┬╖ Γê¬P8.
+If we denote by Fi(x, y, z, t) the linear equation of the plane Pi then the singular double octic
+is given in the weighted projective space P(1, 1, 1, 1, 4) by the following equation
+u2 = F1(x, y, z, t) ┬╖ ┬╖ ┬╖F8(x, y, z, t).
+--- TAIL (42) ---
+temp. Math. 24 (2022), no. 8, Paper No. 2150055, 15 pp.
+[10] S. Cynk, T. Szemberg, Double covers and CalabiΓÇôYau varieties , Banach Center Publ. 44 (1998), 93ΓÇô
+101.
+[11] A. Czarnecki, Counting points on double octic Calabi-Yau threefolds over finite fields , Ann. Polon.
+Math. 125 (2020), no. 3, 215-227.
+[12] S. Filipazzi, C. D. Hacon, R. Svaldi, Boundedness of elliptic CalabiΓÇôYau threefolds . J. Eur. Math. Soc.
+(2024), published online first. DOI 10.4171/JEMS/1467
+[13] A. Grassi, T. Weigand, Elliptic threefolds with high Mordell-Weil rank , Commun. Number Theory
+Phys. 16 (2022), no. 4, 733ΓÇô759.
+[14] Y,-Ch. Huang, W. Taylor, Comparing elliptic and toric hypersurface Calabi-Yau threefolds at large
+Hodge numbers. J. High Energy Phys. 2019, no. 2, 087, front matter+91 pp.
+[15] K. Hulek, R. Kloosterman Calculating the Mordell-Weil rank of elliptic threefolds and the cohomology
+of singular hypersurfaces . Ann. Inst. Fourier (Grenoble) 61 (2011), no. 3, 1133ΓÇô1179.
+[16] A. Klemm, J. Manschot, T. Wotschke, Quantum geometry of elliptic Calabi-Yau manifolds . Commun.
+Number Theory Phys. 6 (2012), no. 4, 849ΓÇô917.
+[17] P. Lairez, Computing periods of rational integrals, Mathematics of Computation, Vol. 85, Number 300
+(2016), 1719-1752.
+[18] N. Leung, S.-T. Yau, Mirror symmetry of Fourier-Mukai transformation for elliptic Calabi-Yau man-
+ifolds. The many facets of geometry, 299ΓÇô323, Oxford Univ. Press, Oxford, 2010.
+[19] C. Meyer, Modular Calabi-Yau threefolds. Fields Institute Monographs, 22. American Mathematical
+Society, Providence, RI, 2005.
+
+14 S LA WOMIR CYNK AND BEATA KOCELΓÇôCYNK
+[20] G. Martini, W. Taylor, 6D F-theory models and elliptically fibered Calabi-Yau threefolds over semi-toric
+base surfaces, J. High Energy Phys. 2015, no. 6, 061, front matter+38 pp.
+[21] D. R. Morrison, D. S. Park, F-theory and the Mordell-Weil group of elliptically-fibered Calabi-Yau
+threefolds, J. High Energy Phys. 2012, no. 10, 128, front matter + 39 pp.
+[22] K. Oguiso, On algebraic fiber space structures on a Calabi-Yau 3-fold . With an appendix by Noboru
+Nakayama. Internat. J. Math. 4 (1993), no. 3, 439ΓÇô465.
+[23] K. Oguiso and T. Peternell, Calabi-Yau threefolds with positive second Chern class, Comm. in Analysis
+and Geometry, 6 (1998), p. 153-172.
+[24] U. Persson, Double sextics and singular K-3 surfaces . Algebraic geometry, Sitges (Barcelona), 1983,
+262-328. Lecture Notes in Math., 1124 Springer-Verlag, Berlin, 1985 P. M. H. Wilson, The existence
+of elliptic fibre space structures on Calabi-Yau threefolds. II . Math. Proc. Cambridge Philos. Soc. 123
+(1998), no. 2, 259ΓÇô262.
+[25] P. M. H. Wilson, The existence of elliptic fibre space structures on Calabi-Yau threefolds . Math. Ann.
+300 (1994), no. 4, 693ΓÇô703.
+Institute of Mathematics, Jagiellonian University,  Lojasiewicza 6, 30-348 Krak┬┤ow, Poland
+Email address : slawomir.cynk@uj.edu.pl
+Department of Applied Mathematics, F aculty of Computer Science and Telecommunica-
+tions, Cracow University of Technology, ul. W arszawska 24, 31-155 Krak┬┤ow, POLAND
+Email address : beata.kocel-cynk@pk.edu.pl
+
+==========================================================================================
+### Oczko_2024_Semistable_Degenerations_Double_Octics.txt  (2578 lines)
+--- HEAD (62) ---
+SEMISTABLE DEGENERATIONS OF DOUBLE OCTICS
+MARCIN OCZKO
+Abstract. We present an algorithm for computing semistable degeneration of double octic
+Calabi-Yau threefolds. Our method has a combinatorial representation by the means of
+double octic diagrams. The proposed algorithm is applicable both in classical context over
+a complex disk as well as in arithmetic setting over a spectrum of DVR. We illustrate
+algorithmΓÇÖs efficacy through three examples where we compute semistable degeneration and
+limiting mixed Hodge structure for explicit families of double octics.
+1. introduction
+The main goal of the present article is to develop an efficient method of constructing
+semistable reduction of a one-parameter family of Calabi-Yau threefolds of double octic
+type. A Calabi-Yau threefold is a smooth, complex, projective manifold of dimension 3 with
+trivial canonical bundle and vanishing first Betti number. Calabi-Yau threefolds are three
+dimensional analogons of elliptic curves and K3 surfaces, contrary to the lower dimensional
+cases Calabi-Yau threefolds are not all homeomorphic. It is even not clear that they live in
+a finite number of families or that the numerical invariants (the Euler characteristic, Hodge
+numbers) are bounded.
+Semistable degenerations and their associated monodromy weight spectral sequence are pow-
+erful tools to study algebraic schemes in both analytic and arithmetic setting (cf. [8], [6],
+[5], [12]).
+Semistable degenerations of families of elliptic curves are well-understood, in fact singular
+fibers of any relatively minimal family of elliptic curves are classified. Any semistable degen-
+eration of K3 surfaces has a modification which is a Kulikov model (provided all components
+of the central fiber are k├ñhler). There are three types of central fibers of a Kulikov model (cf.
+[10, 15]) depending on the unipotency index of the local monodromy. A similar phenomenon
+dose not hold for degenerations of Calabi-Yau threefolds (cf. [3]) where monodromies do not
+classify types of central fiber. One of the main obstacles for developing a relevant theory is
+a lack of examples.
+Computation of a semistable degeneration often requires intricate geometric reasoning and
+complex cohomological computations that make the straightforward approach infeasible.
+TheauthorwaspartiallysupportedbyNationalScienceCentre, Poland, grantNo. 2020/39/B/ST1/03358.
+Marcin Oczko: Jagiellonian University, Faculty of Mathematics and Computer Science, Cracow, Poland,
+email: marcin.oczko@im.uj.edu.pl
+Mathematics Subject Classification: 14D06, 14E15, 14J32
+1
+arXiv:2410.00553v3  [math.AG]  6 Feb 2025
+
+In this paper we present an explicit algorithm for computing semistable degeneration of
+one-parameter families of double octic Calabi-Yau threefolds. A double octic is a crepant
+resolution of a double cover of the projective spaceP3 branched along anoctic arrangement
+which is an arrangement of eight planes satisfying some very mild generality conditions.
+Double octic Calabi-Yau threefolds are very suitable for explicit computations as they admit
+an explicit geometric (or even combinatorial) description, while on the other hand they are
+rich enough to provide examples of many geometric and arithmetic phenomena.
+One-parameter families of double octics were classified in [13], there are exactly 64 one-
+parameter families of double covers ofP3 branched along an octic arrangementX ΓêÆ ΓåÆP1 \ ╬ú
+all of them over a complement of a finite set╬ú in the projective lineP1. A degeneration ofX
+at a pointw Γêê ╬ú is given by a complement ofX, it is not uniquely determined by the family
+X, but it depends on an explicit parametrization. We shall consider only degenerations,
+when Xw is also defined by a double cover ofP3 branched along an octic arrangement. In
+this situation, the octic arrangement atw has different singularities than other fibers ofX.
+As a consequence, a fiberwise resolution of singularities of generic fibers produces only a
+partial resolution of singularities of the degenerate fiberXw.
+To keep track of singularities of the degenerate fiber at each step of a resolution, we in-
+troduce octic diagrams (sect. 4). From the combinatorial analysis of octic diagrams we
+are able to compute singularities of central fibers in each of eleven types of degenerations
+(described in Appendix A). As a consequence we prove that there are four types of singu-
+larities in the central fiber (sect. 4). From this local description of a partial resolution we
+derive singularities of the degenerate fiber for every degeneration listed in Appendix B. Then
+the semistable reduction can be constructed by blowing up singular locus and taking finite
+coverings. Important cohomological information relating the central and generic fibers of a
+semistable degeneration are contained in the Clemens-Schmidt and the monodromy weight
+--- TAIL (42) ---
+[1] Tymoteusz Chmiel and Marcin Oczko. ΓÇ£Counterexample to N├⌐ron-Ogg-Shafarevich cri-
+terion for Calabi-Yau threefoldsΓÇ¥. In: (2024). arXiv: 2309 . 04008 [math.AG]. url:
+https://arxiv.org/abs/2309.04008.
+[2] Slawomir Cynk and Beata Kocel-Cynk. ΓÇ£Classification of Double Octic Calabi-Yau
+Threefolds with h 1,2Γëñ 1 defined by an Arrangement of Eight PlanesΓÇ¥. In:Communica-
+tions in Contemporary Mathematics22(Nov.2018). doi: 10.1142/S0219199718500827.
+[3] S┼éawomir Cynk and Duco van Straten. ΓÇ£A special CalabiΓÇôYau degeneration with trivial
+monodromyΓÇ¥. In:Communications in Contemporary Mathematics24.08 (2021).
+[4] Slawomir Cynk and Tomasz Szemberg. ΓÇ£Double covers ofP 3 and Calabi-Yau varietiesΓÇ¥.
+In: Banach Center Publications44 (Mar. 1999).doi: 10.4064/-44-1-93-101.
+[5] Charles F. Doran, Andrew Harder, and Alan Thompson. ΓÇ£Mirror symmetry, Tyurin
+degenerations and fibrations on Calabi-Yau manifoldsΓÇ¥. In:String-Math 2015, Proc.
+Symp. Pure Math.96 (2017), pp. 93ΓÇô132.
+[6] Charles F. Doran and Alan Thompson. ΓÇ£The Mirror Clemens-Schmid SequenceΓÇ¥. In:
+(2022). arXiv: 2109.04849 [math.AG]. url: https://arxiv.org/abs/2109.04849.
+[7] Colin Ingalls and Adam Logan. ΓÇ£Crepant resolutions of double covers: On the Cynk-
+Hulek criterion for crepant resolutions of double coverΓÇ¥. In: (2020). arXiv:2006.14981
+[math.AG]. url: https://arxiv.org/abs/2006.14981.
+[8] YujiroKawamataandYoshinoriNamikawa.ΓÇ£Logarithmicdeformationsofnormalcross-
+ing varieties and smoothing of degenerate Calabi-Yau varietiesΓÇ¥. In:Inventiones Math-
+ematicae 118 (1994), pp. 395ΓÇô409.
+[9] G. Kempf et al.Toroidal Embeddings I.Springer, 1973.
+[10] Viktor Kulikov. ΓÇ£Degenerations of K3 surfaces and Enriques surfacesΓÇ¥. In:Mathematics
+of the USSR-Izvestiya11 (2007), p. 957.
+[11] Yeuk Hay Joshua Lam. ΓÇ£Calabi-Yau threefolds over finite fields and torsion in coho-
+mologiesΓÇ¥. In: (2020). arXiv:2009.09951 [math.AG]. url: https://arxiv.org/abs/
+2009.09951.
+[12] Nam-Hoon Lee. ΓÇ£Double coverings with h2,0 = 0 over compact K├ñhler manifoldsΓÇ¥. In:
+Journal of Geometry and Physics127 (2018).
+[13] Christian Meyer. Modular Calabi-Yau Threefolds. Fields Institute monographs. Amer-
+ican Mathematical Soc. isbn: 9780821871812. url: https : / / books . google . pl /
+books?id=3Y6c-kUBzpgC.
+42
+
+[14] David R. Morrison. ΓÇ£Chapter VI. The Clemens-Schmid exact sequence and appli-
+cationsΓÇ¥. In: Topics in Transcendental Algebraic Geometry. (AM-106), Volume 106.
+Princeton University Press, 1984, pp. 101ΓÇô120.
+[15] Ulf Persson and Henry C. Pinkham. ΓÇ£Degeneration of surfaces with trivial canonical
+bundleΓÇ¥. In:Annals of Mathematics113 (1981), p. 45.
+[16] Chris A.M. Peters and Joseph H.M. Steenbrink.Mixed Hodge Structures. Vol. 52. Jan.
+2008. isbn: 978-3-540-77015-2.
+43
+
+==========================================================================================
+### Cynk_Schutt_vanStraten_2018_Hilbert_Modularity_Double_Octics.txt  (1350 lines)
+--- HEAD (62) ---
+arXiv:1810.04495v1  [math.AG]  10 Oct 2018
+HILBERT MODULARITY OF SOME DOUBLE OCTIC CALABIΓÇôY AU THREEFO LDS
+S/suppress LAWOMIR CYNK, MATTHIAS SCH┬¿UTT, AND DUCO VAN STRATEN
+Abstract. We exhibit three double octic CalabiΓÇôYau threefolds over the quadratic ∩¼üelds Q(
+ΓêÜ
+2),Q(
+ΓêÜ
+5),Q(ΓêÜ ΓêÆ 3)
+and prove their modularity. The non-rigid threefold Q(
+ΓêÜ
+2) has two conjugate Hilbert modular forms of
+weight [4 ,2] and [2 ,4] attached while the two rigid threefolds correspond to a Hi lbert modular form of
+weight [4,4] and to the twist of the restriction of a classical modular f orm of weight 4.
+1. Introduction
+After the modularity of elliptic curves over Q was proven, much emphasis has been put on CalabiΓÇôYau
+threefolds. Indeed, for rigid CalabiΓÇôYau threefolds over Q, the modularity has been established in the
+meantime independently in [6], [8]. Over number ∩¼üelds other than Q, however, there seems to be only one
+(Hilbert) modular example to date (outside the CM case), the Consa niΓÇôScholten quintic from [1], [7].
+This paper will provide three more examples of modular Calabi-Yau thr eefolds, each of which is de∩¼üned over
+some quadratic ∩¼üeld K. In detail, we will exhibit
+(1) a non-rigid CalabiΓÇôYau threefold X over Q (with b3(X) = 4) admitting an endomorphism over
+Q(
+ΓêÜ
+2) which can be used to split H 3(X) into two 2-dimensional eigenspaces; the corresponding
+Galois representations are proved to correspond to a Hilbert modu lar form over Q(
+ΓêÜ
+2) (Theorem
+4.1, Remark 4.2);
+(2) a rigid CalabiΓÇôYau threefold Y over Q(
+ΓêÜ
+5) such that the Galois representation on H 3(Y ) corresponds
+to a Hilbert modular form over Q(
+ΓêÜ
+5) of weight [4 , 4] (Theorem 5.1);
+(3) a rigid CalabiΓÇôYau threefold Z over Q(ΓêÜΓêÆ3) such that the Galois representation on H 3(Z) corre-
+sponds to a twist of the restriction of a classical modular form of we ight 4 and level 72 (Theorem
+6.2).
+The CalabiΓÇôYau threefolds will be constructed as crepant resolutio ns of certain double octics. More precisely,
+we will choose the branch locus to consist of 8 distinct planes. The co nstruction, following [13], will be
+reviewed in Section 3. Then the proof of the mentioned results amou nts to comparing the two-dimensional
+Galois representations attached to the motive of the third cohomo logy of the CalabiΓÇôYau threefolds (or a
+given submotive in the ∩¼ürst case) on the one hand and to the Hilbert o r classical modular forms in question
+on the other. In practice, this can be achieved by working with the 2 -adic representations and applying a
+method going back to Faltings and Serre and worked out in detail by L ivn┬┤ e in [11]. This technique will
+be explained, with a view towards the given base ∩¼üelds, in Section 2. In essence, it reduces the proof of
+modularity to comparing a few traces and determinants of the Galois representations at certain Frobenius
+elements; these, in turn, can be obtained from extensive point cou nting using the Lefschetz ∩¼üxed point
+formula, and from Hilbert modular forms calculations as incorporate d in MAGMA.
+Acknowledgements. We are indebted to John Voight for very helpful explanations.
+Date: October 10, 2018.
+2010 Mathematics Subject Classi∩¼ücation. Primary 14J32; Secondary 14J27, 14J17.
+Key words and phrases. Calabi-Yau threefold, Hilbert modularity, double octic, F altingsΓÇôSerreΓÇôLivn┬┤ e method.
+The ∩¼ürst named author was partially supported by the Nationa l Science Center grant no. 2014/13/B/ST1/00133. This
+research was supported in part by PLGrid Infrastructure. Pa rtial funding by the grant 346300 for IMPAN from the Simons
+Foundation and the matching 2015-2019 Polish MNiSW fund is g ratefully acknowledged.
+1
+
+2. FaltingsΓÇôSerreΓÇôLivn┬┤
+e method
+In this section we study special cases of [11, Thm. 4.3.]; they will be ins trumental in establishing the
+modularity of the three two-dimensional Galois representations at tached to the CalabiΓÇôYau threefolds X, Y, Z
+to be introduced in the next sections.
+--- TAIL (42) ---
+ΓÇó the Galois representations have even trace at p = 11.
+The latter condition follows easily since a11 = 64 and any double octic CalabiΓÇôYau threefold given by an
+arrangement of 8 planes satisfying condition (3.1) is checked to hav e an even number of points over any ∩¼ünite
+∩¼üeld of odd parity by an elementary combinatorial argument. Γûí
+References
+[1] C. Consani, J. Scholten, Arithmetic on a quintic threefold , Internat. J. Math., 12 (2001), 943ΓÇô972.
+[2] S. Cynk, M. Sch┬¿ utt, Generalised Kummer constructions and Weil restrictions . J. Number Theory 129 (2009), no. 8,
+1965-1975.
+[3] S. Cynk, M. Sch┬¿ utt, D. van Straten,Tables of Hecke eigenvalues of certain Hilbert modular form s computed with MAGMA ,
+available at http://www2.iag.uni-hannover.de/~schuett/publik_en.html
+[4] S. Cynk, D. van Straten, Small Resolutions and Non-Liftable Calabi-Yau threefolds , manuscripta math. 130 (2009), no. 2,
+233ΓÇô249.
+[5] S. Cynk, D. van Straten, Picard-Fuchs operators for octic arrangements I (The case o f orphans) , arXiv:1709.09752.
+[6] L. Dieulefait, On the modularity of rigid CalabiΓÇôYau threefolds: Epilogue , Proceedings of the trimester on Diophantine
+Equations at the Hausdor∩¼Ç Institute, Zapiski POMI of the Ste klov Math. Inst. St. Petersburg 377 (2010), 44ΓÇô49; also in
+J. Math. Sciences. 171 (2010), 725ΓÇô727.
+11
+
+[7] L. Dieulefait, A. Pacetti, M. Sch┬¿ utt,Modularity of the Consani-Scholten quintic . With an appendix by J. Burgos Gil and
+Pacetti. Doc. Math. 17 (2012), 953ΓÇô987.
+[8] F. Gouvea, N. Yui, Rigid Calabi-Yau Threefolds over Q are Modular, Expositiones Mathematicae 9 (2011), 142ΓÇô149.
+[9] H. Hida, On p-adic Hecke algebras for GL2 over totally real ∩¼üelds . Ann. of Math. (2) 128 (1988), 295ΓÇô384.
+[10] J. Jones, D. P. Roberts, A database of number ∩¼üelds . LMS J. Comput. Math. 17 (2014), no. 1, 595ΓÇô618.
+[11] R. Livn┬┤ e,Cubic exponential sums and Galois representations . Current trends in arithmetical algebraic geometry (Arcat a,
+Calif., 1985), 247ΓÇô261, Contemp. Math., 67, Amer. Math. Soc ., Providence, RI, 1987.
+[12] B. Mazur, Frobenius and the Hodge ∩¼ültration (estimates) , Ann. of Math. 98 (1973), 58ΓÇô95.
+[13] C. Meyer, Modular CalabiΓÇôYau threefolds . Fields Institute Monographs 22, American Mathematical Society, Providence,
+RI, (2005).
+[14] M. Sch┬¿ utt,Die Modularit┬¿ at von starren 3-dimensionalen Calabi-Yau- Variet┬¿ aten, Diploma thesis, Universit┬¿ at Hannover
+(2003).
+[15] C. Schoen, On Fiber Products of Rational Elliptic Surfaces with Sectio n, Math. Z. 197 (1988), 177ΓÇô199.
+[16] A. Weil, The ∩¼üeld of de∩¼ünition of a variety . Amer. J. Math. 78 (1956), 509ΓÇô524.
+Institute of Mathematics, Jagiellonian University, ul. /suppress Lojasiewicza 6,30-348 Krak ┬┤ow, Poland
+E-mail address : slawomir.cynk@im.uj.edu.pl
+Institut f┬¿ur Algebraische Geometrie, Leibniz Universit ┬¿at Hannover, Welfengarten 1, 30167 Hannover, Germany
+Riemann Center for Geometry and Physics, Leibniz Universit ┬¿at Hannover, Appelstrasse 2, 30167 Hannover, Ger-
+many
+E-mail address : schuett@math.uni-hannover.de
+Institut f┬¿ur Mathematik, FB 08 ΓÇô Physik, Mathematik und Informatik, Johannes Gutenberg-Universit┬¿at, Staudinger-
+weg 9, 55128 Mainz
+E-mail address : straten@mathematik.uni-mainz.de
+12

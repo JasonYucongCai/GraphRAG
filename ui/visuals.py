@@ -74,18 +74,29 @@ def collect_view(graph, anchor: Optional[Any] = None, depth: int = 3,
 
 def interactive_html(graph, anchor: Optional[Any] = None, depth: int = 3,
                      title: str = "Graph Knowledge Network",
-                     category_colors: Optional[dict] = None) -> str:
+                     category_colors: Optional[dict] = None,
+                     focus: Optional[Any] = None) -> str:
     """
     PyVis-style interactive network (vis-network CDN), self-contained HTML.
 
     Mirrors the Obsidian notebook's interactive graph: force-directed physics,
     draggable nodes, zoom/pan, hover tooltips with node descriptions.
     ``category_colors`` = per-project ``{default, map}`` (categories.json).
+    ``focus`` = a node_id to CENTER + highlight in the rendered view — used by
+    the Search tab's "◎ center" action to locate a hit inside the full graph
+    (when no local ``anchor`` is given, the full graph is rendered and the
+    focus node is zoomed to center; otherwise the local anchor is the focus).
     """
     view = collect_view(graph, anchor, depth, category_colors)
     nodes_json = json.dumps(view["nodes"], ensure_ascii=False)
     edges_json = json.dumps(view["edges"], ensure_ascii=False)
-    anchor_id = json.dumps(view["anchor"])
+    # display focus: an explicit ?focus= wins when present in the view,
+    # otherwise the local-graph anchor (if any)
+    node_ids = {str(n["id"]) for n in view["nodes"]}
+    if focus is not None and str(focus) in node_ids:
+        anchor_id = json.dumps(str(focus))
+    else:
+        anchor_id = json.dumps(view["anchor"])
     colors = category_colors or {"default": DEFAULT_COLOR, "map": CAT_COLORS}
     legend = "".join(
         f'<div class="lg"><span class="sw" style="background:{c}"></span>{k}</div>'
@@ -144,6 +155,7 @@ const anchor = {anchor_id};
 if (anchor) {{
   network.once('stabilizationIterationsDone', () => {{
     network.focus(anchor, {{ scale: 1.15, animation: {{ duration: 600 }} }});
+    if (nodes.get(anchor)) network.selectNodes([anchor]);
   }});
 }}
 document.getElementById('stats').textContent =

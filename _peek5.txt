@@ -1,0 +1,436 @@
+
+==========================================================================================
+### Cynk_vanStraten_2017_Periods_Double_Octics.txt  (661 lines)
+--- HEAD (62) ---
+PERIODS OF DOUBLE OCTIC CALABIΓÇôYAU
+MANIFOLDS
+S. CYNK AND D. VAN STRATEN
+Abstract. We compute numerical approximations of the period
+integrals for eleven rigid double octic CalabiΓÇôYau threefolds and
+compare them with the periods of corresponding weight four cusp
+forms and ∩¼ünd, as to be expected, commensurabilities. These give
+information on character of the correspondences of these varieties
+with the associated Kuga-Sato modular threefolds.
+Introduction
+Let X be a rigid CalabiΓÇôYau threefold and ╧ëΓêê H3,0(X) a regular
+3ΓÇôform onX. For a 3-cycle ╬│ΓêêH3(X, Z) onX we can form the period
+integral Γê½
+╬│
+╧ëΓêê C.
+The set of these period integrals form a lattice
+╬¢ :=
+{Γê½
+╬│
+╧ë : ╬│ΓêêH3(X, Z)
+}
+Γèé C
+and hence determine an elliptic curve
+C/╬¢ =H3,0(X)
+Γêù
+/H3(X, Z) =:J2(X)
+which is just an example of the intermediate Jacobian of Gri∩¼âths [7].
+It is now known that any rigid CalabiΓÇôYau threefold de∩¼üned over Q
+is modular [6],[5], in the sense that one has an equality of L-functions:
+L(H3(X),s ) =L(f,s ).
+Here fΓêê S4(╬ô0(N)) is a weight four cusp form for some level N. It
+is known more generally that a cusp-form f Γêê Sk+2(╬ô0(N)) can be
+interpreted as a k-form on the associated Kuga-Sato variety, which is
+(a desingularisation of) the k-fold ∩¼übre product of the universal elliptic
+curve over the modular curve X0(N), [4]. So in our case one expects
+the equality ofL-functions to come from a correspondence between the
+rigid Calabi-Yau and the Kuga-Sato varietyY , which resolves the ∩¼übre
+1
+arXiv:1709.09751v1  [math.AG]  27 Sep 2017
+
+2 S. CYNK AND D. V AN STRATEN
+product E├ùCE of the universal elliptic curve over the modular curve
+C :=X0(N). Now the periods
+Γê½ iΓê₧
+0
+f(╧ä)╧äkd╧ä
+of the modular form determine the periods of the Kuga-Sato variety
+Y and the correspondence between X and Y would imply that the
+period-lattice of X is commensurable to the lattice derived from the
+modular form.
+In this note we shall compute numerical approximations of period in-
+tegrals for certain rigid double octic CalabiΓÇôYau threefolds, i.e. CalabiΓÇô
+Yau threefolds constructed as a resolution of a double cover of projec-
+tive space P3, branched along a surface of degree eight.
+More speci∩¼ücally, we will look at the eleven arrangements of eight
+planes de∩¼üned by linear forms with rational coe∩¼âcients, described in
+the PhD thesis of C. Meyer [9]. These arrangements de∩¼üne eleven
+nonΓÇôisomorphic rigid CalabiΓÇôYau threefolds. He also determined the
+weight four cusp forms f for these eleven rigid double octics using the
+counting of points in Fp for small primes p.
+Each arrangement of real planes de∩¼ünes a partition of the real projec-
+tive space P3(R) into polyhedral cells and using these cells one can con-
+--- TAIL (42) ---
+tions. This research was supported in part by PLΓÇôGrid Infrastructure.
+The ∩¼ürst named author was partially supported by NCN grant no. N
+N201 608040.
+References
+[1] S. Cynk, D. van Straten, In∩¼ünitesimal deformations of double covers of smooth
+algebraic varieties. Math. Nach. 279 (2006), 716ΓÇô726.
+[2] S. Cynk, D. van Straten, Small Resolutions and Non-Liftable Calabi-Yau three-
+folds, manuscripta math. 130 (2009), no. 2, 233 - 249
+[3] S. Cynk, D. van Straten, Calabi-Yau conifold expansions. Arithmetic and ge-
+ometry of K3 surfaces and Calabi-Yau threefolds, 499515, Fields Inst. Com-
+mun., 67, Springer, New York, 2013.
+[4] P. Deligne, Formes modulaires et repr┬┤ esentationsΓäô-adiques, S┬┤ eminaire N. Bour-
+baki, 1968-1969, exp. no. 355, 139ΓÇô172.
+[5] L. Dieulefait, On the modularity of rigid Calabi-Yau threefolds: epilogue. J.
+Math. Sci. (N.Y.) 171 (2010), no. 6, 725ΓÇô727.
+[6] F. Gouv╦å ea, N. Yui,Rigid CalabiΓÇôYau threefolds over Q are modular, Exposi-
+tiones Mathematicae 29 (2011), 142ΓÇô149.
+[7] P. Gri∩¼âths, Periods of integrals on algebraic manifolds. I. Construction and
+properties of the modular varieties , American Journal of Mathematics, 90 (2).
+568-626.
+[8] Y. Manin, Periods of parabolic forms and p-adic Hecke series ,Math. USSR
+Sbornik Vol. 21 (1973), No. 3, 371ΓÇô393.
+[9] C. Meyer, Modular Calabi-Yau threefolds. Fiebilds Institute Monographs, 22.
+American Mathematical Society, Providence, RI, 2005.
+[10] N. Yui, Modularity of Calabi-Yau varieties: 2011 and beyond . Arithmetic and
+geometry of K3 surfaces and Calabi-Yau threefolds, 101ΓÇô139, Fields Inst. Com-
+mun., 67, Springer, New York, 2013.
+[11] H. Verrill, Transportable modular symbols and the intersection pairing. , Algo-
+rithmic number theory (Sydney, 2002), 219233, Lecture Notes in Comput. Sci.,
+2369, Springer, Berlin, 2002.
+[12] J. Werner, Kleine Au∩¼é┬¿ osungen spezieller dreidimensionaler Variet┬¿ aten, Bonner
+Math. Schriften 186 (1987).
+S lawomir Cynk: Institute of Mathematics, Jagiellonian University
+ Lojasiewicza 6, 30-348 Krak┬┤ow, POLAND
+
+18 S. CYNK AND D. V AN STRATEN
+Institute of Mathematics of the Polish Academy of Sciences, ul.
+┬┤Sniadeckich 8, 00-956 Warszawa, POLAND
+E-mail address : slawomir.cynk@uj.edu.pl
+Duco van Straten: Fachbereich 08, AG Algebraische Geometrie,
+Johannes Gutenberg-Universit┬¿at, D-55099 Mainz, GERMANY
+E-mail address : straten@mathematik.uni-mainz.de
+
+==========================================================================================
+### Cynk_vanStraten_2017_PicardFuchs_Octic_Arrangements.txt  (2118 lines)
+--- HEAD (62) ---
+PICARD-FUCHS OPERATORS
+FOR OCTIC ARRANGEMENTS I
+(THE CASE OF ORPHANS)
+SLAWOMIR CYNK AND DUCO VAN STRATEN
+Abstract. We report on 25 families of projective Calabi-Yau threefolds that do not
+have a point of maximal unipotent monodromy in their moduli space. The construc-
+tion is based on an analysis of certain pencils of octic arrangements that were found
+by C. Meyer [31]. There are seven cases where the Picard-Fuchs operator is of order
+two and 18 cases where it is of order four. The birational nature of the Picard-Fuchs
+equation can be used e∩¼Çectively to distinguish between families whose members have
+the same Hodge numbers.
+1. Introduction
+The phenomenon of mirror symmetry among Calabi-Yau threefolds has attracted a lot
+of attention and has led to major developments in mathematics and physics, see e.g.
+[25], [23]. Especially the marvelous discovery by P. Candelas , X. de la Ossa and
+coworkers [7] of the relation between enumeration of rational curves on a Calabi-Yau
+threefold and period integrals on another mirror manifold has been an inspiration to
+many researchers. Both the determination of instanton numbers in [7] and the construc-
+tion of mirror pairs by V. Batyrev [5] as generalised by M. Gross and B. Siebert
+[21], depend on families of Calabi-Yau manifolds that degenerate at the boundary of
+their moduli space at a point of maximal unipotent monodromy (MUM), [32]. In many
+natural families of Calabi-Yau threefolds, like hypersurfaces in toric varieties de∩¼üned
+by re∩¼éexive polytopes, there do exist such MUM-points in their moduli space.
+However, it has been known for some time that there are quite simple examples of
+one-parameter families
+f :YΓêÆΓåÆ S
+of Calabi-Yau threefolds for which there are no such MUM points. First examples of
+this kind were described by J.-C. Rohde [36] and later by A. Garbagnati and B.
+van Geemen [19]. However, these examples are somewhat atypical in the sense that
+the cohomological local system H =R3fΓêù(C) decomposes as a tensor product
+H = FΓèù V,
+where F is a constant VHS with Hodge numbers (1 , 0, 1) and V a variable (1, 1)-VHS.
+As a consequence, although the cohomology space is four dimensional, the Picard-Fuchs
+operator is of order two, and Rohde [37] asked the question if there exist examples
+where the Picard-Fuchs operator had order four.
+The ∩¼ürst author was partly supported by the Schwerpunkt Polen (Mainz) and NCN grant no. N
+N201 608040. The second author was partly supported by DFG Sonderforschungsbereich/Transregio
+45.
+1
+arXiv:1709.09752v1  [math.AG]  27 Sep 2017
+
+2 SLA WOMIR CYNK AND DUCO V AN STRATEN
+In [43] we described an example of such a family, but the members of that family had
+the defect of not being projective. W. Zudilin [47] suggested to name orphan to de-
+scribe such families, as they do not have a MUM. We decided to follow his suggestion,
+and in this paper we will describe a series of new orphans which have the virtue of
+being projective as well. The ∩¼ürst such example was announced in [12] and has the full
+symplectic group Sp4(C) as di∩¼Çerential Galois group.
+Main Result
+There exist at least 10 birationally unrelated families of projective orphans with Picard-
+Fuchs operator of order four.
+For a precise de∩¼ünition of the notion of related families we refer to the discussion in
+section 7.
+We also want to point out two interesting phenomena that we discovered during the
+analysis of the examples.
+ΓÇó We found one new (conjectural) instance of a Calabi-Yau threefold with a
+Hilbert modular form of weight (4 , 2) and level 6
+ΓêÜ
+2, much like the famous
+example of Consani and Scholten, [9]. (Hilbert modularity for that exam-
+ple was shown in [15].)
+ΓÇó We found an example of cohomology change in a family of Calabi-Yau threefolds
+--- TAIL (42) ---
+symmetry, Clay Mathematics Monographs 1, AMS, Providence, RI. (2003).
+
+32 SLA WOMIR CYNK AND DUCO V AN STRATEN
+[26] E. Ince, Ordinary Di∩¼Çerential Equations , Longmans, Green and Co. Ltd., New York, Toronto,
+Calcutta, Madras (1927).
+[27] K. Kodaira, D. Spencer, On deformations of complex analytic structures , Ann. of Math. 67
+(1958), 328-466.
+[28] M. Kuranishi, On the locally complete families of complex analytic structures , Ann. of Math. 75,
+(1962), 536-577.
+[29] G. Kurke, G. P∩¼üster, D. Popescu, M. Roczen, T. Most owski, Die Approximationseigenschaft
+lokaler Ringe, Lecture Notes in Mathematics 634, Springer-Verlag, Berlin-New York, (1978).
+[30] P. Lairez, Computing periods of rational integrals, Mathematics of Computation, Vol. 85, Number
+300 (2016), 1719-1752.
+[31] C. Meyer, Modular CalabiΓÇôYau threefolds. Fields Institute Monographs 22, American Mathemat-
+ical Society, Providence, RI, (2005).
+[32] D. R. Morrison, Geometric aspects of mirror symmetry, Mathematics unlimited 2001 and beyond,
+899 - 918, Springer, Berlin, (2001).
+[33] D. R. Morrison, Through the looking glass, in: Mirror symmetry, III (Montreal, PQ, 1995), 263277,
+AMS/IP Stud. Adv. Math., 10, Amer. Math. Soc., Providence, RI, 1999.
+[34] C. Peters, J. Steenbrink, Mixed Hodge Structures , Ergebnisse der Mathematik und ihre Grenz-
+gebiete, 3. Folge, Springer Verlag, (2008).
+[35] M. Reid, The moduli space of 3-folds with K=0 may nevertheless be irreducible . Math. Ann. 278
+(1987), 329334.
+[36] J.-C. Rohde, Maximal automorphisms of CalabiΓÇôYau manifolds versus maximally unipotent mon-
+odromy, Manuscripta Math. 131 (2010), no. 3-4, 459 - 474.
+[37] J.-C. Rohde, Maximal automorphisms of Calabi-Yau manifolds versus maximally unipotent mon-
+odromy, Talk held at the conference Number theory and physics at the crossroad (N. Yui, V.
+Batyrev, C. Doran, S. Gukov, D. Zagier), Ban∩¼Ç (2011).
+[38] G. Rond, Artin Approximation, arXiv:1506.04717v3.
+[39] W. Schmid, Variations of Hodge Structure: The Singularities of the Period Mapping , Inventiones
+Math., no. 22, (1973), 211 - 319.
+[40] M. Sch┬¿ utt,CM newforms with rational coe∩¼âcients , Ramanujan J. (2009) 19, 187205.
+[41] M. Sch┬¿ utt,K3 surfaces with Picard rank 20, Algebra and Number theory, 4(3) (2010), 335-356.
+[42] J. Steenbrink, Limits of Hodge Structures , Inv. Math 31,(1976), 229 - 257.
+[43] D. van Straten, Conifold Period Expansion, Report No. 23/2012, Workshop on Singularity Theory
+and Integrable Systems Oberwolfach (2012), 1392-1394.
+[44] A. Strominger, S.-T. Yau, E. Zaslow, Mirror Symmetry is T-Duality , Nucl. Phys. B 479, (1996),
+243 - 259.
+[45] E. Viehweg, Quasi-projective moduli for polarized manifolds . Ergebnisse der Mathematik und
+ihrer Grenzgebiete (3), 30, Springer-Verlag, Berlin, 1995.
+[46] E. Vinberg, The two most algebraic K3 surfaces , Math. Ann. 265 (1983), 1-21.
+[47] W. Zudilin, private communication, Oberwolfach, April 2012.
+
+==========================================================================================
+### Chmiel_2022_Orphan_CY3_Arithmetic_Monodromy.txt  (1255 lines)
+--- HEAD (62) ---
+ORPHAN CALABI-Y AU OPERA TOR WITH ARITHMETIC MONODROMY GROUP
+TYMOTEUSZ CHMIEL
+Abstract. We present an example of a Picard-Fuchs operator of a one-parameter family of Calabi-Yau
+threefolds which does not have a point of maximal unipotent monodromy, yet its monodromy group is of
+finite index in Sp(4 , Z). In particular, it contains infinitely many maximally unipotent elements. We also
+state some related results for the remaining 17 double octic orphan operators.
+Introduction
+The monodromy group is one of the most important invariants of a differential equation of Fuchsian
+type. If P is a Picard-Fuchs operator of a one-parameter family of Calabi-Yau threefolds, the monodromy
+group M on(P) is naturally realized as a subgroup of Sp(4 , Z). This poses a question whether M on(P) is
+Zariski-dense in Sp(4 , Z). If it is, one can further ask whether it is arithmetic, i.e. of finite index, or thin.
+Indexes of several monodromy groups have been computed for operators with a singular point whose local
+monodromy has maximal unipotency index (see [3, 16, 17, 11]). Existence of a point of maximal unipotent
+monodromy, or a MUM point, is also crucial in the context of mirror symmetry.
+In this paper we focus on operators which do not have a MUM singularity. They are called orphan
+operators. Since every finite index subgroup of Sp(4 , Z) contains maximally unipotent matrices, one could
+expect that monodromy groups of orphan operators are small in this sense.
+We study orphan Picard-Fuchs operators of one-parameter families of double octic Calabi-Yau threefolds
+defined over Q (see [7]). We construct rational bases using an approach which is easily applicable in general.
+Using rational realizations we study properties of the corresponding monodromy groups as linear groups
+generated by local monodromy operators. In particular, we obtain symplectic realizations for (subgroups of)
+double octic orphan monodromy groups.
+The main result of this paper is the following theorem (Thm. 1, Thm. 3 and Thm. 4):
+Theorem.
+(1) Monodromy groups of all double octic orphan operators are Zariski-dense in Sp(4, Z).
+(2) Monodromy groups of double octic orphan operators contain maximally unipotent elements, with
+the possible exception of operator 35.
+(3) Monodromy group of the double octic orphan operator 250 is of finite index in Sp(4, Z).
+These surprising results show that the na ┬¿ ─▒ve expectation that the monodromy group of a Picard-Fuchs
+operator without a MUM point are small is false.
+In section 1 we present basic facts concerning Picard-Fuchs operators. Section 2 explains our method
+of finding rational bases for the monodromy action. Section 3 contains results obtained using this method
+when applied to orphan families of double octic Calabi-Yau threefolds. In section 4 we construct symplectic
+bases for double octic orphan monodromy groups and show that they are Zariski-dense in Sp(4 , Z). We also
+prove that the monodromy group of the operator 250 is arithmetic.
+1. Monodromy group of a Picard-Fuchs operator
+A Calabi-Yau threefold is a smooth complex projective variety X of dimension 3 such that ╧ëX Γëâ OX and
+H 1(X, OX ) = 0. By the Bogomolov-Tian-Todorov theorem, the Hodge number h2,1(X) is the dimension of
+the smooth deformation space of X. When h2,1(X) = 1, the universal deformation space is one-dimensional,
+2010 Mathematics Subject Classification. Primary: 14D05; Secondary: 11F06, 14J32.
+Key words and phrases. Calabi-Yau manifolds, monodromy, Picard-Fuchs operator, arithmetic group.
+The first author was supported by the National Science Center grant no. 2023/49/N/ST1/04089. Data sharing not applicable
+to this article as no datasets were generated or analysed during the current study.
+1
+arXiv:2210.02367v3  [math.AG]  26 Jun 2024
+
+i.e. there exists a (germ of a) smooth curve S, a distinguished point t0 Γêê Sand a family of smooth Calabi-Yau
+threefolds (Xt)tΓêêS = X ΓåÆ Ssuch that X Γëâ Xt0 . We say that X deforms in a one-parameter family .
+Fix a family of complex volume elements ╧ët Γêê H 3,0(Xt) depending holomorphically on t and a locally
+constant family of 3-cycles Γêå t Γêê H3(Xt, Z). Period function of the family X is y(t) :=
+R
+Γêåt
+╧ët. It is defined
+in some neighbourhood U of t0. By the Hodge decomposition, dim H 3(Xs, C) = b3(Xs) = 2( h3,0(Xs) +
+h2,1(Xs)) = 4 for all s Γêê U . Thus the elements
+
+Γêç4
+Γêé
+Γêét
+╧ët
+ 
+
+--- TAIL (42) ---
+ΓêÆ4 ΓêÆ4 ΓêÆ4 ΓêÆ7
+∩ú╢
+∩ú╖∩ú╖∩ú╖∩ú╕ .
+Theorem 4. The monodromy group M on(P250) is arithmetic and its index is 23592960 = 219 ┬╖ 32 ┬╖ 5.
+Proof. The symplectic group Sp(4 , Z) is finitely presented with known presentation (see [1]). Using a brute
+force algorithm we found words in the chosen generators of Sp(4 , Z) which give the matrices above. We
+then used the Computer Algebra System system Magma [13] to apply the Todd-Coxeter algorithm for the
+subgroup M Γèé Sp(4, Z). The algorithm completed coset enumeration, proving arithmecity. Γûí
+For other double octic orphan operators this method of computing the index of their monodromy groups
+did not produce any results. Computations modulo powers of small primes suggest that both arithmetic and
+thin examples can be found among them.
+References
+[1] H. Behr, Eine endliche Pr┬¿ asentation der symplektischen Gruppe Sp(4, Z). Math Z 141, 47ΓÇô56 (1975).
+[2] A. Borel, Density and maximality of arithmetic subgroups. J. Reine Angew. Math 22, 78-89 (1966).
+[3] C. Brav, H. Thomas, Thin monodromy in Sp(4) . Compos. Math., 150(3), 333-343 (2014).
+[4] T. Chmiel, Picard-Fuchs operators of one-dimensional families of Calabi-Yau threefolds and their monodromy represen-
+tations, Master Thesis, Uniwersytet Jagiello┬┤ nski, Krak┬┤ ow (2020).
+[5] T. Chmiel, Coefficients of the monodromy matrices of one-parameter families of double octic Calabi-Yau threefolds at a
+half-conifold point, J. Number Theory 255, 8-36 (2024).
+[6] S. Cynk, B. Kocel-Cynk, Classification of double octic Calabi-Yau threefolds. Commun. Contemp. Math. 22, no. 1, 1850082,
+pp. 38 (2020).
+[7] S. Cynk, D. van Straten, Picard-Fuchs operators for octic arrangments I (The case of orphans). Commun. Number Theory
+Vol. 13, No. 1., 1-52 (2019).
+[8] C.F. Doran and J. Morgan, Mirror symmetry and integral variations of Hodge structure underlying one parameter families
+of Calabi-Yau threefolds. in: Mirror symmetry V, AMS/IP Studies in Advanced Mathematics 38, 517-537 (2006).
+[9] A. Garbagnati, B. van Geemen, The PicardΓÇôFuchs equation of a family of CalabiΓÇôYau threefolds without maximal unipotent
+monodromy. Int. Math. Res. Not., no. 16, 3134-3143 (2010).
+[10] J. Hofmann, Monodromy calculations for some differential equations. Thesis, Johannes Gutenberg-Universit┬¿ at Mainz,
+Mainz (2013).
+[11] J. Hofmann, D. van Straten, Some monodromy groups of finite index in Sp4(Z). J. Aust. Math. Soc. 99, no. 1, 48-62
+(2015).
+[12] A. Landman, On the Picard-Lefschetz transformations. Thesis, University of California, Berkeley, Calif. (1966).
+[13] W. Bosma, J. Cannon, C. Playoust, The Magma algebra system. I. The user language , J. Symbolic Comput., 24, 235-265
+(1997).
+[14] I. Rivin, Zariski density and genericity. Int. Math. Res. Not., no. 19, 3649ΓÇô3657 (2010).
+[15] J.-C. Rohde, Maximal automorphisms of CalabiΓÇôYau manifolds versus maximally unipotent monodromy. Manuscripta
+Math. 131, no. 3-4, 459-474 (2010).
+[16] S. Singh, Arithmeticity of Four Hypergeometric Monodromy Groups Associated to CalabiΓÇôYau Threefolds. Int. Math. Res.
+Not., no. 18, 8874-8889 (2015).
+[17] S. Singh, T.N. Venkataramana, Arithmeticity of certain symplectic hypergeometric groups . Duke Math. J. 163 (3) 591-617
+(2014).
+11
+
+==========================================================================================
+### Chmiel_2019_Rigid_Double_Octic_Period_Integrals.txt  (1808 lines)
+--- HEAD (62) ---
+arXiv:1910.05218v2  [math.AG]  9 Nov 2019
+COMPUTING PERIOD INTEGRALS
+OF RIGID DOUBLE OCTIC CALABI-Y AU THREEFOLDS
+WITH PICARD-FUCHS OPERA TOR
+TYMOTEUSZ CHMIEL
+Abstract. W e present a method for numerical computation of period inte grals of a rigid Calabi-Yau three-
+fold using Picard-Fuchs operator of a one-parameter smooth ing. Our method gives a possibility of computing
+the lattice of period integrals of a rigid double octic witho ut any explicit knowledge of its geometric proper-
+ties, employing only simple facts from the theory of Fuchsia n equations and computations in MAPLE with
+a library for di∩¼Çerential equations. As a surprising conseq uence we also get approximations of additional
+integrals related to a singular (nodal) model of the conside red Calabi-Yau threefold.
+Introduction
+In this paper by a double octic we understand a Calabi-Yau threefold obtained as a resolution of sin -
+gularities of a double cover of P3 branched along a sum of eight planes in speci∩¼üc con∩¼ügurations. Ther e
+exist eleven rigid double octic Calabi-Yau threefolds de∩¼üned over Q; they are modular with explicitly given
+modular form (for details see [8]).
+If X is a rigid Calabi-Yau threefold, then for a ∩¼üxed complex volume form
+╧ë Γêê H 3, 0(X) period integrals form a lattice
+╬¢ :=
+{ Γê½
+╬│
+╧ë : ╬│ Γêê H3(X, Z)
+}
+Γèé C.
+Cynk and van Straten [2] used an explicit numerical integration over three-cycles de∩¼üned by real polyhedral
+cells to compute approximations of period integrals of eleven rigid double octic Calabi-Yau threefolds. These
+computations gave numerical evidences that the period integrals are proportional to the special values of the
+L-function for the corresponding modular form.
+We start with the observation that birational models of double octic s appear as singular elements at
+conifold points of one-parameter families of manifolds {Xt}tΓêêC, whose general element is a Calabi-Yau
+threefold with h1, 2(X) = 1. With each of these families we can associate a holomorphic solutio n of certain
+di∩¼Çerential equation of Fuchsian type.
+Using basic properties of the monodromy group of a Fuchsian equation, we were also able to obtain values
+proportional to the special values of L-functions of respective modular forms by means of solutionsΓÇÖ ana lytic
+continuation along a loop starting near the conifold point and encirclin g the point of maximal unipotent
+monodromy.
+Our method gives a possibility of computing the lattice of period integr als of a rigid double octic without
+any explicit knowledge of its geometric properties, employing only simp le facts from the theory of Fuchsian
+equations and computations in MAPLE with a library for di∩¼Çerential equations. As a surprising consequence
+we also get approximations of additional integrals related to a singula r (nodal) model of considered Calabi-
+Yau threefold.
+Recently Ruddat and Siebert proposed a di∩¼Çerent method of compu ting period integrals using toric
+degenerations (see [9]).
+The ∩¼ürst two sections of our paper are of preliminary nature ΓÇô we co llect necessary information on double
+octic Calabi-Yau threefolds and Picard-Fuchs operator. Third section contains the description of our method
+for computing period integrals, and in the fourth section we presen t the implementation in MAPLE. The
+last section collects the results of our computation. In the Append ix, for the readerΓÇÖs convenience, we list the
+2010 Mathematics Subject Classi∩¼ücation. Primary: 14J32; Secondary: 11F67, 14D05.
+Key words and phrases. Calabi-Yau threefolds, modular forms, period integrals, P icard-Fuchs operator.
+1
+
+Picard-Fuchs operators of one-parameter families of double octic Calabi-Yau threefolds with a MUM point
+and a conifold point.
+This paper is an extended version of my bachelor thesis written at th e Jagiellonian University under the
+supervision of prof. S/suppress lawomir Cynk.
+1. Double octic Calabi-Yau threefolds
+In this paper we shall be concerned with Calabi-Yau threefolds cons tructed as crepant resolutions of
+double covers of the projective space P3 branched along an arrangement of eight planes S = P1 Γê¬ ┬╖ ┬╖ ┬╖ Γê¬ P8.
+If the arrangement has no sixfold point and no fourfold line, the dou ble cover admits a projective crepant
+resolution of singularities; we call the resulting Calabi-Yau threefold a double octic.
+A Calabi-Yau threefold X is called rigid if it admits no in∩¼ünitesimal deformations or equivalently if
+h1, 2(X) = 0. C. Meyer in [8] gave a list of eleven rigid double octic Calabi-Yau threefolds de∩¼üned over Q and
+--- TAIL (42) ---
+200 + 2601 ╬ÿ 3
+100 ΓêÆ 29271 ╬ÿ 2
+800 ΓêÆ 50553 ╬ÿ
+800 ΓêÆ 647
+32
+)
++
++t11
+(
+2871 ╬ÿ 4
+100 + 4329 ╬ÿ 3
+50 + 47841 ╬ÿ 2
+400 + 32523 ╬ÿ
+400 + 3607
+160
+)
++ 1/ 40 t12 (╬ÿ + 1)
+(
+332 ╬ÿ 3 + 1212 ╬ÿ 2 + 1647 ╬ÿ + 794
+)
++
++1/ 4 t13 (╬ÿ + 2) (╬ÿ + 1) (2 ╬ÿ + 3) 2
+References
+[1] S. Cynk, B. Kocel-Cynk, Classi∩¼ücation of double octic Calabi-Yau threefolds , Commun. Contemp. Math. (to appear),
+arXiv:1612.04364 [math.AG].
+[2] S. Cynk, D. van Straten, Periods of rigid double octic CalabiYau threefolds , Ann. Polon. Math. 123, 2019, 243-258.
+[3] S. Cynk, D. van Straten, Picard-Fuchs operators for octic arrangements II, (The MUM cases), in preparation.
+[4] C. van Enckevort, D. van Straten, Monodromy calculations of fourth order equations of Calabi -Yau type. Mirror symmetry.
+V, 539559, AMS/IP Stud. Adv. Math., 38, Amer. Math. Soc., Pro vidence, RI, 2006.
+[5] F. Gou╦å eva, N. Yui, Rigid Calabi-Yau threefolds over Q are modular. Expositiones Mathematicae 29, 2011, 142-149.
+[6] M. Gross, D. Huybrechts, D. Joyce, Calabi-Yau Manifolds and Related Geometries. Springer-Verlag Berlin Heidelberg New
+York, 2003.
+[7] E. Ince, Ordinary Di∩¼Çerential Equations , Longmans, Green and Co. Ltd., New York, Toronto, Calcutta, Madras (1927).
+[8] C. Meyer, Modular Calabi-Yau threefolds. Fields Institute Monographs, 22. American Mathematical So ciety, Providence,
+RI, 2005.
+[9] H. Ruddat, B. Siebert, Period integrals from wall structures via tropical cycles, canonical coordinates in mirror symmetry
+and analyticity of toric degenerations. arXiv:1907.03794 [math.AG]
+[10] D. van Straten, CalabiΓÇôYau Operators, in: Uniformization, Riemann-Hilbert Correspondence, Ca labi-Yau Manifolds and
+Picard-Fuchs Equations, 401-452, Advanced Lectures in Mat hematics 42, International Press, Boston (2018).
+[11] J. W erner, Kleine Au∩¼é┬¿ osungen spezieller dreidimensionaler Variet┬¿aten, Bonner Math. Schriften 186 (1987).
+Jagiellonian University, ul. /suppress Lojasiewicza 6, 30-348 Krak┬┤ow, Poland
+14

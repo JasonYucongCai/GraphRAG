@@ -38,6 +38,7 @@
         <button class="tab active" data-tab="graph">Graph</button>
         <button class="tab" data-tab="search">Search</button>
         <button class="tab" data-tab="agent">Agent</button>
+        <button class="tab" data-tab="llm">LLM</button>
         <button class="tab" data-tab="database">Database</button>
         <button class="tab" data-tab="runs">Runs</button>
       </nav>
@@ -60,6 +61,7 @@
           <input id="search-k" type="number" value="10" min="1" max="50" step="1" title="top-k">
           <button id="btn-search" class="btn primary">Search</button>
         </div>
+        <div class="hint">click a result → details · <b>◎ center</b> → highlight + center it in the graph panel</div>
         <div id="search-results" class="results"></div>
       </section>
 
@@ -93,12 +95,52 @@
         <div id="agent-answer" class="answer hidden"></div>
       </section>
 
+      <section id="tab-llm" class="tabpane">
+        <h3>LLM connection</h3>
+        <div class="field"><label for="llm-provider">Provider</label>
+          <select id="llm-provider">
+            <option value="deepseek">DeepSeek</option>
+            <option value="openai">OpenAI</option>
+          </select>
+        </div>
+        <div class="field"><label for="llm-protocol">Protocol</label>
+          <select id="llm-protocol">
+            <option value="chat_completions">Chat Completions (OpenAI-compatible)</option>
+          </select>
+        </div>
+        <div class="field"><label for="llm-base-url">Base URL</label>
+          <input id="llm-base-url" type="url" autocomplete="url" spellcheck="false">
+        </div>
+        <div class="field"><label for="llm-model">Model</label>
+          <input id="llm-model" type="text" spellcheck="false">
+        </div>
+        <div class="field"><label for="llm-key-slot">Saved key</label>
+          <select id="llm-key-slot"></select>
+        </div>
+        <div class="row llm-key-add">
+          <input id="llm-new-key-id" type="text" autocomplete="off" placeholder="New key name (e.g. work)" aria-label="New key name">
+          <button id="llm-add-key" class="btn ghost" title="Add a named key slot">Add key</button>
+        </div>
+        <div class="field"><label for="llm-api-key">API key <span id="llm-key-state"></span></label>
+          <div class="row">
+            <input id="llm-api-key" type="password" autocomplete="new-password" placeholder="Enter a key or keep the saved one">
+            <button id="llm-reveal-key" class="btn ghost" title="Reveal or hide the selected saved key">Reveal</button>
+          </div>
+        </div>
+        <div class="row">
+          <button id="llm-save" class="btn primary">Save</button>
+          <button id="llm-check" class="btn ghost">Check connection</button>
+        </div>
+        <div id="llm-status" class="status" role="status" aria-live="polite"></div>
+      </section>
+
       <!-- Multi Agent tab (social portal) -->
       <section id="tab-multiagent" class="tabpane">
         <div class="ma-subnav">
           <button class="ma-subtab active" data-sub="stage">👥 Agent Stage</button>
           <button class="ma-subtab" data-sub="agents">🤝 Many Agents</button>
           <button class="ma-subtab" data-sub="data">📁 Data</button>
+          <button class="ma-subtab" data-sub="structure">Agent Structure</button>
           <button class="ma-subtab" data-sub="settings">⚙ Settings</button>
         </div>
 
@@ -109,6 +151,13 @@
 
         <!-- Many Agents: START the goal (pick the goal folder, give instructions, launch) -->
         <div id="ma-sub-agents" class="ma-subpane">
+          <div class="field">
+            <label for="ma-run-template">Agent workflow</label>
+            <div class="row">
+              <select id="ma-run-template" class="grow"><option value="">Manual team (parallel)</option></select>
+              <button id="ma-apply-template" class="btn" title="Use the saved workflow and its selected agents">Use</button>
+            </div>
+          </div>
           <div class="field">
             <label>🎯 Start the goal (create a folder in the 📁 Data tab)</label>
             <div class="row">
@@ -173,6 +222,8 @@
           <div id="ma-goal-detail" class="ma-goal-detail hidden">
             <div id="ma-goal-detail-head"></div>
             <div id="ma-goal-tasks" class="ma-goal-tasks-list"></div>
+            <button id="ma-goal-history-toggle" class="btn chip" style="margin:6px 0" title="The agents' per-goal memory — chat/change history stored in history/goal.json">📜 Goal History</button>
+            <div id="ma-goal-history" class="ma-goal-history hidden"></div>
             <div class="row">
               <button id="ma-goal-continue" class="btn primary">▶ start this goal</button>
               <button id="ma-goal-delete" class="btn danger">🗑 delete</button>
@@ -186,6 +237,44 @@
             <button id="ma-clear-board" class="btn danger">🌐 clear global chat board</button>
           </div>
           <div id="ma-clear-status" class="status"></div>
+        </div>
+
+        <div id="ma-sub-structure" class="ma-subpane">
+          <div class="field">
+            <label for="ma-template-select">Template</label>
+            <select id="ma-template-select"></select>
+          </div>
+          <div class="field">
+            <label for="ma-template-name">Name</label>
+            <input id="ma-template-name" maxlength="80" placeholder="e.g. Research review relay">
+          </div>
+          <div class="field">
+            <label for="ma-template-id">File name</label>
+            <input id="ma-template-id" maxlength="64" placeholder="research-review-relay">
+          </div>
+          <div class="row ma-structure-actions">
+            <button id="ma-template-new" class="btn">New</button>
+            <button id="ma-template-save" class="btn primary">Save template</button>
+            <button id="ma-template-delete" class="btn danger">Delete</button>
+          </div>
+          <div id="ma-template-status" class="status" role="status" aria-live="polite"></div>
+          <h4 class="ma-goals-title">Agents</h4>
+          <div class="row">
+            <select id="ma-structure-agent" class="grow"></select>
+            <button id="ma-structure-add" class="btn" title="Add selected agent to the diagram">Add</button>
+          </div>
+          <h4 class="ma-goals-title">Trigger</h4>
+          <div class="field"><label for="ma-edge-from">After</label><select id="ma-edge-from"></select></div>
+          <div class="field"><label for="ma-edge-to">Start</label><select id="ma-edge-to"></select></div>
+          <div class="field"><label for="ma-edge-trigger">When</label>
+            <select id="ma-edge-trigger">
+              <option value="success">Successful</option>
+              <option value="failure">Failed</option>
+              <option value="always">Finished</option>
+            </select>
+          </div>
+          <button id="ma-edge-add" class="btn">Add trigger</button>
+          <div id="ma-structure-edges" class="ma-structure-edges"></div>
         </div>
 
         <!-- Settings: LLM mode + concurrency + social responder -->
@@ -379,6 +468,7 @@
         <span class="ctl-label">view</span>
         <button id="view-global" class="btn chip active">global</button>
         <button id="view-local" class="btn chip">local</button>
+        <button id="btn-center" class="btn chip" title="Re-anchor & center the local graph on the selected node (clicking a node only selects — it never changes the graph)">◎ center</button>
         <span class="ctl-label">depth</span>
         <select id="depth-select">
           <option value="1">1</option>
@@ -395,6 +485,18 @@
       </div>
 
       <!-- Multi Agent stage: agent process + inter-agent chat + global board -->
+      <div id="ma-structure-stage" class="hidden">
+        <div class="ma-structure-head">
+          <h3>Agent Structure</h3>
+          <span id="ma-structure-summary" class="info"></span>
+        </div>
+        <div class="ma-structure-scroll">
+          <div id="ma-structure-canvas">
+            <svg id="ma-structure-wires" viewBox="0 0 1400 850" aria-hidden="true"></svg>
+            <div id="ma-structure-nodes"></div>
+          </div>
+        </div>
+      </div>
       <div id="ma-stage" class="hidden">
         <div id="ma-stage-toolbar">
           <h3>👥 Agent Stage</h3>
@@ -402,12 +504,17 @@
         </div>
         <div class="ma-rightnav">
           <button class="ma-rtab active" data-r="process">🧠 Agent Process</button>
+          <button class="ma-rtab" data-r="memory">🗄 Agent Memory</button>
           <button class="ma-rtab" data-r="inter">💬 Inter Agent Chat</button>
           <button class="ma-rtab" data-r="board">🌐 Global Chat Board</button>
         </div>
         <div id="ma-r-process" class="ma-rpane active">
           <div id="ma-process-head" class="ma-process-head"><span class="muted">click an agent on the left to watch its process…</span></div>
           <div id="ma-process" class="ma-process-log"></div>
+        </div>
+        <div id="ma-r-memory" class="ma-rpane">
+          <div id="ma-memory-head" class="ma-process-head"><span class="muted">click an agent to see its persistent memory (memory/&lt;agent&gt;/memory.json)…</span></div>
+          <div id="ma-memory" class="ma-process-log"></div>
         </div>
         <div id="ma-r-inter" class="ma-rpane">
           <div id="ma-inter-chat" class="ma-chat-log"><div class="muted">agents talking…</div></div>
@@ -494,6 +601,7 @@
         <aside id="drawer" class="hidden">
           <div id="drawer-head">
             <h3 id="drawer-title">…</h3>
+            <button id="drawer-center" class="btn chip" title="Highlight + center this node in the graph panel">◎ center</button>
             <button id="drawer-close" class="btn ghost">✕</button>
           </div>
           <div id="drawer-body"></div>

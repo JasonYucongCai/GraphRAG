@@ -35,6 +35,7 @@ const state = {
   viewNodes: [],          // current view nodes {node_id, entryname, category, x, y}
   viewEdges: [],          // current view edges
   viewAnchor: null,       // anchor node_id (highlight), if any
+  focus: null,            // node_id pinned at canvas center by "◎ center" (resize re-pins)
   view: "global",         // global | local
   depth: 3,
   selected: null,
@@ -64,7 +65,118 @@ document.querySelectorAll(".tab").forEach((btn) => {
     document.querySelectorAll(".tabpane").forEach((p) => p.classList.remove("active"));
     btn.classList.add("active");
     $("#tab-" + btn.dataset.tab).classList.add("active");
+    if (btn.dataset.tab === "llm") loadLlmConfig();
   });
+});
+
+let llmConfig = null;
+function renderLlmKey() {
+  const provider = $("#llm-provider").value;
+  const slot = $("#llm-key-slot").value;
+  const saved = llmConfig?.providers[provider].keys.find(key => key.id === slot);
+  $("#llm-api-key").value = "";
+  $("#llm-api-key").type = "password";
+  $("#llm-api-key").placeholder = saved?.configured ? "New key (optional)" : "Enter API key";
+  $("#llm-reveal-key").textContent = "Reveal";
+  $("#llm-reveal-key").disabled = !saved?.configured;
+  $("#llm-key-state").textContent = saved?.configured ? `(${saved.masked})` : "(not saved)";
+}
+function renderLlmConfig() {
+  if (!llmConfig) return;
+  const provider = $("#llm-provider").value;
+  const entry = llmConfig.providers[provider];
+  $("#llm-base-url").value = entry.base_url;
+  $("#llm-model").value = entry.model;
+  const select = $("#llm-key-slot");
+  select.replaceChildren();
+  for (const key of entry.keys) {
+    const option = document.createElement("option");
+    option.value = key.id;
+    option.textContent = `${key.id === "default" ? "Default" : key.id}${key.id === entry.active_key ? " (active)" : ""}`;
+    select.appendChild(option);
+  }
+  select.value = entry.active_key;
+  $("#llm-new-key-id").value = "";
+  renderLlmKey();
+}
+async function loadLlmConfig() {
+  try {
+    llmConfig = await api("/api/llm/config");
+    $("#llm-provider").value = llmConfig.provider;
+    $("#llm-protocol").value = llmConfig.protocol;
+    renderLlmConfig();
+    $("#llm-status").textContent = "";
+  } catch (error) { $("#llm-status").textContent = error.message; }
+}
+$("#llm-provider").addEventListener("change", renderLlmConfig);
+$("#llm-key-slot").addEventListener("change", renderLlmKey);
+$("#llm-api-key").addEventListener("input", () => {
+  const input = $("#llm-api-key");
+  if (input.type === "password") {
+    const saved = llmConfig?.providers[$("#llm-provider").value].keys.find(
+      key => key.id === $("#llm-key-slot").value);
+    $("#llm-reveal-key").disabled = Boolean(input.value) || !saved?.configured;
+  }
+});
+$("#llm-add-key").addEventListener("click", () => {
+  const slot = $("#llm-new-key-id").value.trim().toLowerCase();
+  if (!/^[a-z][a-z0-9_]{0,31}$/.test(slot) || slot === "default") {
+    $("#llm-status").textContent = "Use a name starting with a letter (lowercase letters, digits, underscores).";
+    return;
+  }
+  const select = $("#llm-key-slot");
+  if (![...select.options].some(option => option.value === slot)) {
+    const option = document.createElement("option");
+    option.value = slot;
+    option.textContent = slot + " (new)";
+    select.appendChild(option);
+  }
+  select.value = slot;
+  renderLlmKey();
+  $("#llm-status").textContent = "Enter the new key, then Save.";
+});
+$("#llm-reveal-key").addEventListener("click", async () => {
+  const input = $("#llm-api-key");
+  if (input.type === "text") {
+    input.type = "password";
+    input.value = "";
+    $("#llm-reveal-key").textContent = "Reveal";
+    return;
+  }
+  try {
+    const result = await api("/api/llm/key/reveal", { method: "POST", body: {
+      provider: $("#llm-provider").value, key_id: $("#llm-key-slot").value,
+    } });
+    input.value = result.api_key;
+    input.type = "text";
+    $("#llm-reveal-key").textContent = "Hide";
+  } catch (error) { $("#llm-status").textContent = error.message; }
+});
+$("#llm-save").addEventListener("click", async () => {
+  const provider = $("#llm-provider").value;
+  const status = $("#llm-status");
+  try {
+    llmConfig = await api("/api/llm/config", { method: "POST", body: {
+      provider, protocol: $("#llm-protocol").value,
+      base_url: $("#llm-base-url").value.trim(),
+      model: $("#llm-model").value.trim(), api_key: $("#llm-api-key").value,
+      key_id: $("#llm-key-slot").value,
+    } });
+    renderLlmConfig();
+    status.textContent = "Saved to LLMs/.env. Restart the server to activate this provider.";
+  } catch (error) { status.textContent = error.message; }
+});
+$("#llm-check").addEventListener("click", async () => {
+  const status = $("#llm-status");
+  status.textContent = "Checking connection...";
+  try {
+    const result = await api("/api/llm/check", { method: "POST", body: {
+      provider: $("#llm-provider").value, protocol: $("#llm-protocol").value,
+      base_url: $("#llm-base-url").value.trim(), model: $("#llm-model").value.trim(),
+      api_key: $("#llm-api-key").value, key_id: $("#llm-key-slot").value,
+    } });
+    status.textContent = `Connected: ${result.provider} / ${result.model}`;
+  } catch (error) { status.textContent = error.message; }
 });
 
 // ── boot ───────────────────────────────────────────────────────────────────
@@ -115,6 +227,8 @@ function updateBadge() {
 }
 
 function esc(s) { return String(s || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]); }
+// JS-string-safe quoting for inline onclick attributes (single-quoted)
+function jsq(s) { return String(s || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'"); }
 
 async function boot() {
   try {
@@ -205,6 +319,10 @@ function closeDrawer() { $("#drawer").classList.add("hidden"); }
 async function selectNode(nodeId) {
   state.selected = nodeId;
   openDrawer();
+  // Selection is DECOUPLED from the graph: clicking a node only opens the
+  // drawer + highlights it — it NEVER regenerates the local graph. Use the
+  // "◎ center" button (canvas controls) to re-anchor the graph on it.
+  if (state.viewNodes.length) renderGraph();
   try {
     const n = await api(`/api/graph/node/${encodeURIComponent(nodeId)}`);
     $("#drawer-title").textContent = n.entryname;
@@ -228,8 +346,6 @@ async function selectNode(nodeId) {
     });
     $("#drawer-body").innerHTML = html;
   } catch (e) { console.warn(e); }
-  // in local-view mode, re-materialize the selected node's local graph
-  if (state.view === "local") loadGraph();
 }
 
 $("#drawer-close").addEventListener("click", closeDrawer);
@@ -240,6 +356,46 @@ $("#btn-drawer").addEventListener("click", () => {
   } else {
     closeDrawer();
   }
+});
+
+// ── locate a node: highlight + center it in the graph panel ────────────────
+// Used by the Search tab's "◎ center" button and the drawer's "◎ center".
+//   • SVG: re-runs the force layout with the node PINNED at the canvas
+//     center (the whole graph rearranges around it) + pulsing ring.
+//   • Interactive: reloads the PyVis iframe with ?focus=<id> → vis-network
+//     centers + selects the node after stabilization.
+//   • Mermaid: switches to SVG first (mermaid has no pan/zoom to center on).
+async function centerNode(nodeId) {
+  state.selected = nodeId;
+  state.viewAnchor = nodeId;
+  state.focus = nodeId;   // keep re-pinned at canvas center across resizes
+  // make sure the node is actually in the current view
+  let present = state.viewNodes.some((v) => String(v.node_id) === String(nodeId));
+  if (!present) {
+    if (state.view === "local") {
+      await loadGraph();   // re-anchor the local graph on this node
+      present = state.viewNodes.some((v) => String(v.node_id) === String(nodeId));
+    }
+    if (!present && state.view !== "global") {
+      // fallback: the global view contains every node
+      state.view = "global";
+      $("#view-global").classList.add("active");
+      $("#view-local").classList.remove("active");
+      await loadGraph();
+    }
+  }
+  if (state.viz === "interactive") {
+    loadInteractive();                       // iframe reloads with ?focus=<id>
+  } else {
+    if (state.viz === "mermaid") setViz("svg");
+    state.transform = { k: 1, x: 0, y: 0 };  // reset pan/zoom
+    layoutNodes(nodeId);                     // pinned at the canvas center
+    renderGraph();
+  }
+}
+
+$("#drawer-center").addEventListener("click", () => {
+  if (state.selected) centerNode(state.selected);
 });
 
 // interactive iframe → SPA: a node click opens the detail drawer
@@ -254,7 +410,10 @@ window.addEventListener("message", (ev) => {
 // ── graph: layout (Fruchterman-Reingold with bounded displacement) ─────────
 const LAYOUT_PAD = 70;   // room for labels around the edges
 
-function layoutNodes() {
+// layoutNodes(pinId): when a node_id is given, that node is PINNED at the
+// exact canvas center — every iteration restores it — so the whole graph
+// rearranges around it (Search tab "◎ center" / drawer "◎ center").
+function layoutNodes(pinId = null) {
   const W = state.w, H = state.h;
   const nodes = state.viewNodes, n = nodes.length, edges = state.viewEdges;
   if (!n || W <= 0 || H <= 0) return;   // skip until canvas is measured
@@ -262,6 +421,10 @@ function layoutNodes() {
   // initial placement: circle + jitter (breaks exact overlaps deterministically)
   const R = Math.min(W, H) * 0.38;
   nodes.forEach((nd, i) => {
+    if (pinId !== null && String(nd.node_id) === String(pinId)) {
+      nd.x = W / 2; nd.y = H / 2;       // pinned node starts at the center
+      return;
+    }
     const a = (i / n) * Math.PI * 2;
     nd.x = W / 2 + R * Math.cos(a) + (Math.random() - 0.5) * 16;
     nd.y = H / 2 + R * Math.sin(a) + (Math.random() - 0.5) * 16;
@@ -311,6 +474,11 @@ function layoutNodes() {
 
     // apply (temperature-capped) + gentle gravity + soft bounds
     for (let i = 0; i < n; i++) {
+      if (pinId !== null && String(nodes[i].node_id) === String(pinId)) {
+        nodes[i].x = W / 2;             // pinned: always exactly the center
+        nodes[i].y = H / 2;
+        continue;
+      }
       const norm = Math.hypot(disp[i].x, disp[i].y);
       if (norm > 0) {
         const lim = Math.min(norm, temp);
@@ -359,8 +527,10 @@ function renderGraph() {
   state.viewNodes.forEach((n) => {
     const color = catColor(n.category);
     const r = String(n.node_id) === String(state.viewAnchor) ? 14 : 9;
+    const isSel = String(n.node_id) === String(state.selected);
     circlesHtml += `<g class="node" data-id="${escapeHtml(String(n.node_id))}">
-      <circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${r}" fill="${color}" fill-opacity=".85"/>
+      <circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${r}" fill="${color}" fill-opacity=".85"
+        stroke="${isSel ? "#ffffff" : "none"}" stroke-width="${isSel ? 2.5 : 0}"/>
     </g>`;
   });
 
@@ -373,6 +543,11 @@ function renderGraph() {
     const r = isAnchor ? 14 : 9;
     const sx = n.x * k + x;
     const sy = n.y * k + y - r * k - 4;         // above the (scaled) circle
+    if (isAnchor) {
+      // pulsing ring around the focused node (screen-space, constant size)
+      labelsHtml += `<circle class="focus-ring nring" data-id="${escapeHtml(String(n.node_id))}"
+        cx="${(n.x * k + x).toFixed(1)}" cy="${(n.y * k + y).toFixed(1)}" r="22"/>`;
+    }
     const label = truncate(n.entryname, 26);
     labelsHtml += `<g class="nlabel" data-id="${escapeHtml(String(n.node_id))}">
       <text class="shadow" x="${sx.toFixed(1)}" y="${sy.toFixed(1)}">${escapeHtml(label)}</text>
@@ -422,6 +597,12 @@ function updateNodeVisual(id) {
     const t2 = label.querySelector("text:not(.shadow)");
     if (t2) t2.setAttribute("x", n.x * k + x + 1);
   }
+  // the focus ring follows the anchored node too
+  const ring = svg.querySelector(`.nring${sel}`);
+  if (ring) {
+    ring.setAttribute("cx", n.x * k + x);
+    ring.setAttribute("cy", n.y * k + y);
+  }
 }
 
 // ── graph: interaction (drag nodes, pan, zoom) ─────────────────────────────
@@ -439,6 +620,7 @@ function onMouseDown(e) {
     const id = nodeEl.dataset.id;
     const n = state.viewNodes.find((v) => String(v.node_id) === id);
     if (!n) return;
+    if (state.focus && String(state.focus) === id) state.focus = null;  // user takes manual control
     state.drag = { mode: "node", id, startX: p.x, startY: p.y, origX: n.x, origY: n.y, moved: false };
     svg.classList.add("panning");
     e.preventDefault();
@@ -526,7 +708,12 @@ function setupCanvasInteractions() {
           state._sized = true;
           layoutNodes();     // first measurement: compute layout in the real canvas
         }
-        // On resize: re-render (viewBox handles scaling) — do NOT re-layout
+        // On resize: re-render (viewBox handles scaling) — do NOT re-layout,
+        // EXCEPT when "◎ center" pinned a node: re-pin it so it stays exactly
+        // centered when the canvas resizes (drawer open/close, window resize).
+        if (state.focus && state.viewNodes.some((v) => String(v.node_id) === String(state.focus))) {
+          layoutNodes(state.focus);
+        }
         if (state.viewNodes.length) renderGraph();
       }
     });
@@ -539,6 +726,9 @@ function setupCanvasInteractions() {
         if (!state._sized && state.viewNodes.length) {
           state._sized = true;
           layoutNodes();
+        }
+        if (state.focus && state.viewNodes.some((v) => String(v.node_id) === String(state.focus))) {
+          layoutNodes(state.focus);
         }
         if (state.viewNodes.length) renderGraph();
       }
@@ -605,6 +795,27 @@ $("#view-local").addEventListener("click", () => {
   $("#view-local").classList.add("active"); $("#view-global").classList.remove("active");
   if (state.selected) loadGraph();
 });
+
+// ── "◎ center": the EXPLICIT graph-regen action ────────────────────────────
+// Node clicks only select (drawer + highlight). Clicking ◎ center:
+//   • switches to the local view (if not already there),
+//   • re-anchors the local graph on the SELECTED node (change graph), and
+//   • pins that node at the canvas center (refresh + center the graph).
+$("#btn-center").addEventListener("click", async () => {
+  if (state.view !== "local") {
+    state.view = "local";
+    $("#view-local").classList.add("active");
+    $("#view-global").classList.remove("active");
+  }
+  if (!state.selected) { loadGraph(); return; }
+  state.viewAnchor = state.selected;
+  state.focus = state.selected;      // keep re-pinned at center across resizes
+  await loadGraph();                 // materialize the local graph around it
+  if (state.viz === "interactive" || state.viz === "mermaid") return;  // handled by the loadGraph override
+  state.transform = { k: 1, x: 0, y: 0 };
+  layoutNodes(state.selected);       // pinned at the exact canvas center
+  renderGraph();
+});
 $("#depth-select").addEventListener("change", (e) => {
   state.depth = Number(e.target.value);
   if (state.view === "local") loadGraph();
@@ -623,9 +834,16 @@ $("#btn-search").addEventListener("click", async () => {
     if (r.nodes.length) {
       html += `<h3>nodes</h3>`;
       r.nodes.forEach((n) => {
-        html += `<div class="list-item" onclick="selectNode('${escapeHtml(String(n.node_id))}')">
-          <div class="name">${escapeHtml(n.entryname)}</div>
-          <div class="meta">score ${n.score}</div></div>`;
+        const id = jsq(String(n.node_id));
+        html += `<div class="list-item search-hit" onclick="selectNode('${id}')">
+          <div class="hit-info">
+            <div class="name">${escapeHtml(n.entryname)}</div>
+            <div class="meta">score ${n.score}</div>
+          </div>
+          <button class="btn chip hit-center"
+            title="Highlight + center this node in the graph panel"
+            onclick="event.stopPropagation(); centerNode('${id}')">◎ center</button>
+        </div>`;
       });
     }
     if (r.chunks.length) {
@@ -871,7 +1089,11 @@ function setViz(mode) {
 
 function vizParams() {
   const anchor = state.view === "local" && state.selected ? state.selected : null;
-  return `?depth=${state.depth}${anchor ? `&node=${encodeURIComponent(anchor)}` : ""}`;
+  let p = `?depth=${state.depth}`;
+  if (anchor) p += `&node=${encodeURIComponent(anchor)}`;
+  // global view: pass the display focus so the PyVis iframe centers on it
+  else if (state.viewAnchor) p += `&focus=${encodeURIComponent(state.viewAnchor)}`;
+  return p;
 }
 
 async function loadInteractive() {
@@ -1111,6 +1333,7 @@ $("#btn-rebuild").addEventListener("click", async () => {
 
 // expose for inline onclick handlers
 window.selectNode = selectNode;
+window.centerNode = centerNode;
 window.addEventListener("DOMContentLoaded", () => {
   setupCanvasInteractions();
   boot();

@@ -12,8 +12,12 @@ graph tools and the ported codex suite read one configuration.
 from __future__ import annotations
 
 import os
+import re
+import tempfile
+import threading
 from pathlib import Path
 from typing import Optional
+from urllib.parse import urlsplit
 
 # ── Package location ──────────────────────────────────────────────────────────
 PACKAGE_DIR = Path(__file__).resolve().parent
@@ -30,6 +34,8 @@ _ENV_CANDIDATES = [
     ) if str(p)
 ]
 ENV_FILE = next((p for p in _ENV_CANDIDATES if p.exists()), _ENV_CANDIDATES[0])
+LLM_ENV_FILE = WORKSPACE_ROOT / "LLMs" / ".env"
+_LLM_ENV_LOCK = threading.RLock()
 
 
 def _load_dotenv(path: Path) -> None:
@@ -50,6 +56,126 @@ def _load_dotenv(path: Path) -> None:
 
 
 _load_dotenv(ENV_FILE)
+
+
+def _llm_env_values() -> dict[str, str]:
+    with _LLM_ENV_LOCK:
+        values = {}
+        if LLM_ENV_FILE.exists():
+            for line in LLM_ENV_FILE.read_text(encoding="utf-8").splitlines():
+                stripped = line.strip()
+                if stripped and not stripped.startswith("#") and "=" in stripped:
+                    key, value = stripped.split("=", 1)
+                    values[key.strip()] = value.strip()
+        return values
+
+
+def _llm_key_name(provider: str, key_id: str) -> str:
+    if provider not in ("deepseek", "openai"):
+        raise ValueError("Unsupported provider")
+    if not isinstance(key_id, str) or not re.fullmatch(r"[a-z][a-z0-9_]{0,31}", key_id):
+        raise ValueError("Key name must start with a letter and contain only lowercase letters, digits, or underscores")
+    prefix = f"{provider.upper()}_API_KEY"
+    return prefix if key_id == "default" else f"{prefix}__{key_id.upper()}"
+
+
+def llm_api_key(provider: str, key_id: str | None = None) -> str:
+    if provider not in ("deepseek", "openai"):
+        raise ValueError("Unsupported provider")
+    values = _llm_env_values()
+    if key_id is None:
+        key_id = values.get(f"{provider.upper()}_ACTIVE_KEY", "default")
+    key = _llm_key_name(provider, key_id)
+    return values.get(key) or os.environ.get(key, "")
+
+
+def llm_settings() -> dict:
+    """Read only provider fields from the canonical .env; never return keys."""
+    values = _llm_env_values()
+    providers = {}
+    for name, default_url, default_model in (
+            ("deepseek", "https://api.deepseek.com", "deepseek-v4-flash"),
+            ("openai", "https://api.openai.com/v1", "gpt-4o-mini")):
+        prefix = f"{name.upper()}_API_KEY"
+        slots = {"default": prefix}
+        for key in values:
+            if key.startswith(prefix + "__"):
+                slot = key[len(prefix) + 2:].lower()
+                if re.fullmatch(r"[a-z][a-z0-9_]{0,31}", slot):
+                    slots[slot] = key
+        selected = values.get(f"{name.upper()}_ACTIVE_KEY", "default")
+        providers[name] = {
+            "base_url": values.get(f"{name.upper()}_BASE_URL", default_url),
+            "model": values.get(f"{name.upper()}_MODEL", default_model),
+            "active_key": selected,
+            "keys": [{"id": slot, "configured": bool(value),
+                      "masked": ("••••" + value[-4:] if len(value) > 8 else "••••") if value else ""}
+                     for slot, env_key in slots.items()
+                     if (value := values.get(env_key) or os.environ.get(env_key, "")) or slot == "default"],
+            "key_set": bool(llm_api_key(name)),
+        }
+    return {
+            "provider": values.get("LLM_PROVIDER", "deepseek"),
+            "protocol": values.get("LLM_PROTOCOL", "chat_completions"),
+            "providers": providers,
+        }
+
+
+def validate_llm_settings(provider: str, base_url: str, model: str,
+                          protocol: str = "chat_completions") -> None:
+    if provider not in ("deepseek", "openai") or protocol != "chat_completions":
+        raise ValueError("Unsupported provider or protocol")
+    if not isinstance(base_url, str) or any(c in base_url for c in "\r\n "):
+        raise ValueError("Invalid base URL")
+    parsed = urlsplit(base_url)
+    if (parsed.scheme != "https" and not
+            (parsed.scheme == "http" and parsed.hostname in ("localhost", "127.0.0.1"))):
+        raise ValueError("Base URL must use HTTPS (HTTP allowed for localhost)")
+    if not parsed.netloc or parsed.username or parsed.password or parsed.query or parsed.fragment:
+        raise ValueError("Invalid base URL")
+    if not isinstance(model, str) or not model.strip() or any(c in model for c in "\r\n="):
+        raise ValueError("Invalid model")
+
+
+def save_llm_settings(provider: str, base_url: str, model: str,
+                      api_key: str = "", protocol: str = "chat_completions",
+                      key_id: str = "default") -> dict:
+    """Update selected provider fields, retaining other credentials and comments."""
+    validate_llm_settings(provider, base_url, model, protocol)
+    if not isinstance(api_key, str) or any(c in api_key for c in "\r\n"):
+        raise ValueError("Invalid API key")
+    key_name = _llm_key_name(provider, key_id)
+    if not api_key and not llm_api_key(provider, key_id):
+        raise ValueError("Enter an API key for this slot before selecting it")
+    prefix = provider.upper()
+    updates = {"LLM_PROVIDER": provider, "LLM_PROTOCOL": protocol,
+               f"{prefix}_ACTIVE_KEY": key_id,
+               f"{prefix}_BASE_URL": base_url.strip(),
+               f"{prefix}_MODEL": model.strip()}
+    if api_key:
+        updates[key_name] = api_key
+    with _LLM_ENV_LOCK:
+        original = LLM_ENV_FILE.read_text(encoding="utf-8") if LLM_ENV_FILE.exists() else ""
+        lines = original.splitlines()
+        seen = set()
+        for index, line in enumerate(lines):
+            key = line.partition("=")[0].strip()
+            if key in updates and not line.lstrip().startswith("#"):
+                lines[index] = f"{key}={updates[key]}"
+                seen.add(key)
+        lines.extend(f"{key}={value}" for key, value in updates.items() if key not in seen)
+        LLM_ENV_FILE.parent.mkdir(parents=True, exist_ok=True)
+        temp_path = None
+        try:
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="\n",
+                                             dir=LLM_ENV_FILE.parent, delete=False) as temp:
+                temp_path = Path(temp.name)
+                temp.write("\n".join(lines) + "\n")
+            os.replace(temp_path, LLM_ENV_FILE)
+        finally:
+            if temp_path is not None:
+                temp_path.unlink(missing_ok=True)
+    return llm_settings()
 
 
 # ── Project-scoped storage (canonical layout, see database/README.md) ─────
@@ -132,6 +258,11 @@ class Config(metaclass=_ConfigMeta):
     # DeepSeek V4 family (deepseek-chat/reasoner are deprecated since 2026-07-24)
     DEEPSEEK_MODEL: str = os.environ.get("DEEPSEEK_MODEL", "deepseek-v4-flash")
     DEEPSEEK_THINKING: Optional[str] = os.environ.get("DEEPSEEK_THINKING")  # "medium" | "high"
+    LLM_PROVIDER: str = os.environ.get("LLM_PROVIDER", "deepseek").lower()
+    LLM_PROTOCOL: str = os.environ.get("LLM_PROTOCOL", "chat_completions")
+    OPENAI_API_KEY: Optional[str] = os.environ.get("OPENAI_API_KEY")
+    OPENAI_BASE_URL: str = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1")
+    OPENAI_MODEL: str = os.environ.get("OPENAI_MODEL", "gpt-4o-mini")
 
     # ── Available models (model_id → display label) ────────────────────────
     AVAILABLE_MODELS: dict[str, str] = {
@@ -220,7 +351,7 @@ class Config(metaclass=_ConfigMeta):
     # ── LLM accessors ─────────────────────────────────────────────────────
     @classmethod
     def api_key(cls) -> str:
-        key = cls.DEEPSEEK_API_KEY or os.environ.get("DEEPSEEK_API_KEY", "")
+        key = llm_api_key("deepseek")
         if not key:
             raise RuntimeError(
                 "DEEPSEEK_API_KEY not found. Add it to LLMs/.env or set the "
@@ -230,7 +361,7 @@ class Config(metaclass=_ConfigMeta):
 
     @classmethod
     def get_model(cls) -> str:
-        return cls.DEEPSEEK_MODEL
+        return cls.OPENAI_MODEL if cls.LLM_PROVIDER == "openai" else cls.DEEPSEEK_MODEL
 
     @classmethod
     def ensure_dirs(cls) -> None:

@@ -74,3 +74,18 @@ offline = MockProvider()          # no key needed
 
 The `.env` lives in `LLMs/.env` (gitignored) and is loaded by
 `tools/config.py` (`Config.api_key()`, `Config.get_model()`). Never commit it.
+
+The shared `LLMs.IPP.llm_node()` also supports OpenAI Chat Completions through
+`OpenAIProvider`, with the same IPP channels and `LLMResult` contract. Select
+`LLM_PROVIDER=openai` or `deepseek` in `LLMs/.env`; `LLM_PROTOCOL=chat_completions`
+is the supported wire protocol. Set `OPENAI_API_KEY`, `OPENAI_BASE_URL` (default
+`https://api.openai.com/v1`) and `OPENAI_MODEL` (default `gpt-4o-mini`), or the
+corresponding `DEEPSEEK_*` values. The control center's LLM tab manages these
+fields without exposing stored API keys. Restart the server after changing
+providers so every agent receives the newly constructed IPP node.
+
+Multiple keys per provider can be kept in `.env`: `DEEPSEEK_API_KEY` is the
+Default slot, `DEEPSEEK_API_KEY__WORK` is a named slot, and
+`DEEPSEEK_ACTIVE_KEY=work` selects it at startup. The same pattern applies to
+`OPENAI_*`. The UI lists masked suffixes and supports explicit reveal;
+select a key and Save before restarting to switch the active slot.

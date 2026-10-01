@@ -40,6 +40,10 @@ const MA = {
   rtab: "process",      // right panel tab
   boardTimer: null,
   boardCount: 0,
+  templates: [],
+  diagram: null,
+  linkFrom: null,
+  runTemplateId: null,
 };
 
 // ── avatar / esc / names ─────────────────────────────────────────────────
@@ -81,6 +85,7 @@ function maTargetLabel(toId) {
 async function maBoot() {
   maBind();
   await maLoadAgents();
+  await maLoadTemplates();
   maConnectEvents();
   await maRefreshStatus();
   maSwitchView(MA.view);
@@ -142,12 +147,217 @@ function maUpdatePickCount() {
 /** Commit the current selection to the active team and show confirmation. */
 function maCommitTeam() {
   if (MA.selected.size === 0) {
-    // select all by default when committing with nothing picked
-    MA.agents.forEach((a) => MA.selected.add(a.agent_id));
-    maRenderPick();
+    // nothing picked → do NOT silently select all 20 (that surprised users
+    // into starting the whole fleet). Keep the team empty and tell them.
+    MA.activeTeam = new Set();
+    maUpdatePickStatus();
+    maStatus("⚠ pick at least one agent, then click ✅ update team");
+    return;
   }
   MA.activeTeam = new Set(MA.selected);
+  MA.runTemplateId = null;
+  ma$("#ma-run-template").value = "";
   maUpdatePickStatus();
+}
+
+function maTemplateStatus(message) {
+  ma$("#ma-template-status").textContent = message;
+}
+
+function maNewDiagram() {
+  MA.diagram = { version: 1, id: "", name: "", agents: [], edges: [], positions: {} };
+  MA.linkFrom = null;
+  ma$("#ma-template-select").value = "";
+  ma$("#ma-template-name").value = "";
+  ma$("#ma-template-id").value = "";
+  maTemplateStatus("");
+  maRenderDiagram();
+}
+
+function maOpenTemplate(id) {
+  const template = MA.templates.find((item) => item.id === id);
+  if (!template) { maNewDiagram(); return; }
+  MA.diagram = JSON.parse(JSON.stringify(template));
+  MA.linkFrom = null;
+  ma$("#ma-template-select").value = id;
+  ma$("#ma-template-name").value = template.name;
+  ma$("#ma-template-id").value = id === "parallel" ? "" : id;
+  maTemplateStatus(id === "parallel" ? "Default is read-only. Enter a file name to save a copy." : "");
+  maRenderDiagram();
+}
+
+async function maLoadTemplates(openId) {
+  try {
+    const response = await fetch("/api/swarm/templates");
+    const result = await response.json();
+    if (!result.ok) throw new Error(result.error || "cannot load templates");
+    MA.templates = result.templates || [];
+    const editor = ma$("#ma-template-select");
+    const runner = ma$("#ma-run-template");
+    editor.replaceChildren(new Option("New diagram", ""),
+      ...MA.templates.map((item) => new Option(item.name, item.id)));
+    runner.replaceChildren(new Option("Manual team (parallel)", ""),
+      ...MA.templates.map((item) => new Option(item.name, item.id)));
+    runner.value = MA.runTemplateId || "";
+    if (openId) maOpenTemplate(openId);
+    else if (!MA.diagram) maOpenTemplate("parallel");
+    else editor.value = MA.diagram.id || "";
+  } catch (error) { maTemplateStatus(error.message); }
+}
+
+function maRenderDiagram() {
+  const diagram = MA.diagram;
+  if (!diagram) return;
+  const nodes = ma$("#ma-structure-nodes");
+  const wire = ma$("#ma-structure-wires");
+  nodes.replaceChildren();
+  const positions = diagram.positions || (diagram.positions = {});
+  diagram.agents.forEach((agentId, index) => {
+    const agent = MA.agents.find((item) => item.agent_id === agentId);
+    const pos = positions[agentId] || (positions[agentId] = {
+      x: 55 + (index % 5) * 260, y: 65 + Math.floor(index / 5) * 170,
+    });
+    const card = document.createElement("div");
+    card.className = "ma-flow-node";
+    card.style.left = pos.x + "px";
+    card.style.top = pos.y + "px";
+    card.innerHTML = `<button class="ma-flow-in" title="Connect a selected output here" aria-label="Input for ${esc(agent?.name || agentId)}">◂</button>
+      <span class="ma-flow-title">${esc(agent?.name || agentId)}</span>
+      <span class="ma-flow-id">${esc(agentId)}</span>
+      <button class="ma-flow-out" title="Choose this agent as the trigger source" aria-label="Output from ${esc(agent?.name || agentId)}">▸</button>
+      <button class="ma-flow-remove" title="Remove agent from diagram" aria-label="Remove ${esc(agent?.name || agentId)}">×</button>`;
+    card.querySelector(".ma-flow-out").addEventListener("click", () => {
+      MA.linkFrom = agentId;
+      ma$("#ma-edge-from").value = agentId;
+      maTemplateStatus(`Select the input on the next agent to connect ${maName(agentId)}.`);
+      nodes.querySelectorAll(".ma-flow-node").forEach((node) => node.classList.remove("linking"));
+      card.classList.add("linking");
+    });
+    card.querySelector(".ma-flow-in").addEventListener("click", () => {
+      if (!MA.linkFrom) { maTemplateStatus("Choose an output first."); return; }
+      maAddEdge(MA.linkFrom, agentId, ma$("#ma-edge-trigger").value);
+      MA.linkFrom = null;
+    });
+    card.querySelector(".ma-flow-remove").addEventListener("click", () => {
+      diagram.agents = diagram.agents.filter((id) => id !== agentId);
+      diagram.edges = diagram.edges.filter((edge) => edge.from !== agentId && edge.to !== agentId);
+      delete positions[agentId];
+      maRenderDiagram();
+    });
+    card.addEventListener("pointerdown", (event) => {
+      if (event.target.closest("button")) return;
+      const startX = event.clientX, startY = event.clientY;
+      const originX = pos.x, originY = pos.y;
+      card.setPointerCapture(event.pointerId);
+      const move = (pointer) => {
+        pos.x = Math.max(0, Math.min(1200, originX + pointer.clientX - startX));
+        pos.y = Math.max(0, Math.min(780, originY + pointer.clientY - startY));
+        card.style.left = pos.x + "px";
+        card.style.top = pos.y + "px";
+        maDrawWires();
+      };
+      card.addEventListener("pointermove", move);
+      card.addEventListener("pointerup", () => card.removeEventListener("pointermove", move), { once: true });
+    });
+    nodes.appendChild(card);
+  });
+  maDrawWires();
+  const remaining = MA.agents.filter((agent) => !diagram.agents.includes(agent.agent_id));
+  const add = ma$("#ma-structure-agent");
+  add.replaceChildren(...remaining.map((agent) => new Option(agent.name, agent.agent_id)));
+  ["ma-edge-from", "ma-edge-to"].forEach((id) => {
+    const select = ma$("#" + id);
+    const previous = select.value;
+    select.replaceChildren(...diagram.agents.map((agentId) => new Option(maName(agentId), agentId)));
+    if (diagram.agents.includes(previous)) select.value = previous;
+  });
+  const edgeList = ma$("#ma-structure-edges");
+  edgeList.replaceChildren(...diagram.edges.map((edge, index) => {
+    const row = document.createElement("div");
+    row.className = "ma-structure-edge";
+    const label = document.createElement("span");
+    label.textContent = `${maName(edge.from)} → ${maName(edge.to)} · ${edge.trigger}`;
+    const remove = document.createElement("button");
+    remove.className = "btn chip";
+    remove.title = "Remove trigger";
+    remove.setAttribute("aria-label", "Remove trigger " + label.textContent);
+    remove.textContent = "×";
+    remove.addEventListener("click", () => { diagram.edges.splice(index, 1); maRenderDiagram(); });
+    row.append(label, remove);
+    return row;
+  }));
+  ma$("#ma-structure-summary").textContent = `${diagram.agents.length} agents · ${diagram.edges.length} triggers`;
+}
+
+function maDrawWires() {
+  const diagram = MA.diagram;
+  if (!diagram) return;
+  const wire = ma$("#ma-structure-wires");
+  wire.innerHTML = `<defs><marker id="ma-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="currentColor"/></marker></defs>`;
+  diagram.edges.forEach((edge) => {
+    const from = diagram.positions[edge.from], to = diagram.positions[edge.to];
+    if (!from || !to) return;
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    const startX = from.x + 196, startY = from.y + 32;
+    const endX = to.x - 4, endY = to.y + 32;
+    const bend = Math.max(35, Math.abs(endX - startX) * .4);
+    path.setAttribute("d", `M${startX} ${startY} C${startX + bend} ${startY},${endX - bend} ${endY},${endX} ${endY}`);
+    path.setAttribute("class", `ma-wire ma-wire-${edge.trigger}`);
+    path.setAttribute("marker-end", "url(#ma-arrow)");
+    wire.appendChild(path);
+  });
+}
+
+function maAddEdge(from, to, trigger) {
+  if (!MA.diagram.agents.includes(from) || !MA.diagram.agents.includes(to) || from === to) {
+    maTemplateStatus("Choose two different agents in this diagram."); return;
+  }
+  if (MA.diagram.edges.some((edge) => edge.from === from && edge.to === to)) {
+    maTemplateStatus("Those agents are already connected."); return;
+  }
+  MA.diagram.edges.push({ from, to, trigger });
+  maRenderDiagram();
+  maTemplateStatus("Trigger added. Save the template to use it for a goal.");
+}
+
+async function maSaveTemplate() {
+  const template = { ...MA.diagram, id: ma$("#ma-template-id").value.trim(),
+    name: ma$("#ma-template-name").value.trim() };
+  try {
+    const response = await fetch("/api/swarm/templates", { method: "POST",
+      headers: { "Content-Type": "application/json" }, body: JSON.stringify(template) });
+    const result = await response.json();
+    if (!result.ok) throw new Error(result.error || "save failed");
+    MA.diagram = result.template;
+    await maLoadTemplates(result.template.id);
+    maTemplateStatus(`Saved ${result.template.name}. Use it in Many Agents to start a goal.`);
+  } catch (error) { maTemplateStatus(error.message); }
+}
+
+async function maDeleteTemplate() {
+  const id = ma$("#ma-template-select").value;
+  if (!id || id === "parallel") { maTemplateStatus("The default cannot be deleted."); return; }
+  if (!confirm(`Delete template ${id}?`)) return;
+  try {
+    const response = await fetch(`/api/swarm/templates/${encodeURIComponent(id)}`, { method: "DELETE" });
+    const result = await response.json();
+    if (!result.ok) throw new Error(result.error || "delete failed");
+    if (MA.runTemplateId === id) MA.runTemplateId = null;
+    maNewDiagram();
+    await maLoadTemplates();
+    maTemplateStatus("Template deleted.");
+  } catch (error) { maTemplateStatus(error.message); }
+}
+
+function maApplyTemplate() {
+  const id = ma$("#ma-run-template").value;
+  const template = MA.templates.find((item) => item.id === id);
+  if (!template) { MA.runTemplateId = null; maStatus("Manual team selected."); return; }
+  MA.runTemplateId = id;
+  MA.selected = new Set(template.agents);
+  MA.activeTeam = new Set(template.agents);
+  maRenderPick();
+  maStatus(`Using ${template.name}: ${template.agents.length} agents, ${template.edges.length} triggers.`);
 }
 
 function maUpdatePickStatus() {
@@ -503,9 +713,13 @@ async function maPostBoard() {
   const text = input.value.trim();
   if (!text) return;
   try {
+    // when a goal is selected, the user's post is scoped to that goal so it
+    // lands in the goal's history/goal.json (per-goal memory)
+    const body = { text, to_agent_id: "chat_board" };
+    if (MA.currentGoalId) body.goal_id = MA.currentGoalId;
     await fetch("/api/social/board", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text, to_agent_id: "chat_board" }),
+      body: JSON.stringify(body),
     });
     input.value = "";
     MA.boardCount = 0;   // force refresh
@@ -538,7 +752,8 @@ function maSwitchView(view) {
   const graphCanvas = ma$("#graph-canvas");
   const vizFrame = ma$("#viz-frame");
   const isAltView = (view === "multiagent" || view === "recursive");
-  if (stage) stage.classList.toggle("hidden", view !== "multiagent");
+  if (stage) stage.classList.toggle("hidden", view !== "multiagent" || MA.sub === "structure");
+  ma$("#ma-structure-stage").classList.toggle("hidden", view !== "multiagent" || MA.sub !== "structure");
   if (raStage) raStage.classList.toggle("hidden", view !== "recursive");
   if (controls) controls.classList.toggle("hidden", isAltView);
   if (graphCanvas) graphCanvas.classList.toggle("hidden", isAltView);
@@ -558,6 +773,8 @@ function maSwitchView(view) {
 
 function maSwitchSub(sub) {
   MA.sub = sub;
+  ma$("#ma-stage").classList.toggle("hidden", sub === "structure");
+  ma$("#ma-structure-stage").classList.toggle("hidden", sub !== "structure");
   document.querySelectorAll(".ma-subtab").forEach((b) => {
     b.classList.toggle("active", b.dataset.sub === sub);
   });
@@ -567,6 +784,7 @@ function maSwitchSub(sub) {
   if (sub === "data") maShowGoals();
   if (sub === "agents") maRefreshStartGoalSelect();
   if (sub === "settings") maLoadSettings();
+  if (sub === "structure") maRenderDiagram();
 }
 
 function maSwitchRtab(tab) {
@@ -578,8 +796,55 @@ function maSwitchRtab(tab) {
     p.classList.toggle("active", p.id === "ma-r-" + tab);
   });
   if (tab === "process") maRenderProcess();
+  if (tab === "memory") maRenderMemory();
   if (tab === "inter") maLoadBoard();
   if (tab === "board") maLoadBoard();
+}
+
+// ── Agent Memory: the agent's OWN persistent history ────────────────────
+// (memory/<agent>/memory.json — messages, received, instructions, tasks)
+async function maRenderMemory() {
+  const head = ma$("#ma-memory-head");
+  const log = ma$("#ma-memory");
+  if (!head || !log) return;
+  if (!MA.selectedAgent) {
+    head.innerHTML = '<span class="muted">click an agent to see its persistent memory (memory/&lt;agent&gt;/memory.json)…</span>';
+    log.innerHTML = "";
+    return;
+  }
+  const agent = MA.agents.find((a) => a.agent_id === MA.selectedAgent);
+  const name = agent ? agent.name : MA.selectedAgent;
+  head.innerHTML = `${maAvatar(MA.selectedAgent, name, "20px").outerHTML}
+    <strong>${esc(name)}</strong>
+    <span class="ma-box-id">${esc(MA.selectedAgent)}</span>
+    <span class="ma-process-status">memory</span>`;
+  try {
+    const res = await fetch(`/api/social/agent/memory?agent_id=${encodeURIComponent(MA.selectedAgent)}`);
+    const data = await res.json();
+    const mem = data.memory || { entries: [] };
+    const entries = mem.entries || [];
+    if (!entries.length) {
+      log.innerHTML = '<div class="muted">no memory yet — instruct this agent or let it chat…</div>';
+      return;
+    }
+    const kinds = {
+      message: "💬", received: "📥", instruction: "👤",
+      task_started: "▶", task_completed: "✅", task_failed: "❌",
+      reply: "↩", system: "⚙",
+    };
+    log.innerHTML = entries.slice().reverse().map((e) => {
+      const what = esc((e.text || e.answer || e.error || "").slice(0, 240));
+      const ctx = e.goal_id ? ` <span class="ma-mem-goal">[${esc(e.goal_id)}]</span>` : "";
+      const meta = [e.task_id, e.tokens ? e.tokens + " tok" : ""].filter(Boolean).map(esc).join(" · ");
+      return `<div class="ma-mem-entry">
+        <span class="ma-mem-ic">${kinds[e.kind] || "•"}</span>
+        <span class="ma-mem-body">
+          <span class="ma-mem-head">${esc((e.ts || "").slice(0, 19))} · <b>${e.kind}</b>${ctx}${meta ? " · " + meta : ""}</span>
+          <span class="ma-mem-text">${what}</span>
+        </span>
+      </div>`;
+    }).join("");
+  } catch (err) { log.innerHTML = "⚠ " + esc(err.message); }
 }
 
 // ── settings (⚙ Settings tab) ───────────────────────────────────────────
@@ -701,16 +966,20 @@ async function maStartTeam(goalId) {
   if (!gid) { maStatus("⚠ create a goal folder in the 📁 Data tab first"); return; }
   const goalName = sel && sel.selectedOptions.length
     ? sel.selectedOptions[0].textContent.split(" (")[0] : "";
-  // use the committed team; if none committed yet, commit current selection
+  // use the committed team — NEVER silently fall back to all 20 agents.
+  // If nothing was committed via ✅ update team, ask the user to pick.
   if (MA.activeTeam.size === 0) maCommitTeam();
-  const agent_ids = MA.activeTeam.size ? [...MA.activeTeam]
-    : MA.agents.map((a) => a.agent_id);
-  if (agent_ids.length === 0) { maStatus("⚠ select at least one agent and click ✅ update team"); return; }
+  const agent_ids = [...MA.activeTeam];
+  if (agent_ids.length === 0) {
+    maStatus("⚠ select at least one agent, then click ✅ update team");
+    return;
+  }
   maStatus(`▶ starting the goal with ${agent_ids.length} agents…`);
   try {
     const res = await fetch("/api/swarm/start", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ goal: goalName, instructions, agent_ids, goal_id: gid }),
+      body: JSON.stringify({ goal: goalName, instructions, agent_ids, goal_id: gid,
+        ...(MA.runTemplateId ? { template_id: MA.runTemplateId } : {}) }),
     });
     const data = await res.json().catch(() => null);   // defensive
     if (!data) { maStatus("⚠ server returned an empty response — check the terminal log"); return; }
@@ -821,7 +1090,49 @@ async function maOpenGoal(goalId) {
       : '<div class="muted">no tasks yet</div>';
     detail.classList.remove("hidden");
     ma$("#ma-goal-continue").dataset.goal = goalId;
+    ma$("#ma-goal-history-toggle").dataset.goal = goalId;
+    ma$("#ma-goal-history").classList.add("hidden");
+    ma$("#ma-goal-history-toggle").textContent = "📜 Goal History";
   } catch (e) { maStatus("⚠ open goal failed: " + e.message); }
+}
+
+// ── goal history: the agents' per-goal memory (history/goal.json) ────────
+async function maToggleGoalHistory() {
+  const btn = ma$("#ma-goal-history-toggle");
+  const box = ma$("#ma-goal-history");
+  const goalId = btn.dataset.goal;
+  if (!goalId || !box) return;
+  const shown = !box.classList.contains("hidden");
+  box.classList.toggle("hidden", shown);
+  btn.textContent = shown ? "📜 Goal History" : "📜 Goal History ▾";
+  if (shown) return;
+  try {
+    const res = await fetch(`/api/social/goal/history?goal_id=${encodeURIComponent(goalId)}`);
+    const data = await res.json();
+    const mem = data.memory || { events: [] };
+    const evs = mem.events || [];
+    if (!evs.length) {
+      box.innerHTML = '<div class="muted">no history yet — start the goal or post goal-scoped messages</div>';
+      return;
+    }
+    const kinds = {
+      goal_created: "🎯", user_instruction: "👤", task_started: "▶",
+      task_completed: "✅", task_failed: "❌", message: "💬",
+      reply: "↩", system: "⚙",
+    };
+    box.innerHTML = evs.slice().reverse().map((e) => {
+      const who = esc(e.agent_id || e.to || "system");
+      const what = esc((e.text || e.answer || e.error || "").slice(0, 220));
+      const meta = [e.kind, e.task_id].filter(Boolean).map(esc).join(" · ");
+      return `<div class="ma-history-event">
+        <span class="ma-history-ic">${kinds[e.kind] || "•"}</span>
+        <span class="ma-history-body">
+          <span class="ma-history-head">${esc((e.ts || "").slice(0, 19))} · <b>${who}</b>${meta ? " · " + meta : ""}${e.tokens ? " · " + e.tokens + " tok" : ""}</span>
+          <span class="ma-history-text">${what}</span>
+        </span>
+      </div>`;
+    }).join("");
+  } catch (e) { box.innerHTML = "⚠ " + esc(e.message); }
 }
 
 async function maContinueGoal() {
@@ -890,6 +1201,19 @@ async function maClearChat(scope) {
 
 function maBind() {
   ma$("#ma-create-goal").addEventListener("click", maCreateGoal);
+  ma$("#ma-template-select").addEventListener("change", (event) => maOpenTemplate(event.target.value));
+  ma$("#ma-template-new").addEventListener("click", maNewDiagram);
+  ma$("#ma-template-save").addEventListener("click", maSaveTemplate);
+  ma$("#ma-template-delete").addEventListener("click", maDeleteTemplate);
+  ma$("#ma-structure-add").addEventListener("click", () => {
+    const agentId = ma$("#ma-structure-agent").value;
+    if (!agentId) return;
+    MA.diagram.agents.push(agentId);
+    maRenderDiagram();
+  });
+  ma$("#ma-edge-add").addEventListener("click", () => maAddEdge(
+    ma$("#ma-edge-from").value, ma$("#ma-edge-to").value, ma$("#ma-edge-trigger").value));
+  ma$("#ma-apply-template").addEventListener("click", maApplyTemplate);
   ma$("#ma-refresh-goals").addEventListener("click", maRefreshStartGoalSelect);
   ma$("#ma-send-instruction").addEventListener("click", () => maStartTeam(null));
   ma$("#ma-stop").addEventListener("click", maStopTeam);
@@ -907,6 +1231,7 @@ function maBind() {
   ma$("#ma-goal-continue").addEventListener("click", maContinueGoal);
   ma$("#ma-goal-delete").addEventListener("click", maDeleteGoal);
   ma$("#ma-goal-close").addEventListener("click", maCloseGoalDetail);
+  ma$("#ma-goal-history-toggle").addEventListener("click", maToggleGoalHistory);
   ma$("#ma-clear-inter").addEventListener("click", () => maClearChat("inter"));
   ma$("#ma-clear-board").addEventListener("click", () => maClearChat("all"));
   ma$("#ma-save-settings").addEventListener("click", maSaveSettings);

@@ -134,6 +134,31 @@ def _social_inbox(args: dict, meta: dict) -> dict:
             "agent_id": meta.get("agent_id") or args.get("agent_id", "")}
 
 
+def _social_memory_read(args: dict, meta: dict) -> dict:
+    """Read the agent's own memory (goal-scoped when goal_id given)."""
+    out = {"op": "read",
+           "agent_id": meta.get("agent_id") or args.get("agent_id", "")}
+    if args.get("goal_id"):
+        out["goal_id"] = args["goal_id"]
+    if args.get("limit") is not None:
+        out["limit"] = int(args["limit"])
+    return out
+
+
+def _social_memory_write(args: dict, meta: dict) -> dict:
+    """Append one entry to the agent's memory (mirrored into its
+    ManyAgents/<id>/chat_history folder)."""
+    out = {"op": "append",
+           "agent_id": meta.get("agent_id") or args.get("agent_id", ""),
+           "kind": args.get("kind") or "note",
+           "text": args.get("text") or ""}
+    if args.get("goal_id"):
+        out["goal_id"] = args["goal_id"]
+    if args.get("task_id"):
+        out["task_id"] = args["task_id"]
+    return out
+
+
 SOCIAL_ROUTES = {
     "social_post": ("chat_board", "post", _social_post),
     "social_board": ("chat_board", "get", _social_board),
@@ -144,6 +169,8 @@ SOCIAL_ROUTES = {
     "social_update_task": ("tasks", "update_task", _social_update_task),
     "social_get_task": ("tasks", "get_task", _social_get_task),
     "social_inbox": ("a2a", "push", _social_inbox),
+    "social_memory_read": ("memory", "read", _social_memory_read),
+    "social_memory_write": ("memory", "append", _social_memory_write),
 }
 
 

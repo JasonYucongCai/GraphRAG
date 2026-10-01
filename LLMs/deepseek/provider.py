@@ -15,7 +15,7 @@ from __future__ import annotations
 import logging
 from typing import Optional
 
-from general_tools.config import Config
+from general_tools.config import Config, llm_api_key
 
 logger = logging.getLogger("LLMs.deepseek.provider")
 
@@ -81,9 +81,9 @@ class DeepSeekProvider:
         }
         if tools:
             kwargs["tools"] = tools
-        if "flash" in self.model:
+        if self.name.startswith("deepseek:") and "flash" in self.model:
             kwargs["extra_body"] = {"thinking": {"type": "disabled"}}
-        elif "v4-pro" in self.model and Config.DEEPSEEK_THINKING:
+        elif self.name.startswith("deepseek:") and "v4-pro" in self.model and Config.DEEPSEEK_THINKING:
             kwargs["extra_body"] = {
                 "thinking": {"type": "enabled"},
                 "reasoning_effort": Config.DEEPSEEK_THINKING,
@@ -116,11 +116,11 @@ class DeepSeekProvider:
                                  usage=usage, thinking=thinking)
             except Exception as exc:  # noqa: BLE001 — retry with backoff
                 last_err = exc
-                logger.warning("DeepSeek call failed (attempt %d): %s", attempt + 1, exc)
+                logger.warning("%s call failed (attempt %d): %s", self.name, attempt + 1, exc)
                 if attempt < self.max_retries:
                     import time
                     time.sleep(1.5 * (attempt + 1))
-        raise RuntimeError(f"DeepSeek API failed after {self.max_retries + 1} attempts: {last_err}")
+        raise RuntimeError(f"{self.name} API failed after {self.max_retries + 1} attempts: {last_err}")
 
     def chat_stream(self, messages: list, tools: Optional[list] = None,
                     temperature: float = Config.TEMPERATURE,
@@ -145,9 +145,9 @@ class DeepSeekProvider:
         }
         if tools:
             kwargs["tools"] = tools
-        if "flash" in self.model:
+        if self.name.startswith("deepseek:") and "flash" in self.model:
             kwargs["extra_body"] = {"thinking": {"type": "disabled"}}
-        elif "v4-pro" in self.model and Config.DEEPSEEK_THINKING:
+        elif self.name.startswith("deepseek:") and "v4-pro" in self.model and Config.DEEPSEEK_THINKING:
             kwargs["extra_body"] = {
                 "thinking": {"type": "enabled"},
                 "reasoning_effort": Config.DEEPSEEK_THINKING,
@@ -161,7 +161,7 @@ class DeepSeekProvider:
         try:
             response = self.client.chat.completions.create(**kwargs)
         except Exception as exc:  # noqa: BLE001 — surface to caller
-            logger.error("DeepSeek stream start failed: %s", exc)
+            logger.error("%s stream start failed: %s", self.name, exc)
             raise
 
         for chunk in response:
@@ -224,6 +224,23 @@ class DeepSeekProvider:
         return 1_000_000  # DeepSeek V4: 1M tokens
 
 
+class OpenAIProvider(DeepSeekProvider):
+    """OpenAI Chat Completions with the same IPP result and streaming contract."""
+
+    def __init__(self, model: Optional[str] = None, api_key: Optional[str] = None,
+                 base_url: Optional[str] = None, max_retries: int = 2):
+        self.model = model or Config.OPENAI_MODEL
+        self.api_key = api_key or llm_api_key("openai")
+        self.base_url = base_url or Config.OPENAI_BASE_URL
+        self.max_retries = max_retries
+        self._client = None
+        self.name = f"openai:{self.model}"
+
+    def switch_model(self, model_id: str) -> None:
+        self.model = model_id
+        self.name = f"openai:{model_id}"
+
+
 # ══════════════════════════════════════════════════════════════════════════════
 # Mock provider — deterministic fallback when the API is unreachable (offline demo)
 # ══════════════════════════════════════════════════════════════════════════════
@@ -280,7 +297,7 @@ class MockProvider(DeepSeekProvider):
                 )
         reply = (
             f"[MOCK] Response to: {text[:200]}\n"
-            "Offline mode: DeepSeek API not reachable. The agent loop and IPP "
+            "Offline mode: LLM API not reachable. The agent loop and IPP "
             "pipeline executed successfully with deterministic output."
         )
         return LLMResult(content=reply, usage={"total_tokens": 10})

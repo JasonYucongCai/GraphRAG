@@ -1,0 +1,327 @@
+
+==========================================================================================
+### Chandra_etal_2023_Enumerating_CY_Diffeomorphism.txt  (2188 lines)
+--- HEAD (62) ---
+Enumerating Calabi-Yau Manifolds:
+Placing bounds on the number of diffeomorphism classes in the Kreuzer-Skarke list
+Aditi Chandra ,1, Γêù Andrei Constantin ,2, ΓÇá Kit Fraser- Taliente,2, ΓÇí Thomas R. Harvey ,2, ┬º and Andre Lukas 2, ┬╢
+1Balliol College, University of Oxford, Broad St, Oxford OX1 3BJ, UK
+2Rudolf Peierls Centre for Theoretical Physics, University of Oxford, Parks Road, Oxford OX1 3PU, UK
+The diffeomorphism class of simply connected smooth Calabi-Yau threefolds with torsion-free
+cohomology is determined via certain basic topological invariants: the Hodge numbers, the triple
+intersection form, and the second Chern class. In the present paper, we shed some light on this
+classification by placing bounds on the number of diffeomorphism classes present in the set of smooth
+Calabi-Yau threefolds constructed from the Kreuzer-Skarke list of reflexive polytopes up to Picard
+number six. The main difficulty arises from the comparison of triple intersection numbers and divisor
+integrals of the second Chern class up to basis transformations. By using certain basis-independent
+invariants, some of which appear here for the first time, we are able to place lower bounds on
+the number of classes. Upper bounds are obtained by explicitly identifying basis transformations,
+using constraints related to the index of line bundles. Extrapolating our results, we conjecture
+that the favourable entries of the Kreuzer-Skarke list of reflexive polytopes leads to some10400
+diffeomorphically distinct Calabi-Yau threefolds.
+I. INTRODUCTION AND SUMMAR Y
+The purpose of this paper is to distinguish the dif-
+feomorphism class of smooth, simply connected Calabi-
+Yau threefolds, defined as compact K├ñhler threefoldsX
+with trivial canonical bundle and vanishingH 1(X, OX ).
+We assume that certain basic topological invariants are
+known, namely the Hodge numbers, the symmetric trilin-
+ear intersection form, and the second Chern class given
+explicitly relative to an integral basis ofH 2(X, Z). The
+key problem addressed here is to decide when two sets
+of intersections forms and second Chern classes are the
+same up to a basis transformation.
+ThepairofHodgenumbers (h1,1(X), h2,1(X))specifies
+what is known in the literature as thetopological typeof
+a Calabi-Yau threefoldX. Certainly, if two Calabi-Yau
+threefolds are homeomorphic to each other, their topo-
+logical types must agree. The converse, however, is not
+true. Two Calabi-Yau threefolds of the same topologi-
+cal type may differ with respect to other invariants, such
+as the trilinear form and second Chern class. For sim-
+ply connected manifolds with torsion-free cohomology,
+WallΓÇÖs theorem [1] states that the isomorphism class of
+the system of invariants mentioned above, including the
+Hodge numbers, specifies uniquely the diffeomorphism
+type. Two non-singular diffeomorphic Calabi-Yau three-
+folds are also deformation equivalent [2, 3], that is, their
+homotopy typesagree, provided that the diffeomorphism
+types agree; however, this fails to hold in general [4].
+The question addressed in this paper is of importance
+to both pure mathematics and physics. Since CY man-
+Γêù aditi.chandra@balliol.ox.ac.uk
+ΓÇá andrei.constantin@physics.ox.ac.uk
+ΓÇí cristofero.fraser-taliente@physics.ox.ac.uk
+┬º thomas.harvey@physics.ox.ac.uk
+┬╢ andre.lukas@physics.ox.ac.uk
+ifolds form one of the building blocks in the classifica-
+tion of algebraic varieties up to birational isomorphisms,
+their classification is an important and open problem in
+algebraic geometry. From a differential geometric per-
+spective, the question of classifying CY manifolds up to
+diffeomorphisms is natural. In dimensions one, all CY
+manifolds, that is, genus-one curves, are diffeomorphic
+to each other. The same is true in dimension two: all
+CY2 surfaces, a.k.a. K3 surfaces, are diffeomorphic as
+smooth 4-manifolds. In dimension three, the picture is
+--- TAIL (42) ---
+[40] S. Abel, A. Constantin, T. R. Harvey, A. Lukas, and
+L. A. Nutricati, ΓÇ£Decoding Nature with NatureΓÇÖs Tools:
+Heterotic Line Bundle Models of Particle Physics with
+Genetic Algorithms and Quantum Annealing,ΓÇ¥
+[arXiv:2306.03147 [hep-th]].
+[41] P. Berglund, Y.-H. He, E. Heyes, E. Hirst, V. Jejjala,
+and A. Lukas, ΓÇ£New Calabi-Yau Manifolds from Genetic
+Algorithms,ΓÇ¥ [arXiv:2306.06159 [hep-th]].
+[42] A. Myronenko and X. Song, ΓÇ£Point set registration:
+Coherent point drift,ΓÇ¥ IEEE Transactions on Pattern
+Analysis and Machine Intelligence32 no. 12, (Dec,
+2010) 2262ΓÇô2275.
+https://doi.org/10.1109%2Ftpami.2010.46.
+[43] S. Khallaghi, ΓÇ£pycpd: A pure numpy implementation of
+the coherent point drift cpd algorithm.ΓÇ¥
+https://github.com/siavashk/pycpd, 2016.
+[44] M. Demirtas, A. Rios-Tascon, and L. McAllister,
+ΓÇ£CYTools: A Software Package for Analyzing
+Calabi-Yau Manifolds,ΓÇ¥ [arXiv:2211.03823 [hep-th]].
+[45] M. Banchi, ΓÇ£Rank and border rank of real ternary
+cubics,ΓÇ¥ Bollettino dell'Unione Matematica Italiana8
+no. 1, (Jul, 2015) 65ΓÇô80.
+https://doi.org/10.1007%2Fs40574-015-0027-z.
+[46] N. Gendler, N. MacFadden, L. McAllister, J. Moritz,
+R. Nally, A. Schachner, and M. Stillman, ΓÇ£Counting
+Calabi-Yau Threefolds,ΓÇ¥ [arXiv:2310.06820 [hep-th]].
+[47] I. Niven, H. S. Zuckerman, and H. L. Montgomery,An
+Introduction to the Theory of Numbers . Wiley, New
+York, 5 ed., 1991. Problem 16 of Section 3.5.
+[48] J. Gray, A. S. Haupt, and A. Lukas, ΓÇ£Topological
+Invariants and Fibration Structure of Complete
+Intersection Calabi-Yau Four-Folds,ΓÇ¥ JHEP09 (2014)
+093, [arXiv:1405.2073 [hep-th]].
+[49] M. R. Bremner and J. Hu, ΓÇ£Fundamental invariants for
+the action ofsl3(c) ├ù sl3(c) ├ù sl3(c) on 3 ├ù 3 ├ù 3
+arrays,ΓÇ¥ Mathematics of Computation82 no. 284,
+(2013) 2421ΓÇô2438.
+http://www.jstor.org/stable/42002748.
+[50] P. de la Harpe,Topics in Geometric Group Theory .
+Chicago Lectures in Mathematics. University of
+Chicago Press, 2000. https:
+//books.google.com.jm/books?id=cRT01C5ADroC.
+
+==========================================================================================
+### Altman_etal_2014_CY_Database_KS_List.txt  (2375 lines)
+--- HEAD (62) ---
+WITS-CTP-151
+A CalabiΓÇôYau Database
+Threefolds Constructed from the KreuzerΓÇôSkarke List
+Ross Altmana, James Grayb, Yang-Hui Hec,d,e, Vishnu Jejjalaf, Brent D. Nelsona,g
+aDepartment of Physics, Northeastern University, Boston, MA 02115, USA
+bPhysics Department, Robeson Hall, Virginia Tech, Blacksburg, VA 24061, USA
+cDepartment of Mathematics, City University, London, EC1V 0HB, UK
+dSchool of Physics, NanKai University, Tianjin, 300071, P.R. China
+eMerton College, University of Oxford, OX1 4JD, UK
+f Centre for Theoretical Physics, NITheP, and School of Physics,
+University of the Witwatersrand, Johannesburg, WITS 2050, South Africa
+gICTP, Strada Costiera 11, Trieste 34014, Italy
+Abstract
+Kreuzer and Skarke famously produced the largest known database of CalabiΓÇôYau threefolds
+by providing a complete construction of all 473,800,776 re∩¼éexive polyhedra that exist in four
+dimensions [1]. These polyhedra describe the singular limits of ambient toric varieties in which
+Calabi-Yau threefolds can exist as hypersurfaces. In this paper, we review how to extract
+topological and geometric information about CalabiΓÇôYau threefolds using the toric construction,
+and we provide, in a companion online database (see http://nuweb1.neu.edu/cydatabase), a
+detailed inventory of these quantities which are of interest to physicists. Many of the singular
+ambient spaces described by the KreuzerΓÇôSkarke list can be smoothed out into multiple distinct
+toric ambient spaces describing di∩¼Çerent CalabiΓÇôYau threefolds. We provide a list of the di∩¼Çerent
+CalabiΓÇôYau threefolds which can be obtained from each polytope, up to current computational
+limits. We then give the details of a variety of quantities associated to each of these CalabiΓÇôYau
+such as Chern classes, intersection numbers, and the K┬¿ ahler and Mori cones, in addition to the
+Hodge data. This data forms a useful starting point for a number of physical applications of
+the KreuzerΓÇôSkarke list.
+altman.ro@husky.neu.edu, grayphys@vt.edu, hey@maths.ox.ac.uk, vishnu@neo.phys.wits.ac.za, b.nelson@neu.edu
+arXiv:1411.1418v1  [hep-th]  5 Nov 2014
+
+Contents
+1 Introduction 1
+2 Methods: CalabiΓÇôYau Threefolds from Toric Construction 3
+2.1 KreuzerΓÇôSkarke Database . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+2.2 Parsing the Database using Sage . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+2.3 Stringy Hodge Numbers and Euler Number . . . . . . . . . . . . . . . . . . . . . . . 5
+2.4 MPCP Desingularization and Triangulation of Γêå Γêù . . . . . . . . . . . . . . . . . . . 5
+2.5 Weight Matrix . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+2.6 The Chow Group and Intersection Numbers . . . . . . . . . . . . . . . . . . . . . . . 10
+2.7 Mori and K┬¿ ahler Cones . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+2.8 Gluing of K┬¿ ahler Cones . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+3 Querying the Database: Illustrative Examples 18
+3.1 Search Fields . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+3.2 Search Results for General CalabiΓÇôYau Properties . . . . . . . . . . . . . . . . . . . 22
+3.3 Search Results for Triangulation-Speci∩¼üc CalabiΓÇôYau Properties . . . . . . . . . . . . 32
+4 Discussion 40
+A Extended Glossary of Basic Terms 41
+B Nomenclature 46
+1 Introduction
+CalabiΓÇôYau manifolds provide one of the simplest ways to compactify the extra dimensions
+of string theory while preserving some supersymmetry in four dimensions. Following the original
+idea of Kaluza and Klein [2,3], the topology and geometry of the extra dimensions determines the
+e∩¼Çective dynamics seen in the lower dimensional theory. Such geometrical constructions o∩¼Çer a
+rich framework for string phenomenology and more formal studies in a variety of di∩¼Çerent string
+theoretic contexts.
+A compelling example of the use of CalabiΓÇôYau threefolds in string theory can be seen in the
+subject of heterotic string phenomenology, as originally described in [4]. 1 During the last decade,
+semi-realistic constructions exhibiting precisely the charged matter spectrum of the Standard Model
+of particle physics have been derived many times within this context [5ΓÇô10]. The key point for this
+paper is that, given the link between geometry and low energy physics mentioned above, in all such
+1It should be emphasized that there is little consensus within the ∩¼üeld as to which string theoretic construction
+is most likely to lead to realistic particle physics, with each approach having its own strengths and weaknesses.
+--- TAIL (42) ---
+[40] V. Braun, J. Whitney, and M. Hampton, Triangulations of a point con∩¼üguration,
+http://www.sagemath.org/doc/reference/geometry/sage/geometry/triangulation/
+point_configuration.html
+[41] Matsuki, K. (2002). Introduction to the Mori program. Springer.
+[42] Cutkosky, S. (1988). Elementary contractions of Gorenstein threefolds. Mathematische An-
+nalen, 280(3), 521-525.
+[43] Gross, M., Huybrechts, D., and Joyce, D. (Eds.). (2003). Calabi-Yau Manifolds and Related
+Geometries: Lectures at a Summer School in Nordfjordeid, Norway, June, 2001. Springer.
+[44] Gelfand, I. M., Kapranov, M. M., and Zelevinsky, A. Discriminants, Resultants and Multidi-
+mensional Determinants, 1994. Birkahuser, Boston Zbl0827, 14036.
+[45] Lee, C. W. (1990). Regular triangulations of convex polytopes.
+[46] Thomas, R. R. (2006). Lectures in geometric combinatorics (Vol. 33). American Mathematical
+Soc..
+[47] Haase, C. and Nill, B. (2008). Lattices generated by skeletons of re∩¼éexive polytopes. Journal
+of Combinatorial Theory, Series A, 115 (2), 340-344.
+[48] Nill, B. (2006). Complete toric varieties with reductive automorphism group. Mathematische
+Zeitschrift, 252 (4), 767-786.
+[49] Oda, T. (1985). Convex bodies and Algebraic Geometry, An Introduction to the Theory of
+Toric Varieties, A Series of Modern Surveys in Mathematics.
+[50] J┬¿ org Rambau. TOPCOM: Triangulations of Point Con∩¼ügurations and Oriented Matroids ,
+Mathematical Software - ICMS 2002 (Cohen, Arjeh M. and Gao, Xiao-Shan and Takayama,
+Nobuki, eds.), World Scienti∩¼üc (2002), pp. 330-340
+[51] C. Long, L. McAllister and P. McGuirk, ΓÇ£Heavy Tails in Calabi-Yau Moduli Spaces,ΓÇ¥
+[arXiv:1407.0709 [hep-th]].
+[52] Billera, L. J., Filliman, P., and Sturmfels, B. (1990). Constructions and complexity of secondary
+polytopes. Advances in Mathematics, 83 (2), 155-179.
+[53] P. Berglund, S. H. Katz and A. Klemm, ΓÇ£Mirror symmetry and the moduli space for generic
+hypersurfaces in toric varieties,ΓÇ¥ Nucl. Phys. B 456, 153 (1995) [hep-th/9506091].
+[54] T. W. Grimm and H. Hayashi, ΓÇ£F-theory ∩¼éuxes, Chirality and Chern-Simons theories,ΓÇ¥ JHEP
+1203, 027 (2012) [arXiV:1111.1232 [hep-th]].
+50
+
+[55] S. Re∩¼Çert, ΓÇ£The GeometerΓÇÖs Toolkit to String Compacti∩¼ücations,ΓÇ¥ arXiv:0706.1310 [hep-th].
+[56] Wall, C. T. C. (1966). Classi∩¼ücation problems in di∩¼Çerential topology. V. Inventiones mathe-
+maticae, 1 (4), 355-374.
+[57] P. Berglund, S. H. Katz, A. Klemm and P. Mayr, ΓÇ£New Higgs transitions between dual N=2
+string models,ΓÇ¥ Nucl. Phys. B 483, 209 (1997) [hep-th/9605154].
+[58] R. Altman, J. Gray, Y. He, V. Jejjala, B. Nelson, and J. Simon (2014). Manuscript in prepa-
+ration.
+[59] J. Knapp and M. Kreuzer, ΓÇ£Toric Methods in F-theory Model Building,ΓÇ¥ Adv. High Energy
+Phys. 2011, 513436 (2011) [arXiV:1103.3358 [hep-th]].
+51
+
+==========================================================================================
+### Wilson_2020_CY3_Picard_Number_Three.txt  (1606 lines)
+--- HEAD (62) ---
+CALABI-Y AU THREEFOLDS WITH PICARD NUMBER THREE
+P.M.H. WILSON
+Abstract. In this paper, we continue the study of boundedness questions
+for (simply connected) smooth CalabiΓÇôYau threefolds commenced in [6]. The
+di∩¼Çeomorphism class of such a threefold is known to be determined up to
+∩¼ünitely many possibilities by the integral middle cohomology and two integral
+forms on the integral second cohomology, namely the cubic cup-product form
+and the linear form given by cup-product with the second chern class. The
+question addressed in both papers is whether knowledge of these cubic and
+linear forms determines the threefold up to ∩¼ünitely many families, that is the
+moduli of such threefolds is bounded. If this is true, then in particular the
+middle integral cohomology would be bounded by knowing these two forms.
+Crucial to this question is the study of rigid non-movable surfaces on the
+threefold, which are the irreducible surfaces that deform with any small de-
+formation of the complex structure of the threefold but for which no multiple
+moves on the threefold. We showed in [6] that if there are no such surfaces,
+then the answer to the above question is yes. Moreover if ╧ü = 2, the answer
+was shown to be yes without the further assumption on the CalabiΓÇôYau.
+The main results of this paper are for Picard number ╧ü = 3, where we prove
+boundedness in the case where there is at most one rigid non-movable surface,
+assuming the cubic form is smooth, thereby de∩¼üning a real elliptic curve; in
+the two cases where the Hessian curve is singular, we also assume that the line
+de∩¼üned by the second chern class does not intersect this curve at an in∩¼éexion
+point. The arguments used nicely illustrate the general theory developed by
+the author in the ∩¼ürst half of [6]. In addition to the methods described in [6],
+a further crucial tool in the proofs will be the classical Steinian involution on
+the Hessian of an elliptic curve.
+2000 AMS Subject Classi∩¼ücation: Primary 14J32, Secondary 14J30, 14J10
+Keywords: CalabiΓÇôYau threefolds. Birational classi∩¼ücation. Boundedness of
+families.
+Introduction
+Throughout this paper, X will denote a (simply connected) smooth complex
+CalabiΓÇôYau threefold. We know that its di∩¼Çeomorphism class is determined up to
+∩¼ünitely many possibilities by knowledge of the cup-product cubic form onH 2(X, Z)
+given by DΓåªΓåÆ D3, the linear form on H 2(X, Z) given by DΓåªΓåÆ D┬╖c2(X) and the
+middle cohomology H 3(X, Z) [3, 4]. A well-known question is whether the CalabiΓÇô
+Yau threefoldX is determined up to ∩¼ünitely many families by the di∩¼Çeomorphism
+type. In the paper [6], we addressed the question as to whether X is determined up
+to ∩¼ünitely many families by the weaker information of the cubic and linear forms
+on H 2(X, Z), and in particular proved this was true for Picard number ╧ü = 2. In
+this paper we start the study of higher Picard number. We saw in [6] that the rigid
+Date: 10 May 2021.
+1
+arXiv:2011.12876v3  [math.AG]  10 May 2021
+
+2 P.M.H. WILSON
+non-movable surfaces played a central role in this question; if there are no such
+surfaces on X, then boundedness was proved in general for all ╧ü.
+Following de∩¼ünitions from [6], the positive index cone of the cubic is the set of
+classesLΓêêH 2(X, R) for whichL3 > 0 and the quadratic form given byDΓåªΓåÆL┬╖D2
+has index (1,╧üΓêÆ 1). Recall that if PΓùª is the component of the positive index cone
+on a CalabiΓÇôYau threefold X which contains the K┬¿ ahler coneK, we consider the
+subcone of PΓùª given by the extra conditions that E┬╖D2 > 0 for all rigid non-
+movable surfacesE onX, and let Q be the component of this cone which contains
+the K┬¿ ahler cone. Assuming that there are only ∩¼ünitely many such surfaces E and
+that X is general in moduli, we showed in [6] that any integral class D in Q will
+haveh0(X,OX(mD))> 1 for some m> 0 (Proposition 4.1 and Lemma 4.3), with
+m explicitly dependent on the class; in particular mDΓê╝ Γêå +E for Γêå a movable
+class andE supported on the rigid non-movable surfaces. Recall that a class is said
+to be movable if it is in the closure of the cone generated by mobile classes, where
+an integral class is called mobile if it corresponds to a non-empty linear system
+with no ∩¼üxed component. The cone of movable classes is called the movable cone
+--- TAIL (42) ---
+many possible values for c2┬╖E andE3. Suppose now c2┬╖E >0; if E3ΓëÑ 0, then by
+Proposition 2.2 of [6] again there are still only ∩¼ünitely possibilities for E3 andc2┬╖E.
+We may assume therefore that E3 < 0, and so some positive multiple corresponds
+to a point (ΓêÆ1,┬╡, 0) at in∩¼ünity with ┬╡ > 1; from this it follows that Q contains
+the open subcone of PΓùª de∩¼üned by y < x. We can choose any integral D in this
+smaller cone, and then for some explicit m >0, we have that mD = Γêå +rE for
+some movable divisor Γêå (some multiple of which is mobile) and some integerrΓëÑ 0.
+If r = 0, then we already have our desired big movable class, and as before we
+deduce boundedness and only ∩¼ünitely many possible values for E3 and c2┬╖E. We
+may assume therefore that r > 0, in which case the fact that rc2┬╖EΓëñ mc2┬╖D
+yields bounds on both c2┬╖E and r. The upper-bound on c2┬╖E will again yield
+only ∩¼ünitely many possible values forc2┬╖E andE3 by Proposition 2.2 of [6]. Under
+the assumption that the line c2 = 0 does not meet the elliptic curve at an in∩¼éexion
+point, we can deduce as in the ∩¼ürst part of the proof of Lemma 3.7 that there are
+only ∩¼ünitely many possible classes for E. Having now reduced to the case when
+there are only ∩¼ünitely many possible classes for E, we may run the argument from
+(3) to deduce the claimed result.
+We have now dealt with the second case where the Hessian is singular.
+Proposition 4.3. Suppose that the Picard number ╧ü(X) = 3 and the cubic is
+smooth with one real component and singular Hessian, where the line c2 = 0 does
+not intersect the real elliptic curve at an in∩¼éexion point. If X contains no more
+than one rigid non-movable surface, then there will exist such a surface and X lies
+in a bounded family.
+The Main Theorem from the Introduction now follows from combining Proposi-
+tion 2.4, Corollary 3.8 and Propositions 4.1 and 4.3.
+References
+[1] A. Bonifant and J. Milnor, On real and complex cubic curves , Enseign. Math. 63 (2017), 21
+-61.
+[2] I. Dolgachev, Classical Algebraic Geometry. CUP 2012.
+[3] D. Sullivan, In∩¼ünitesimal Computations inTopology, Publ. Math. Inst. Hautes Etud. Sci. 47
+(1977) 269-331.
+[4] C.T.C. Wall, Classi∩¼ücation problems in di∩¼Çerential geometry V. On certain 6-manifolds ,
+Invent. math. 1 (1966) 355-374.
+[5] P.M.H. Wilson, The K┬¿ ahler Cone on CalabiΓÇôYau threefolds, Invent. math. 107 (1992) 561-
+583. Erratum, Invent. math. 114 (1993) 231-233.
+[6] P.M.H. Wilson, Boundedness questions for CalabiΓÇôYau threefolds, to appear in J. Alg. Geom.
+arXiv:1706.01268.
+
+34 P.M.H. WILSON
+Department of Pure Mathematics, University of Cambridge, 16 Wilberforce Road,
+Cambridge CB3 0WB, UK
+Email address: pmhw@dpmms.cam.ac.uk

@@ -150,6 +150,7 @@ class AgentRuntime:
                       {"task_id": task.get("task_id"),
                        "goal_id": task.get("goal_id"),
                        "text": task.get("text", "")})
+        goal_id = task.get("goal_id")
         try:
             if self.concurrency is not None:
                 self.concurrency.acquire()
@@ -159,12 +160,75 @@ class AgentRuntime:
                 self.engine.llm_stream = bool(
                     getattr(self.settings, "get", lambda k, d: d)(
                         "llm_streaming", False))
+                # ── per-goal MEMORY: the agent is never stateless ─────────
+                # Every goal-scoped task carries a [GOAL MEMORY] excerpt of
+                # the goal's history/goal.json (latest activity + the agent's
+                # own previous events) so the agent keeps track of what
+                # changed in the goal. Falls back silently when the social
+                # node is unavailable (non-social runs stay unchanged).
+                text = task.get("text", "")
+                if goal_id:
+                    try:
+                        payload = {"op": "excerpt", "goal_id": str(goal_id),
+                                   "agent_id": str(self.agent_id),
+                                   "limit": 8}
+                        mem = self.social_node.invoke("history", payload).payload
+                        excerpt = (mem or {}).get("excerpt", "") \
+                            if isinstance(mem, dict) else ""
+                        if excerpt:
+                            text = excerpt + "\n\n" + text
+                    except Exception:  # noqa: BLE001
+                        pass
+                # ── the agent's OWN persistent memory ([MY MEMORY]) ───────
+                # The agent remembers what IT said/did across goals AND in
+                # this goal — the goal-scoped file is merged with its global
+                # cross-goal memory (mirrored into its chat_history folder).
+                try:
+                    payload = {"op": "excerpt",
+                               "agent_id": str(self.agent_id),
+                               "limit": 6}
+                    if goal_id:
+                        payload["goal_id"] = str(goal_id)
+                    mine = self.social_node.invoke("memory", payload).payload
+                    mymem = (mine or {}).get("excerpt", "") \
+                        if isinstance(mine, dict) else ""
+                    if mymem:
+                        text = mymem + "\n\n" + text
+                except Exception:  # noqa: BLE001
+                    pass
+                # record the task START in the goal history (through IPP)
+                if goal_id:
+                    try:
+                        payload = {"op": "append", "goal_id": str(goal_id),
+                                   "kind": "task_started",
+                                   "agent_id": str(self.agent_id),
+                                   "text": str(task.get("text", ""))[:200]}
+                        task_id = task.get("task_id")
+                        if task_id:
+                            payload["task_id"] = str(task_id)
+                        self.social_node.invoke("history", payload)
+                    except Exception:  # noqa: BLE001 — non-fatal
+                        pass
+                # record the task START in the agent's OWN memory
+                try:
+                    payload = {"op": "append",
+                               "agent_id": str(self.agent_id),
+                               "kind": "task_started",
+                               "text": str(task.get("text", ""))[:200]}
+                    if goal_id:
+                        payload["goal_id"] = str(goal_id)
+                    task_id = task.get("task_id")
+                    if task_id:
+                        payload["task_id"] = str(task_id)
+                    self.social_node.invoke("memory", payload)
+                except Exception:  # noqa: BLE001 — non-fatal
+                    pass
                 # STRICT IPP: the whole turn runs through the agent's engine
                 # node guardrail envelope; the live handler pushes each
                 # observable event onto the swarm bus via context["on_event"].
                 guarded = self.engine.node.invoke(
                     "chat_stream",
-                    {"task": task.get("text", ""),
+                    {"task": text,
                      "node_id": task.get("node_id")},
                     context={"on_event": self._on_event})
             finally:
@@ -184,6 +248,13 @@ class AgentRuntime:
             self._complete_socially(task, "", 0, error=str(exc))
         finally:
             self.current_task = None
+            if task.get("on_complete"):
+                try:
+                    task["on_complete"](self.agent_id, self.status == "done",
+                                        self.last_activity)
+                except Exception as exc:  # noqa: BLE001
+                    self.bus.emit("agent_error", self.agent_id,
+                                  {"phase": "workflow", "error": str(exc)})
 
     def _on_event(self, agent_id: str, entry: dict) -> None:
         """Live push of one observable step (from the IPP chat_stream handler)."""
@@ -197,6 +268,51 @@ class AgentRuntime:
                            error: Optional[str]) -> None:
         goal_id = task.get("goal_id")
         task_id = task.get("task_id")
+        # the per-goal MEMORY records the outcome of every goal-scoped turn
+        # (task or conversation-loop reply) — agents can track the changes
+        if goal_id:
+            try:
+                kind = "reply" if task.get("reply") else \
+                    ("task_failed" if error else "task_completed")
+                payload = {"op": "append",
+                           "agent_id": str(self.agent_id),
+                           "kind": str(kind),
+                           "text": str(answer or error or "")[:300],
+                           "tokens": int(tokens or 0),
+                           "status": "failed" if error else "completed"}
+                if goal_id:
+                    payload["goal_id"] = str(goal_id)
+                if task_id:
+                    payload["task_id"] = str(task_id)
+                reply_to = task.get("reply_to")
+                if reply_to:
+                    payload["to"] = str(reply_to)
+                self.social_node.invoke("history", payload)
+            except Exception as exc:  # noqa: BLE001 — non-fatal
+                self.bus.emit("agent_error", self.agent_id,
+                              {"phase": "goal_history", "error": str(exc)})
+        # the agent's OWN memory records every outcome it produced (with or
+        # without a goal — replies, tasks, failures all persist)
+        try:
+            kind = "reply" if task.get("reply") else \
+                ("task_failed" if error else "task_completed")
+            payload = {"op": "append",
+                       "agent_id": str(self.agent_id),
+                       "kind": str(kind),
+                       "text": str(answer or error or "")[:300],
+                       "tokens": int(tokens or 0),
+                       "status": "failed" if error else "completed"}
+            if goal_id:
+                payload["goal_id"] = str(goal_id)
+            if task_id:
+                payload["task_id"] = str(task_id)
+            reply_to = task.get("reply_to")
+            if reply_to:
+                payload["to"] = str(reply_to)
+            self.social_node.invoke("memory", payload)
+        except Exception as exc:  # noqa: BLE001 — non-fatal
+            self.bus.emit("agent_error", self.agent_id,
+                          {"phase": "agent_memory", "error": str(exc)})
         # reply tasks (the conversation loop) are their own answer — the
         # agent already posted the reply; no extra board broadcast.
         if task.get("reply"):
@@ -210,8 +326,7 @@ class AgentRuntime:
                               "task_id": task_id,
                               "author_agent_id": self.agent_id,
                               "status": "completed" if not error else "failed",
-                              "note": note})
-            # broadcast the outcome on the global chat board,
+                              "note": note})            # broadcast the outcome on the global chat board,
             # addressed to the agents (inter-agent chat)
             snippet = answer[:self.max_answer_chars] if answer else (error or "")
             if snippet:

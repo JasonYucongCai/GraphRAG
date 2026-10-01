@@ -36,7 +36,8 @@ if str(_WS) not in sys.path:
 
 from flask import Flask, Response, jsonify, request, send_from_directory  # noqa: E402
 
-from general_tools.config import Config  # noqa: E402
+from general_tools.config import (Config, llm_api_key, llm_settings,  # noqa: E402
+                                  save_llm_settings, validate_llm_settings)
 from general_tools.graph import KnowledgeGraph  # noqa: E402
 from general_tools.encoder import EncoderLayer  # noqa: E402
 from general_tools.build import build_graph, export_backward_compatible  # noqa: E402
@@ -47,6 +48,7 @@ from database.notes import NoteStore, Note  # noqa: E402
 from database.construct import bind_database, database_node  # noqa: E402
 from general_tools.construct import tools_node as _shared_tools_node  # noqa: E402
 from ui.visuals import interactive_html, mermaid_flowchart  # noqa: E402
+from IPP_Social.IPP_Social_services_tools.IPP_Social_agent_memory import AgentMemory  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
 logger = logging.getLogger("graph.ui")
@@ -69,6 +71,33 @@ STATIC_DIR = Path(__file__).resolve().parent / "static"
 
 AGENT_IDS = ["codex_normal", "codex_RAG", "codex_growth"]
 
+# ── per-agent persistent memory for the CONTROL-CENTER codex agents ────────
+# The same AgentMemory store as the social agents (memory/<agent>/memory.json):
+# every chat the user has with codex_normal / codex_RAG / codex_growth is
+# remembered and injected as [MY MEMORY] into the next turn. Falls back
+# silently when the store is unavailable.
+_AGENT_MEMORY = AgentMemory()
+
+
+def _agent_memory_excerpt(agent_id: str) -> str:
+    """The agent's own recent activity (best-effort)."""
+    try:
+        return _AGENT_MEMORY.memory_excerpt(agent_id, limit=6)
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def _agent_memory_append(agent_id: str, kind: str, text: str,
+                         tokens: int = 0, error: str = "") -> None:
+    """Record one chat turn in the agent's memory (best-effort)."""
+    try:
+        _AGENT_MEMORY.append(agent_id, kind,
+                             text=(text or error or "")[:300],
+                             tokens=tokens,
+                             status="failed" if error else "completed")
+    except Exception:  # noqa: BLE001
+        pass
+
 
 def _make_codex_agents(provider_, store_, chat_mode: bool = False) -> dict:
     """Create the three shared codex agents (IPP) bound to graph + encoder."""
@@ -83,7 +112,7 @@ def _make_codex_agents(provider_, store_, chat_mode: bool = False) -> dict:
     }
 
 def _make_provider() -> Any:
-    """Construct the shared LLM IPP node (real DeepSeek if key available, else mock).
+    """Construct the shared LLM IPP node (selected provider or mock).
     Returns the IPP node — all agent engines will call the LLM through it."""
     from LLMs import llm_node as _ln
     node = _ln()
@@ -91,9 +120,9 @@ def _make_provider() -> Any:
         # Verify connectivity through the node
         r = node.invoke("chat", {"messages": [{"role": "user", "content": "ping"}],
                                  "max_tokens": 4})
-        logger.info("LLM provider: deepseek-v4-flash (live, via IPP node)")
+        logger.info("LLM provider: %s (via IPP node)", Config.get_model())
     except Exception as exc:  # noqa: BLE001
-        logger.warning("DeepSeek unavailable (%s) → using MockProvider", exc)
+        logger.warning("LLM ping failed: %s", exc)
     return node
 
 
@@ -237,11 +266,88 @@ def health():
         "assets": str(Config.ASSETS_DIR),
         "provider": getattr(provider, "node_id", "llm") if provider else None,
         "model": Config.get_model(),
-        "available_models": Config.AVAILABLE_MODELS,
+        "available_models": (Config.AVAILABLE_MODELS if Config.LLM_PROVIDER == "deepseek"
+                     else {Config.get_model(): Config.get_model()}),
         "tools": [d.get("function", {}).get("name") for d in _shared_tools_node().invoke("list", {}).payload.get("definitions", [])],
         "agents": [{"id": a, "tools": len(TOOL_SETS.get(a, []))} for a in AGENT_IDS],
         "graph_file": str(graph.path) if graph else None,
     })
+
+
+@app.get("/api/llm/config")
+def llm_config_get():
+    if request.remote_addr not in ("127.0.0.1", "::1"):
+        return jsonify({"error": "Local access only"}), 403
+    return jsonify(llm_settings())
+
+
+@app.post("/api/llm/config")
+def llm_config_save():
+    if request.remote_addr not in ("127.0.0.1", "::1"):
+        return jsonify({"error": "Local access only"}), 403
+    body = request.get_json(silent=True) or {}
+    try:
+        settings = save_llm_settings(body.get("provider"), body.get("base_url"),
+                                     body.get("model"), body.get("api_key", ""),
+                                     body.get("protocol", "chat_completions"),
+                                     body.get("key_id", "default"))
+        return jsonify({**settings, "restart_required": True})
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
+
+
+@app.post("/api/llm/key/reveal")
+def llm_key_reveal():
+    if request.remote_addr not in ("127.0.0.1", "::1"):
+        return jsonify({"error": "Local access only"}), 403
+    origin = request.headers.get("Origin")
+    if origin and origin.rstrip("/") != request.host_url.rstrip("/"):
+        return jsonify({"error": "Same-origin access only"}), 403
+    body = request.get_json(silent=True) or {}
+    try:
+        key = llm_api_key(body.get("provider"), body.get("key_id"))
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
+    if not key:
+        return jsonify({"error": "No saved key in this slot"}), 404
+    response = jsonify({"api_key": key})
+    response.headers["Cache-Control"] = "no-store"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    return response
+
+
+@app.post("/api/llm/check")
+def llm_config_check():
+    if request.remote_addr not in ("127.0.0.1", "::1"):
+        return jsonify({"error": "Local access only"}), 403
+    body = request.get_json(silent=True) or {}
+    name = body.get("provider")
+    if name not in ("deepseek", "openai"):
+        return jsonify({"error": "Unsupported provider"}), 400
+    settings = llm_settings()["providers"][name]
+    base_url = body.get("base_url", settings["base_url"])
+    model = body.get("model", settings["model"])
+    try:
+        validate_llm_settings(name, base_url, model,
+                              body.get("protocol", "chat_completions"))
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
+    try:
+        key = body.get("api_key") or llm_api_key(name, body.get("key_id"))
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
+    if not key:
+        return jsonify({"ok": False, "error": "No API key configured"}), 400
+    try:
+        from LLMs.deepseek.provider import DeepSeekProvider, OpenAIProvider
+        provider_class = OpenAIProvider if name == "openai" else DeepSeekProvider
+        candidate = provider_class(api_key=key, base_url=base_url,
+                       model=model, max_retries=0)
+        candidate.chat([{"role": "user", "content": "ping"}], max_tokens=4)
+        return jsonify({"ok": True, "provider": name, "model": candidate.model})
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("LLM connection check failed: %s", type(exc).__name__)
+        return jsonify({"ok": False, "error": "Connection failed: " + type(exc).__name__}), 502
 
 
 # ── graph overview ────────────────────────────────────────────────────────────
@@ -395,10 +501,15 @@ def run_agent_chat():
             engine = codex_agents[agent_id]
             if node_ref and node_ref.strip():
                 engine.bind_node(node_ref.strip())
+            # the agent remembers its previous chats with the user
+            mem = _agent_memory_excerpt(agent_id)
+            prompt = f"{mem}\n\n{task}" if mem else task
             # run with full observable trace (thinking/message/tools + answer)
-            answer, trace = engine.run_with_trace(task)
+            answer, trace = engine.run_with_trace(prompt)
             # forward the full tool-result content (no 300-char truncation)
             trace = _full_trace(trace)
+            _agent_memory_append(agent_id, "task_completed", answer,
+                                 tokens=engine._session_tokens)
             return jsonify({
                 "agent": agent_id,
                 "node": node_ref.strip() or engine.node_id,
@@ -408,6 +519,8 @@ def run_agent_chat():
             })
         except Exception as exc:  # noqa: BLE001
             logger.exception("codex agent %s failed", agent_id)
+            _agent_memory_append(agent_id, "task_failed", "",
+                                 error=str(exc))
             return jsonify({"error": str(exc)}), 500
 
 
@@ -436,8 +549,12 @@ def run_agent_chat_stream():
         engine = codex_agents[agent_id]
         if node_ref and node_ref.strip():
             engine.bind_node(node_ref.strip())
+        answer_parts: list[str] = []
         try:
-            for event in engine.chat_stream(task):
+            # the agent remembers its previous chats with the user
+            mem = _agent_memory_excerpt(agent_id)
+            prompt = f"{mem}\n\n{task}" if mem else task
+            for event in engine.chat_stream(prompt):
                 payload = {"type": event.type}
                 if event.tool is not None:
                     payload["tool"] = event.tool
@@ -447,11 +564,17 @@ def run_agent_chat_stream():
                     payload["content"] = event.content
                 if event.error is not None:
                     payload["error"] = event.error
+                if event.type == "text" and event.content:
+                    answer_parts.append(event.content)
                 yield f"data: {json.dumps(payload, ensure_ascii=False)}\n\n"
             # terminal event
             yield f"data: {json.dumps({'type': 'end', 'agent': agent_id, 'tokens': engine._session_tokens}, ensure_ascii=False)}\n\n"
+            _agent_memory_append(agent_id, "task_completed",
+                                 "".join(answer_parts),
+                                 tokens=engine._session_tokens)
         except Exception as exc:  # noqa: BLE001
             logger.exception("codex agent %s stream failed", agent_id)
+            _agent_memory_append(agent_id, "task_failed", "", error=str(exc))
             yield f"data: {json.dumps({'type': 'error', 'error': str(exc)}, ensure_ascii=False)}\n\n"
 
     return Response(generate(), mimetype="text/event-stream",
@@ -528,8 +651,14 @@ def export_info():
 
 @app.get("/api/visual/interactive")
 def visual_interactive():
-    """PyVis-style interactive HTML for the whole graph or a local graph."""
+    """PyVis-style interactive HTML for the whole graph or a local graph.
+
+    ``?node=`` materializes a depth-k LOCAL graph around that node;
+    ``?focus=`` (Search tab "◎ center") renders the current view and
+    centers + highlights the focused node inside it.
+    """
     anchor = request.args.get("node")
+    focus = request.args.get("focus")
     depth = int(request.args.get("depth", 3))
     with _lock:
         title = "Graph Knowledge Network"
@@ -546,7 +675,8 @@ def visual_interactive():
                       "map": cp.get("map", {})}
         html = interactive_html(graph, anchor=nid if anchor else None,
                                 depth=depth, title=title,
-                                category_colors=colors)
+                                category_colors=colors,
+                                focus=focus)
         # persist into the open project's graph_data/ (cached snapshot — the
         # page itself is always generated fresh from the in-memory graph)
         if store and store.current():
@@ -939,10 +1069,14 @@ def social_board_post():
     """Post to the global chat board as the user (portal.command.board)."""
     body = request.get_json(force=True, silent=True) or {}
     try:
-        return jsonify(_portal_invoke("command", {
+        payload = {
             "op": "board", "author_agent_id": "user",
             "text": body.get("text", ""), "tags": body.get("tags"),
-            "to_agent_id": body.get("to_agent_id", "")}))
+            "to_agent_id": body.get("to_agent_id", ""),
+        }
+        if body.get("goal_id"):
+            payload["goal_id"] = body.get("goal_id")   # per-goal memory hook
+        return jsonify(_portal_invoke("command", payload))
     except Exception as exc:  # noqa: BLE001
         logger.exception("social board post failed")
         return jsonify({"error": str(exc)}), 500
@@ -957,6 +1091,88 @@ def social_goal_detail():
                                                     "goal_id": goal_id}))
     except Exception as exc:  # noqa: BLE001
         logger.exception("social goal detail failed")
+        return jsonify({"error": str(exc)}), 500
+
+
+@app.get("/api/social/agent/memory")
+def social_agent_memory():
+    """One agent's memory — portal read.
+
+    ``goal_id`` (optional) scopes the read to that goal (merged with the
+    agent's global cross-goal memory); without it the global file is
+    returned. ``sync=1`` returns the db ↔ agent-folder sync status.
+    """
+    agent_id = request.args.get("agent_id", "")
+    if not agent_id:
+        return jsonify({"error": "agent_id required"}), 400
+    goal_id = request.args.get("goal_id", "")
+    try:
+        if request.args.get("sync"):
+            return jsonify(_portal_invoke(
+                "memory", {"op": "sync_status", "agent_id": agent_id,
+                           "goal_id": goal_id}))
+        return jsonify(_portal_invoke("memory", {"op": "read",
+                                                  "agent_id": agent_id,
+                                                  "goal_id": goal_id}))
+    except Exception as exc:  # noqa: BLE001
+        logger.exception("social agent memory failed")
+        return jsonify({"error": str(exc)}), 500
+
+
+@app.post("/api/social/agent/memory/pull")
+def social_agent_memory_pull():
+    """Pull an agent's db memory INTO its ManyAgents/<id>/chat_history
+    folder (called when a goal starts, or on demand from the UI)."""
+    body = request.get_json(force=True, silent=True) or {}
+    try:
+        return jsonify(_portal_invoke("memory", {
+            "op": "pull", "agent_id": body.get("agent_id", ""),
+            "goal_id": body.get("goal_id", "")}))
+    except Exception as exc:  # noqa: BLE001
+        logger.exception("social agent memory pull failed")
+        return jsonify({"error": str(exc)}), 500
+
+
+@app.post("/api/social/agent/memory/push")
+def social_agent_memory_push():
+    """Push an agent's local chat_history back into the social database."""
+    body = request.get_json(force=True, silent=True) or {}
+    try:
+        return jsonify(_portal_invoke("memory", {
+            "op": "push", "agent_id": body.get("agent_id", ""),
+            "goal_id": body.get("goal_id", "")}))
+    except Exception as exc:  # noqa: BLE001
+        logger.exception("social agent memory push failed")
+        return jsonify({"error": str(exc)}), 500
+
+
+@app.get("/api/social/goal/history")
+def social_goal_history():
+    """The goal's chat/change memory (history/goal.json) — portal read."""
+    goal_id = request.args.get("goal_id", "")
+    if not goal_id:
+        return jsonify({"error": "goal_id required"}), 400
+    try:
+        return jsonify(_portal_invoke("history", {"op": "read",
+                                                  "goal_id": goal_id}))
+    except Exception as exc:  # noqa: BLE001
+        logger.exception("social goal history failed")
+        return jsonify({"error": str(exc)}), 500
+
+
+@app.get("/api/social/goal/history/agent")
+def social_goal_history_agent():
+    """One agent's slice of a goal's memory (portal read)."""
+    goal_id = request.args.get("goal_id", "")
+    agent_id = request.args.get("agent_id", "")
+    if not goal_id or not agent_id:
+        return jsonify({"error": "goal_id + agent_id required"}), 400
+    try:
+        return jsonify(_portal_invoke("history", {"op": "agent",
+                                                  "goal_id": goal_id,
+                                                  "agent_id": agent_id}))
+    except Exception as exc:  # noqa: BLE001
+        logger.exception("social goal history agent failed")
         return jsonify({"error": str(exc)}), 500
 
 
@@ -1071,10 +1287,30 @@ def swarm_start():
             "op": "start", "goal": body.get("goal", ""),
             "instructions": body.get("instructions", ""),
             "agent_ids": body.get("agent_ids"),
-            "goal_id": body.get("goal_id")}))
+            "goal_id": body.get("goal_id"),
+            "template_id": body.get("template_id")}))
     except Exception as exc:  # noqa: BLE001
         logger.exception("swarm start failed")
         return jsonify({"error": str(exc)}), 500
+
+
+@app.get("/api/swarm/templates")
+def swarm_templates():
+    return jsonify(_portal_invoke("swarm", {"op": "templates"}))
+
+
+@app.post("/api/swarm/templates")
+def swarm_template_save():
+    body = request.get_json(silent=True) or {}
+    result = _portal_invoke("swarm", {"op": "template_save", "template": body})
+    return jsonify(result), 200 if result.get("ok") else 400
+
+
+@app.delete("/api/swarm/templates/<template_id>")
+def swarm_template_delete(template_id):
+    result = _portal_invoke("swarm", {"op": "template_delete",
+                                      "template_id": template_id})
+    return jsonify(result), 200 if result.get("ok") else 400
 
 
 @app.post("/api/swarm/stop")

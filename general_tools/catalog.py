@@ -25,7 +25,7 @@ WS = Path(__file__).resolve().parents[1]
 _FILES = {
     "self": WS / "general_tools" / "IPP.json",
     "database": WS / "database" / "IPP.json",
-    "social_activity": WS / "IPP_Social" / "social_activity" / "IPP.json",
+    "social_activity": WS / "IPP_Social" / "IPP.json",
 }
 
 

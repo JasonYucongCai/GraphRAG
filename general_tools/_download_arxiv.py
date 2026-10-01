@@ -23,8 +23,12 @@ def get_length(url):
         return int(r.headers.get("Content-Length") or 0)
 
 
-def fetch_range(url, start, end, dst, idx, timeout=180):
-    """Download bytes [start, end] into dst[idx]; retries with backoff."""
+def fetch_range(url, start, end, dst_dir: Path, idx, timeout=180):
+    """Download bytes [start, end] into dst_dir/{idx:03d}; retries with backoff.
+
+    `dst_dir` is the per-file part directory (POSIX `Path[idx]` indexing is
+    not available on Windows, hence the explicit / f"{idx:03d}" path)."""
+    dst = dst_dir / f"{idx:03d}"
     for attempt in range(4):
         try:
             req = urllib.request.Request(
@@ -33,7 +37,7 @@ def fetch_range(url, start, end, dst, idx, timeout=180):
                 data = r.read()
             if len(data) != end - start + 1:
                 raise IOError(f"short range {len(data)} != {end - start + 1}")
-            dst[idx].write_bytes(data)
+            dst.write_bytes(data)
             return len(data)
         except Exception as exc:  # noqa: BLE001
             print(f"    chunk {idx}: attempt {attempt + 1} failed: {str(exc)[:120]}")

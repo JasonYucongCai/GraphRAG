@@ -99,6 +99,27 @@ The concurrent multi-agent execution layer:
 | `bus.py` | `SwarmBus` — in-memory event bus. The SSE endpoint (`/api/swarm/events`) streams events from this bus to the UI. |
 | `IPP_object.py` | Live `chat_stream` handler bound into every agent's engine node. Pushes each thinking/tool/message step onto the `SwarmBus` via `context["on_event"]`. |
 
+### Agent Structure workflows
+
+The Multi Agent portal's **Agent Structure** tab edits saved agent-trigger
+diagrams. Create a diagram, add agents, connect an output to another agent's
+input, choose a `success`, `failure`, or `always` completion trigger, and save
+it under a lowercase slug. Templates are versioned JSON files in
+`ManyAgents/templates/`; the generated `parallel` default is read-only.
+In **Many Agents**, select a template and click **Use** to apply its team
+before starting a goal. Without a template the existing manual team still
+starts in parallel.
+
+Workflow edges schedule guarded engine invocations only after upstream tasks
+finish; they do not create IPP `internal_topology` edges or replace the
+Constructor's resolved external addresses. The graph must be acyclic and all
+agents must be present in the portal's resolved topology. Join nodes require
+all incoming triggers to match; unmet branches are skipped. The separate
+social responder still handles conversational messages. The editor does not
+forward an upstream answer as a typed downstream input or cancel an active
+LLM call. See [the interaction review](Multi%20Agent%20Interaction%20Review.ipynb)
+for the existing loops, IPP mapping, and remaining limitations.
+
 ---
 
 ## Tool set

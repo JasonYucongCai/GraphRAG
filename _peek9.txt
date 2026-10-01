@@ -1,0 +1,436 @@
+
+==========================================================================================
+### Kapustka_2013_Pfaffian_Mirror_Conifold.txt  (746 lines)
+--- HEAD (62) ---
+arXiv:1310.2304v2  [math.AG]  15 May 2017
+MIRROR SYMMETRY FOR PF AFFIAN CALABI-Y AU 3-FOLDS VIA CONIFO LD
+TRANSITIONS
+MICHA/suppress L KAPUSTKA
+Abstract. In this note we construct conifold transitions between seve ral Calabi-Yau threefolds given by
+Pfa∩¼âans in weighted projective spaces and Calabi-Yau three folds appearing as complete intersections in
+toric varieties. We use the obtained results to predict mirr ors following ideas of [BCFKvS98, Bat04]. In
+particular, we consider the family of CalabiΓÇôYau threefold s of degree 25 in P9 obtained as a transverse
+intersection of two Grassmannians in their Pl┬¿ ucker embeddings.
+1. Introduction
+CalabiΓÇôYau threefolds with Picard number one are central objects of investigation form the point of
+view of mirror symmetry. The main reason for this is that for such a m anifold the mirror family has one
+dimensional moduli, and hence can be explicitly studied. There are now adays more than 100 known families
+of CalabiΓÇôYau threefolds of Picard number 1. The simplest are comple te intersection in toric varieties and
+for them the mirror symmetry conjecture has been proven. Othe rs, and in fact most of them, appear as
+smoothings of hypersurfaces in some toric Gorenstein terminal Fa no fourfolds (see [BK10]). For these a
+conjectural mirror construction has been developed.
+More precisely basing on ideas of [Mor99] in [BCFKvS98, BCFKvS00] a c onjectural method for the
+construction of mirrors for CalabiΓÇôYau threefolds admitting conifo ld transitions to complete intersection
+of toric varieties has been stated. Since then toric degenerations of Fano manifolds and degenerations of
+Calabi-Yau threefolds to complete intersections in toric varieties ha s been widely investigated aiming at
+understanding mirror symmetry for new classes of examples.
+Recently in [Kap11, Kan12] new families of non-complete intersection Calabi-Yau threefolds with Picard
+number 1 have been explicitly constructed. They will be denoted X5, X7, X10 and X25. They are described
+by Pfa∩¼âan equations in some weighted projective spaces. Accordin g to the classi∩¼ücation of [BK10] they do
+not admit any conifold transition to a hypersurface in a toric variety .
+In [Kan12] the families X5, X7, X10 have also been studied, together with the classical family X13 of
+CalabiΓÇôYau threefolds of degree 13 in P6, from the point of view of mirror symmetry. The method used
+relies on the tropicalization approach introduced in [B┬¿ oh08]. In this w ay all these examples have been
+assigned a candidate mirror family and the period of these families has been computed. The singularities
+of the elements of the mirror families proposed are however very co mplicated. In particular, it is not clear
+whether general elements of the mirror families proposed admit res olutions being CalabiΓÇôYau threefolds.
+In this note, we study mirror symmetry for all examples X5, X7, X10, X25 and X13 using the methods of
+[BCFKvS98, Bat04]. We start by interpreting the description of the se CalabiΓÇôYau threefolds as complete
+intersection in some singular Fano varieties related to weighted Gras smannians. By constructing toric de-
+generations of these ambient varieties, we describe conifold trans itions between the families X5, X7, X10,
+X13, X25, and some Calabi-Yau complete intersections in toric varieties. We bu ild on the well known toric
+degeneration of the Grassmannians G(2, 5) described in [Stu96] and used in [BCFKvS98]. More precisely,
+we adapt it to the case of any variety described by Pfa∩¼âans of a ske w-symmetric 5 ├ù 5 matrix in weighted
+projective space. We next use the methods of [BCFKvS98, Bat04 ] to compute the main period of the con-
+jectured mirror family. In this way, we recover the same periods as in [Kan12] for the examples studied
+there. One of the advantage of taking our approach is that our co nstructions involving only conifold transi-
+tions leads to candidate mirror families consisting of singular CalabiΓÇôYau threefolds which conjecturally (see
+2000 Mathematics Subject Classi∩¼ücation. Primary: 14J32, 14J33.
+Key words and phrases. Calabi-Yau threefolds, mirror symmetry, toric degenerations, Pfa∩¼âan varieties.
+1
+
+[Mor99, BCFKvS98]) admit only nodes as singularities and hence can be resolved to smooth CalabiΓÇôYau
+threefolds. Furthermore the method of constructing mirrors via conifold transitions has good chances to be
+proved in a general context (see [RS14]).
+Moreover, our method works also for the family X25 consisting of CalabiΓÇôYau threefolds obtained as
+complete intersections of two Grassmannians in their Plucker embed dings. Our approach to this case can
+be extended to work for other Calabi-Yau threefolds appearing as intersections of two Fano varieties each
+admitting a small toric degeneration.
+The family X25 consisting of codimension 6 smooth CalabiΓÇôYau threefolds of degree 25 in P9 is especially
+interesting because its associated PicardΓÇôFuchs equation appear s to be self dual in the sense of [R├╕00,
+Kan12]. This phenomenon is related to projective self-duality of the Grassmannian G(2, 5) and merits
+further investigation. We hope that the results obtained in this pap er will contribute to it. For this reason
+we provide also an alternative approach valid only for this family. It is b ased on a construction of a smooth
+degeneration of the Calabi-Yau manifolds from X25 to CalabiΓÇôYau manifolds obtained as zero loci of a
+vector bundle on G(2, 5). This permits the family X25 to be investigated by methods speci∩¼üc to zero loci
+(forthcoming work of S. Galkin).
+--- TAIL (42) ---
+[BCFKvS00] Victor V. Batyrev, Ionut ┬╕ Ciocan-Fontanine, Bu msig Kim, and Duco van Straten. Mirror symmetry and toric
+degenerations of partial ∩¼éag manifolds. Acta Math., 184(1):1ΓÇô39, 2000.
+[BCP97] Wieb Bosma, John Cannon, and Catherine Playoust. Th e magma algebra system i: The user language. Journal
+of Symbolic Computation , 24(3):235ΓÇô265, 1997.
+[BK10] Victor Batyrev and Maximilian Kreuzer. Constructin g new Calabi-Yau 3-folds and their mirrors via conifold
+transitions. Adv. Theor. Math. Phys. , 14(3):879ΓÇô898, 2010.
+[B┬¿ oh08] Janko B┬¿ ohm. Mirror symmetry and tropical geometry . PhD thesis, Universit┬¿ at des Saarlandes, 2008.
+arXiv:0708.4402.
+[Kan12] Atsushi Kanazawa. Pfa∩¼âan Calabi-Yau threefolds an d mirror symmetry. Commun. Number Theory Phys. ,
+6(3):661ΓÇô696, 2012.
+10
+
+[Kap11] Micha/suppress l Kapustka. Geometric transitions between Calabi-Yau threefolds related to Kustin-Miller unprojections. J.
+Geom. Phys., 61(8):1309ΓÇô1318, 2011.
+[KK15] Micha/suppress l Kapustka and Grzegorz Kapustka. Calabi-Yauthreefolds in P6. Ann. Mat. Pur. Appl. , 2015.
+[Mor99] David R. Morrison. Through the looking glass. In Mirror symmetry, III (Montreal, PQ, 1995) , volume 10 of
+AMS/IP Stud. Adv. Math. , pages 263ΓÇô277. Amer. Math. Soc., Providence, RI, 1999.
+[Prz07a] V. V. Przhiyalkovski╦ÿ ─▒. Gromov-Witten invariant s of Fano threefolds of genera 6 and 8. Mat. Sb. , 198(3):145ΓÇô158,
+2007.
+[Prz07b] V. V. Przhiyalkovski╦ÿ ─▒. Quantum cohomology of smo oth complete intersections in weighted projective spaces a nd
+in singular toric varieties. Mat. Sb. , 198(9):107ΓÇô122, 2007.
+[Prz07c] Victor Przyjalkowski. On Landau-Ginzburg models for Fano varieties. Commun. Number Theory Phys. , 1(4):713ΓÇô
+728, 2007.
+[R├╕00] Einar Andreas R├╕dland. The Pfa∩¼âan Calabi-Yau, its mi rror, and their link to the Grassmannian G(2,7). Compos.
+Math., 122(2):135ΓÇô149, 2000.
+[RS14] Helge Ruddat and Bernd Siebert. Canonical coordinat es in toric degenerations, 2014.
+[Stu96] Bernd Sturmfels. Gr┬¿ obner bases and convex polytopes, volume 8 of University Lecture Series . American Mathe-
+matical Society, Providence, RI, 1996.
+[vEvS06] Christian van Enckevort and Duco van Straten. Mono dromy calculations of fourth order equations of Calabi-Yau
+type. In Mirror symmetry V. Proceedings of the BIRS workshop on Calab i-Yau varieties and mirror symmetry,
+December 6ΓÇô11, 2003 , pages 539ΓÇô559. Providence, RI: American Mathematical Soc iety (AMS); Somerville, MA:
+International Press, 2006.
+Department of Mathematics and Informatics,
+Jagiellonian University, /suppress Lojasiewicza 6, 30-348 Krak┬┤ ow, Poland.
+Institut f┬¿ ur Mathematik
+Mathematisch-naturwissenschaftliche Fakult┬¿ at
+Universit┬¿ at Z┬¿ urich, Winterthurerstrasse 190, CH-8057 Z┬¿ urich
+Institutt for matematikk og naturvitenskap
+Det teknisk- naturvitenskapelige fakultet
+Universitetet i Stavanger, 4036 Stavanger, Norway
+E-mail address: michal.kapustka@uj.edu.pl
+11
+
+==========================================================================================
+### Kapustka_Kapustka_2013_Tonoli_CY3_Revisited.txt  (1037 lines)
+--- HEAD (62) ---
+arXiv:1310.0774v5  [math.AG]  29 May 2015
+TONOLIΓÇÖS CALABIΓÇôY AU THREEFOLDS REVISITED
+GRZEGORZ KAPUSTKA AND MICHAL KAPUSTKA
+Abstract. We ∩¼ünd a simple construction of TonoliΓÇÖs examples of CalabiΓÇôYau threefolds in complex P6. We
+prove that the rank of the Picard group of elements of one of th ese families is at least 2.
+1. Introduction
+From the famous Serre construction, we know that a codimension 2 submanifold X Γèé Pn that is sub-
+canonical (i.e. ╧ë X Γëâ O X(l) for some l Γêê Z) can be seen as the zero locus of a section of a rank two vector
+bundle E. In particular, in that case, we have an exact sequence
+0 ΓåÆ O Pn ΓåÆE ΓåÆ I X(c1(E)) ΓåÆ 0.
+There is a similar construction in codimension 3. By answering OkonekΓÇÖs question (see [Oko94]), Walter
+showed in [Wal96] (see also [EPW01]) that if n ΓêÆ 3 is not divisible by 4 then each locally Gorenstein
+subcanonical subscheme of codimension 3 in Pn admits a Pfa∩¼âan resolution
+0 ΓåÆ O Pn(ΓêÆ2s ΓêÆt) ΓåÆEΓêù(ΓêÆs ΓêÆt)
+╧ò
+ΓêÆ ΓåÆE(ΓêÆs) ΓåÆ I X ΓåÆ 0,
+where the vector bundle E is of rank 2r + 1 and s =c1(E) +rt. Moreover, in that case
+(1.1) ╧ë X = OX(t + 2s ΓêÆn ΓêÆ 1).
+In such a situation, we shall say that E de∩¼ünes X through the Pfa∩¼âan construction, although X is in fact
+de∩¼üned by an additional choice of a map ╧ò : EΓêù(ΓêÆs ΓêÆt) ΓåÆ E(ΓêÆs) or equivalently by a choice of a section
+╧â Γêê (ΓïÇ 2E)(t). When such a ╧â is speci∩¼üed we shall write Pf( ╧â) for the Pfa∩¼âan variety de∩¼üned by ╧â.
+The Pfa∩¼âan construction was applied in [Cat97] to construct canon ically embedded surfaces of general
+type in P5, and in [Ton04] and [ST02] to construct CalabiΓÇôYau threefolds in P6. The latter examples will be
+referred to as Tonoli CalabiΓÇôYau threefolds. The resulting examples of both papers have degrees 12 Γëñd Γëñ 17.
+In particular, in the case of degree 17 the authors of [Ton04] and [S T02] discover three distinct families of
+CalabiΓÇôYau threefolds.
+Pfa∩¼âan CalabiΓÇôYau threefolds, being one of the simplest CalabiΓÇôYau t hreefolds which are not described
+as complete intersections in toric varieties, are good testing examp les for the mirror symmetry conjecture.
+The simplest of them, i.e. those which are arithmetically CohenΓÇôMacau lay (or equivalently in this case
+those of degree d Γëñ 14), have already been studied with partial success from this point of view (see [R├╕00,
+B┬¿ oh08, Kan12]). An interesting phenomenon occurs for those examples: the Picard-Fuchs equation admits
+two points of maximal unipotent monodromy. Those points corresp ond to mirror partners with equivalent
+derived categories. On the other hand, there is not a single repres entative in the huge database [vEvS]
+of Picard-Fuchs operators whose invariants would match the invar iants of any non-arithmetically Cohen-
+Macaulay Pfa∩¼âan CalabiΓÇôYau threefold (i.e. of degree d ΓëÑ 15). Motivated by this, we have tried to
+understand the geometry of these examples.
+The construction of Tonoli families of degree 17 CalabiΓÇôYau manifolds in P6 can be summarized as
+follows. Let W3, P7 be two vector spaces of dimension 3 and 7 respectively. Then P(W3 ΓèùP7) contains
+a natural subvariety Seg consisting of classes of simple tensors. S eg is the image of the Segre embedding
+of P(W3) ├ù P(P7) into P(W3 ΓèùP7). In particular, we have a map ╧Ç : Seg ΓåÆ P(W3). For any point P in
+2000 Mathematics Subject Classi∩¼ücation. Primary 14J32.
+Key words and phrases. Calabi-Yau threefolds, surfaces of general type, Pfa∩¼âan re solutions, geometric syzygies.
+1
+
+the Grassmannian G(16,W 3 ΓèùP7), we shall write LP for the corresponding linear space of dimension 15 in
+P(W3 ΓèùP7). Consider
+(1.2) ╦£Mk = {P ΓêêG(16,W 3 ΓèùP7) |╧Ç |LPΓê⌐Seg has k distinct P2-∩¼übers}.
+Observe now that a general point P Γêê G(16,W 3 ΓèùP7) de∩¼ünes a unique vector bundle of rank 13 on P(P7)
+in the following way. If P Γêê G(16,W 3 ΓèùP7) then there is a natural map LP ΓèùP Γêù
+7 ΓåÆ W3 de∩¼üned up to
+composition with an automorphism of LP that de∩¼ünes a map
+╬╗ P :LP Γèù OP(P7) ΓåÆW3 Γèù OP(P7)(1).
+If this map is surjective (which happens for general P ΓêêG(16,W 3 ΓèùP7)), its kernel is a vector bundle that
+we shall call EP or E╬╗ P. Tonoli proves that, for each k = 8, 9, 11, the family of bundles EP parameterized
+by P in a non-empty open subset of ╦£Mk de∩¼ünes a family of Pfa∩¼âan CalabiΓÇôYau threefolds of degree 17. For
+a formal construction of this family we refer to Section 3.
+The main result of this paper is a simple construction of Tonoli families of CalabiΓÇôYau threefolds of degree
+d = 17. The main ingredient of this construction is the following theorem .
+Theorem 1.1. Fork Γêê {8, 9, 11}, with the above notation, let Bk be the set of all P ΓêêG(16,W 3 ΓèùP7) such
+that:
+(1) k = 11 and LP contains the graph ╬ôv1 Γèé Seg of a linear embedding v1 : P2 ΓåÆ P6;
+(2) k = 9 and LP contains the graph ╬ôv2 Γèé Seg of a second Veronese embedding v2 : P2 ΓåÆ P6;
+--- TAIL (42) ---
+del Pezzo surfaces of degree 9 in P5. We plan to address this problem in a subsequent paper.
+17
+
+References
+[B┬¿ oh08] Janko B┬¿ ohm.Mirror symmetry and tropical geometry . PhD thesis, Universit┬¿ at des Saarlandes, 2008. arXiv:0708.4402.
+[Cat97] Fabrizio Catanese. Homological algebra and algebr aic surfaces. In Algebraic geometryΓÇôSanta Cruz 1995 , volume 62 of
+Proc. Sympos. Pure Math. , pages 3ΓÇô56. Amer. Math. Soc., Providence, RI, 1997.
+[EPW01] David Eisenbud, Sorin Popescu, and Charles Walter. Lagrangian subbundles and codimension 3 subcanonical sub-
+schemes. Duke Math. J. , 107(3):427ΓÇô467, 2001.
+[Kan12] Atsushi Kanazawa. Pfa∩¼âan Calabi-Yau threefolds an d mirror symmetry. Commun. Number Theory Phys. , 6(3):661ΓÇô
+696, 2012.
+[Kap09] Grzegorz Kapustka. Primitive contractions of Cala biΓÇôYau threefolds. II. J. Lond. Math. Soc., II. Ser. , 79(1):259ΓÇô271,
+2009.
+[KKa] Grzegorz Kapustka and Micha/suppress l Kapustka. Bilinkage incodimension 3 and CalabiΓÇôYau threefolds in P6. submitted.
+[KKb] Grzegorz Kapustka and Micha/suppress l Kapustka. CalabiΓÇôYau threefolds in P6. arXiv:1306.5628. Ann. Mat. Pur. Appl. (2015),
+published online.
+[KKS14] Grzegorz Kapustka, Michal Kapustka, and Frank-Ola f Schreyer. Macaulay 2 package
+for constructing Tonoli families of CalabiΓÇôYau threefolds . preliminary version available at
+https://www.math.uzh.ch/index.php?id=alumni-forschung&L=1&key1=5805.
+[KMR98] Jan O. Kleppe and Rosa M. Mir┬┤ o-Roig. The dimension of the Hilbert scheme of Gorenstein codimension 3 subschemes.
+J. Pure Appl. Algebra , 127(1):73ΓÇô82, 1998.
+[LP12] Vladimir Lazi┬┤ c and Thomas Peternell. On the cone conjecture for CalabiΓÇôYau manifolds with Picard number two, 2012.
+[Oko94] Christian Okonek. Notes on varieties of codimensio n 3 in PN. Manuscripta Math. , 84(3-4):421ΓÇô442, 1994.
+[R├╕00] Einar Andreas R├╕dland. The Pfa∩¼âan CalabiΓÇôYau, its mi rror, and their link to the Grassmannian G(2,7). Compos.
+Math., 122(2):135ΓÇô149, 2000.
+[ST02] Frank-Olaf Schreyer and Fabio Tonoli. Needles in a ha ystack: special varieties via small ∩¼üelds. In Computations in
+algebraic geometry with Macaulay 2 , volume 8 of Algorithms Comput. Math. , pages 251ΓÇô279. Springer, Berlin, 2002.
+[Ton04] Fabio Tonoli. Construction of Calabi-Yau 3-folds i n P6. J. Algebraic Geom. , 13(2):209ΓÇô232, 2004.
+[vEvS] Christian van Enckevort and Duco van Straten. Calabi ΓÇôYau operators database. http://www.mathematik.uni-
+mainz.de/CYequations/db/.
+[Wal96] Charles H. Walter. Pfa∩¼âan subschemes. J. Algebraic Geom. , 5(4):671ΓÇô704, 1996.
+[Wey79] Jerzy Weyman. Resolutions of the exterior and symme tric powers of a module. J. Algebra, 58(2):333ΓÇô341, 1979.
+Department of Mathematics and Informatics,
+Jagiellonian University, /suppress Lojasiewicza 6, 30-348 Krak┬┤ ow, Poland.
+Institute of Mathematics of the Polish Academy of Sciences,
+ul. ┬┤Sniadeckich 8, P.O. Box 21, 00-956 Warszawa, Poland.
+Institut f┬¿ ur Mathematik
+Mathematisch-naturwissenschaftliche Fakult┬¿ at
+Universit┬¿ at Z┬¿ urich, Winterthurerstrasse 190, CH-8057 Z┬¿ urich
+E-mail address: grzegorz.kapustka@uj.edu.pl
+E-mail address: michal.kapustka@uj.edu.pl
+18
+
+==========================================================================================
+### Coughlan_etal_2016_Gorenstein_CY3_P7.txt  (777 lines)
+--- HEAD (62) ---
+arXiv:1609.01195v1  [math.AG]  5 Sep 2016
+ARITHMETICALL Y GORENSTEIN CALABIΓÇôY AU
+THREEFOLDS IN P7
+STEPHEN COUGHLAN, /suppress LUKASZ GO/suppress LE ┬╕BIOWSKI, GRZEGORZ KAPUSTKA,
+AND MICHA/suppress L KAPUSTKA
+Abstract. We present a list of arithmetically Gorenstein CalabiΓÇôYau t hreefolds in P7 and
+give evidence that this is a complete list. In particular we c onstruct three new families of arith-
+metically Gorenstein CalabiΓÇôYau threefolds in P7 for which no mirror construction is known.
+1. Introduction
+By a CalabiΓÇôYau threefold we mean a smooth three dimensional compact complex projective
+manifold X with KX = 0 and h1(OX) = 0. It is known that CalabiΓÇôYau threefolds embedded
+in P5 are complete intersections; either of two cubics, or of a qua dric and a quartic, or of a
+quintic and a hyperplane. In [KK1] we studied CalabiΓÇôYau thr eefolds embedded in P6 giving
+the complete classi∩¼ücation of the examples of degree dΓëñ 14 (see also [Ton]). Note that the
+degree of such threefolds in P6 is bounded by 41, but the highest known degree is 17 (see
+[KK2]). It is an interesting problem to ∩¼ünd the highest degre e that a CalabiΓÇôYau threefold in
+P6 can have. Recall also that all smooth threefolds (so also all CalabiΓÇôYau threefolds) can be
+smoothly projected to P7. In particular all CalabiΓÇôYau threefolds can be embedded in P7.
+The aim of this article is to study CalabiΓÇôYau threefolds of c odimension 4 in P7 that are
+projectively normal. More precisely we study CalabiΓÇôYau th reefolds X Γèé P7 such that the
+homogeneous coordinate ringS(X) = C[x0,...,x 7]/I X (whereIX is the saturated ideal ofX) is
+a CohenΓÇôMacaulay ring. This is equivalent to saying thathi(IX(j)) = 0 for 0<i< codimX. A
+priori, arithmetically CohenΓÇôMacaulay is a weaker condition than arithmetically Gorenstein, but
+for CalabiΓÇôYau threefolds, the two are equivalent. Thus we c onsider arithmetically Gorenstein
+(aG) CalabiΓÇôYau threefolds in P7.
+Obtained examples extend the lists of known CalabiΓÇôYau thre efolds described for example
+in [IIM], [GKM], [K2], [C], [CCM], [BKZ], [QS]. Furthermore , the considered CalabiΓÇôYau
+threefolds have simple algebraic descriptions and in this w ay are natural test examples for the
+mirror symmetry conjecture (cf. [BP], [JKLM]).
+Another motivation for studying codimension 4 aG submanifo lds is the search for a general
+structure theorem. We say that a submanifold XΓèé Pn is subcanonical ifKX =OX(k) for some
+kΓêê Z. By the so-called Serre construction, a codimension 2 subca nonical submanifold is always
+the zero locus of a section of a rank two vector bundle E. If it is additionally aG then then it
+is a complete intersection. A codimension 3 subcanonical ma nifold X is Pfa∩¼âan see [O2], [W],
+i.e. it is the ∩¼ürst nonzero degeneracy locus of a skew-symmet ric morphism of vector bundles of
+odd rankE(ΓêÆt)ΓåÆE for sometΓêê Z. In this case, X is given locally by the vanishing of 2u├ù2u
+Pfa∩¼âans of an alternating map from the vector bundle E of odd rank 2u + 1 to its twisted dual
+such that we have the following resolution:
+0ΓåÆO Pn(ΓêÆ2sΓêÆt)ΓåÆE(ΓêÆsΓêÆt)ΓåÆE(ΓêÆs)ΓåÆI XΓåÆ 0,
+wheres =c1(E) +ut. If a subcanonical codimension 3 manifold is additionally a G, then E can
+be chosen to be a sum of line bundles. Note that Tonoli in his Ph D thesis [Ton] constructed
+examples of CalabiΓÇôYau threefolds in P6 using the Pfa∩¼âan resolution; see also [KK3].
+Recently, Reid [R2] described the shape of a projective resolution for a codimension 4 Goren-
+stein ideal. More precisely, if X is an aG manifold of codimension 4 then the ideal IX admits
+Date: September 6, 2016.
+1
+
+a free resolution of the form:
+(1.1) 0 ΓåÆP4ΓåÆP3
+M ΓÇ▓
+ΓêÆΓêÆΓåÆP2
+MΓêÆΓåÆP1
+LΓêÆ ΓåÆIXΓåÆ 0,
+where P4 =O(ΓêÆk) for some integer k, PiΓê╝
+= Hom(P4ΓêÆi,P 4), M = (A,B ) is a ( k + 1)├ù 2k
+matrix with polynomial entries made of two blocks A,B satisfying A(Bt) +B(At) = 0 and
+M ΓÇ▓ =
+(
+Bt
+At
+)
+. Conversely, if M = (A,B ) is a matrix as above for which the rank <k locus DkΓêÆ1
+--- TAIL (42) ---
+[KK2] Kapustka G., Kapustka M., Tonoli CalabiΓÇôYau revisited arXiv:1310.0774 [math.AG]
+[KK3] Kapustka G., Kapustka M., CalabiΓÇôYau threefolds in P6, Ann. Math. Pur. Appl. 195, Issue 2, pp 529-556.
+[KK4] Kapustka G., Kapustka M. Bilinkage in codimension 3 and canonical surfaces of degree 18 in P5, Ann.
+Scuola Norm-Sci., 2016.
+[K3] Kapustka M., Geometric transitions between CalabiΓÇôYau threefolds rela ted to Kustin-Miller unprojec-
+tions, J. Geom. Phys. 2011, 61:1309-1318.
+[Ka] Kawamata, Y., Flops connect minimal models , Publ. Res. Inst. Math. Sci. 44 (2008), 419-423.
+[Ku1] K┬¿ uhnel M., CalabiΓÇôYau-threefolds with Picard number ╧ü(X) = 2 and their K┬¿ ahler cone I, Math. Z., 245,
+2003, 233-254.
+[Ku2] K┬¿ uhnel M., CalabiΓÇôYau-threefolds with Picard number ╧ü(X) = 2 and their K┬¿ ahler cone II , Paci∩¼üc. J.
+Math., Vol. 217, No. 1. , 2004, 115-137.
+[Na] Namikawa, Y., Deformation theory of CalabiΓÇôYau threefolds and certain in variants of singularities ,
+Journal of algebraic geometry, 6(4), 1997, pp. 753-776.
+[N] Nollet S., Even linkage classes , Trans. Amer. Math. Soc., Vol. 348, No. 3, 1996.
+[O2] Okonek Ch., Note on varieties of codimension 3 in PN, manuscripta math. 84, 1994, 421-442.
+[PR] Papadakis S.A., Reid M., KustinΓÇôMiller unprojection without complexes , J. Algebraic Geom. 13 (2004),
+563ΓÇô577
+[PS74] Peskine C., Szpiro L., Liaison des vari┬┤ et┬┤ es alg┬┤ ebriques. I, Invent. Math. 26, 1974, 271-302.
+[QS] Qureshi M.I., Szendroi B., CalabiΓÇôYau threefolds in weighted ∩¼éag varieties , arXiv:1105.4282
+[RS] Ravindra G. V., Srinivas V., The Grothendieck-Lefschetz theorem for normal projective varieties, J. Alg.
+Geom. 15, 2006, 563-590.
+[R1] Reid M., Graded rings and birational geometry , in Proc. of algebraic geometry symposium (Kinosaki,
+Oct 2000), K. Ohno (Ed.), 1ΓÇô72.
+[R2] Reid M., Gorenstein in codimension 4 - the general structure theory A lgebraic Geometry in East Asia
+(Taipei Nov 2011) , Adv. Stud. in Pure Math., 2013, Vol. 65.
+[Ton] Tonoli F., Construction of Calabi-Yau 3-folds in P6, J. Alg. Geom. 13, 2004, 209-232.
+[W] Walter Ch., Pfa∩¼âan subschemes , J. Alg. Geom. 5(4), 1996, 671-704.
+13
+
+(SC) Institut f ┬¿ur Algebraische Geometrie, Leibniz Universit ┬¿at Hannover, Welfengarten 1, D-
+30167 Hannover, Germany
+Current address: Mathematisches Institut, Lehrstuhl Mathematik VIII, Universit┬¿ at Bayreuth, Universit┬¿ atsstrasse
+30, D-95447 Bayreuth, Germany
+E-mail address : stephencoughlan21@googlemail.com
+(/suppress LG)Jagiellonian University Cracow
+E-mail address : l.turbo.golebiowski@gmail.com
+(GK) Jagiellonian University Cracow, University of Z ┬¿urich
+E-mail address : grzegorz.kapustka@uj.edu.pl
+(MK) University of Stavanger, Department of Mathematics and Nat ural Sciences, NO-4036
+Stavanger, Norw ay
+E-mail address : michal.kapustka@uis.no
+14
+
+==========================================================================================
+### Qureshi_Szendroi_2011_CY3_Weighted_Flag_Varieties.txt  (596 lines)
+--- HEAD (62) ---
+arXiv:1105.4282v2  [math.AG]  24 May 2011
+CalabiΓÇôYau threefolds in weighted ∩¼éag varieties
+Muhammad Imran Qureshi and Bal┬┤ azs Szendr╦¥ oi
+Abstract
+We review the construction of families of projective variet ies, in particular Cala-
+biΓÇôYau threefolds, as quasilinear sections in weighted ∩¼éag varieties. We also describe
+a construction of tautological orbi-bundles on these varie ties, which may be of in-
+terest in heterotic model building.
+1 Introduction
+The classical ∩¼éag varieties ╬ú = G/P are projective varieties which are homogeneous spaces
+under complex reductive Lie groups G; the stabilizer P of a point in ╬ú is a parabolic sub-
+group P of G. The simplest example is projective space Pn itself, which is a homogeneous
+space under the complex Lie group GL( n). Weighted ∩¼éag varieties w╬ú, which are the
+analogues of weighted projective space in this more general conte xt, were de∩¼üned by
+Grojnowski and CortiΓÇôReid [4]. They admit a Pl┬¿ ucker-style embedd ing
+w╬ú Γèé P[w0, ┬╖ ┬╖ ┬╖ , wn]
+into a weighted projective space. In this paper, we review the cons truction of CalabiΓÇô
+Yau threefolds X that arise as complete intersections within w╬ú of some hypersurfaces of
+weighted projective space [4, 10, 11]:
+X Γèé w╬ú Γèé P[w0, ┬╖ ┬╖ ┬╖ , wn].
+To be more precise, our examples are going to be quasi-linear section s in w╬ú, where the
+degree of each equation agrees with one of the wi. The varieties X will have standard
+threefold singularities similar to complete intersections in weighted pr ojective spaces; they
+have crepant desingularizations Y ΓåÆ X by standard theory.
+We start by computing the Hilbert series of a weighted ∩¼éag variety w╬ú of a given
+type. By numerical considerations, we get candidate degrees for possible CalabiΓÇôYau
+complete intersection families. To prove the existence of a particula r family, in particular
+to check that general members of the family only have mild quotient s ingularities, we
+need equations for the Pl┬¿ ucker style embedding. It turns out th at the equations of w╬ú
+in the weighted projective space, which are the same as the equatio ns of the straight ∩¼éag
+variety ╬ú in its natural embedding, can be computed relatively easily u sing computer
+algebra [10].
+1
+
+The smooth CalabiΓÇôYau models Y that arise from this method may be new, though
+it is probably di∩¼âcult to tell. One problem we do know not treat in genera l is the
+determination of topological invariants such as Betti and Hodge nu mbers of Y . Some
+Hodge number calculations for varieties constructed using a relate d method are performed
+in [3], via explicit birational maps to complete intersections in weighted p rojective spaces;
+the Hodge numbers of such varieties can be computed by standard methods. Such maps
+are hard to construct in general. A better route would be to ∩¼ürst c ompute the Hodge
+structure of w╬ú, then deduce the invariants of their quasi-linear sections X and ∩¼ünally
+their resolutions Y . See for example [1] for analogous work for hypersurfaces in tor ic
+varieties. We leave the development of such an approach for futur e work.
+We conclude our paper with the outline of a possible application of our c onstruction:
+by its de∩¼ünition, the weighted ∩¼éag variety w╬ú and thus its quasi-linear section X carries
+natural orbi-bundles; these are the analogues of O(1) on (weighted) projective space. It is
+possible that these can be used to construct interesting bundles o n the resolution Y which
+may be relevant in heterotic compacti∩¼ücations. Again, we have no co nclusive results.
+Acknowledgements
+The ∩¼ürst author has been supported by a grant from the Higher Ed ucation Commission
+(HEC) of Pakistan.
+2 Weighted ∩¼éag varieties
+2.1 The main de∩¼ünition
+We start by recalling the notion of weighted ∩¼éag variety due to Grojn owski and CortiΓÇô
+Reid [4]. Fix a reductive Lie group G and a highest weight ╬╗ Γêê ╬¢ W , where ╬¢ W is the
+weight lattice or lattice of characters of G. Then we have a corresponding parabolic
+subgroup P╬╗ , well-de∩¼üned up to conjugation. The quotient ╬ú = G/P╬╗ is a homogeneous
+variety called (generalized) ∩¼éag variety .
+Let ╬¢ Γêù
+W denote the lattice of one parameter subgroups, dual to the weigh t lattice ╬¢ W .
+Choose ┬╡ Γêê ╬¢ Γêù
+--- TAIL (42) ---
+A tautological vector bundle E on ╬ú pulls back to a vector bundle ╦£E on ╦£╬ú \ {0}. This
+can then can be pushed forward to a weighted ∩¼éag variety w╬ú along the quotient map
+╦£╬ú \ {0} ΓåÆ w╬ú. Because of the ∩¼ünite stabilizers that exist under this second act ion, the
+resulting object wE is not a vector bundle, but an orbibundle [2, Section 4.2], which
+trivializes on local orbifold covers with compatible transition maps. If X is a CalabiΓÇôYau
+threefold inside w╬ú, then we can de∩¼üne an orbi-bundle on X by restricting wE to X.
+In the constructions of Sections 3-4, the CalabiΓÇôYau sections the refore carry possibly
+interesting orbi-bundles of ranks 2 and 5, respectively 4. We have n ot investigated the
+question whether these orbi-bundles can be pulled back to vector b undles on a resolution
+Y ΓåÆ X, but this seems to be of some interest. If so, stability properties o f the resulting
+vector bundles may deserve some investigation, in view of their poss ible use in heterotic
+model building [9, 5].
+References
+[1] V.V. Batyrev and D.A. Cox, On the Hodge structure of projectiv e hypersurfaces in
+toric varieties, Duke Math. J. , 75, 293ΓÇô338, 1994.
+[2] C. P. Boyer and K. Galicki, Sasakian Geometry, Oxford Mathemat ical Monographs,
+Oxford University Press, Oxford, 2008.
+[3] A. Buckley, Orbifold RiemannΓÇôRoch for threefolds and application s to CalabiΓÇôYaus,
+University of Warwick, 2003.
+[4] A. Corti and M. Reid, Weighted Grassmannians, Algebraic geomet ry (eds. Beltram-
+etti, Catanese, Ciliberto, Lanteri, Pedrini), 141ΓÇô163, de Gruyter , 2002.
+[5] R. Donagi, Y. -H. He, B. A. Ovrut and R. Reinbacher, The particle spectrum of
+heterotic compacti∩¼ücations, JHEP 0412, 054 (2004).
+[6] A. R. Fletcher, Working with weighted complete intersections, Ex plicit birational
+geometry of 3-folds (ed. A. Corti and M. Reid), 101ΓÇô173, London Math. Soc. Lecture
+Note Ser., 281, Cambridge Univ. Press, Cambridge, 2000.
+[7] W. Fulton and J. Harris, Representation Theory, A ∩¼ürst course , GTM 129, Springer,
+1991.
+[8] A.L. Gorodentsev, A.S. Khoroshkin, and A. N. Rudakov, On syzy gies of highest
+weight orbits, Moscow Seminar on Mathematical Physics. II (eds. A rnold, Gindikin,
+Maslov), Amer. Math. Soc. Transl. Ser. 2, 221, 79ΓÇô120, AMS, 200 7.
+14
+
+[9] M. Green, J. Schwarz and E. Witten, Supersting theory, Volume 2, CUP.
+[10] M. I. Qureshi and B. Szendr╦¥ oi, Constructing projective var ieties in weighted ∩¼éag
+varieties, arXiv:1008.1947v1, to appear in Bull. London Math. Soc.
+[11] M. I. Qureshi, D.Phil. thesis, University of Oxford, in preparatio n.
+Mathematical Institute, University of Oxford.
+24-29 St GilesΓÇÖ, Oxford, OX1 3LB, United Kingdom.
+qureshi@maths.ox.ac.uk
+szendroi@maths.ox.ac.uk
+15

@@ -1,0 +1,327 @@
+
+==========================================================================================
+### vanStraten_2017_CalabiYau_Operators.txt  (2403 lines)
+--- HEAD (62) ---
+arXiv:1704.00164v1  [math.AG]  1 Apr 2017
+CALABIΓÇôYAU OPERATORS
+DUCO V AN STRATEN
+Abstract. Motivated by mirror symmetry of one-parameter models, an intere sting
+class of Fuchsian di∩¼Çerential operators can be singled out, the so- called CalabiΓÇôYau
+operators, introduced by Almkvist and Zudilin in [7]. They conjecturally determine
+Sp(4)-local systems that underly a Q-VHS with Hodge numbers
+h30 = h21 = h12 = h03 = 1
+and in the best cases they make their appearance as PicardΓÇôFuchs operators of families
+of CalabiΓÇôYau threefolds with h12 = 1 and encode the numbers of rational curves on
+a mirror manifold with h11 = 1. We review some of the striking properties of this
+rich class of operators.
+1. CalabiΓÇôYau operators
+The story of the quintic
+The story of CalabiΓÇôYau operators is connected to the beginnings o f mirror symme-
+try, in particular with the classical paper by Candelas, de la Ossa , Green and
+Parkes [27], which is still an excellent introduction to the subject. The larger story
+how mirror symmetry entered the mathematical community and has shaped a good
+part of present day mathematics has been told in more detail at oth er places, and we
+refer to [123, 149, 155] for nice surveys and [97, 151, 33, 91] for a more comprehensive
+accounts of this ever growing subject. In this paper we can only giv e the barest outline
+as far as relevant for our purpose.
+Let us start with recalling the mysterious calculation with the power s eries
+y0(t) =
+Γê₧Γêæ
+n=0
+(5n)!
+(n!)5tn = 1 + 120t + 113400t2 +... Γêê Z[[t]]
+that appeared in [27]. It represents the unique (normalised) holomo rphic solution to
+the hypergeometric di∩¼Çerential operator
+P := ╬ÿ4 ΓêÆ 55t(╬ÿ + 1
+5)(╬ÿ + 2
+5)(╬ÿ + 3
+5)(╬ÿ + 4
+5) Γêê Q
+[
+t, d
+dt
+]
+,
+where
+╬ÿ :=td
+dt
+denotes the logarithmic derivative with respect to the parameter t. By expressing the
+operator in a new coordinate q, we can bring P to a normal form
+P =╬╕2 5
+K(q)╬╕2, ╬╕ :=q d
+dq,
+This work is entirely supported by DFG Sonderforschungsbereich/ Transregio 45.
+1
+
+2 DUCO V AN STRATEN
+where K(q) is a power series in q. In fact, it is easy to see that this q-coordinate is
+given by
+q =ey1(t)/y 0(t) =t + 770t2 +...,
+where
+y1(t) := log(t)y0(t) +f1(t), f 1(t) ΓêêtQ[[t]]
+is the normalised solution of P that contains a single logarithm. It is easy to compute
+the beginning of the power series expansion of K(q) and write it in the form of a
+Lambert series
+K(q) = 5 +
+Γê₧Γêæ
+--- TAIL (42) ---
+[137] K. Samol, D. van Straten, Dwork congruences and re∩¼éexive polytopes , Ann. Math. Quebec 39,
+(2015), 185 - 203.
+[138] C. Schoen, On ∩¼über products of rational elliptic surfaces with section , Math. Z. 197, no. 2,
+(1988), 177 - 199.
+[139] W. Schmid, Variations of Hodge Structure: The Singularities of the Per iod Mapping, Inventiones
+Math., no. 22, (1973), 211 - 319.
+[140] U. Schmickler-Hirzebruch, Elliptische Fl┬¿ achen ┬¿ uber P1 mit drei Ausnahmefasern und die hyper-
+geometrische Di∩¼Çerentialgleichung , Schriftenreihe des Mathematischen Instituts der Universit┬¿ at
+M┬¿ unster (1985).
+[141] H. Schubert, Die n-dimensionale Verallgemeinerung der Anzahlen f┬¿ ur die vie rpunktig
+ber┬¿ uhrenden Tangenten einer Punktallgemeinen Fl┬¿ achem-ten Grades, Math. Ann. 26, (1886), 52
+- 73.
+[142] N. Sheridan, Homological mirror symmetry for CalabiΓÇôYau hypersurfaces in projective space ,
+Invent. Math. 199 (2015), no. 1, 1 - 186.
+[143] B. Siebert, G. Tian, On quantum cohomology rings of Fano manifolds and a formula o f Vafa
+and Intriligator , Asian J. Math. 1, no. 4, (1997), 679 - 695.
+[144] S. Singh, T. N. Venkataramana, Arithmeticity of Certain Symplectic Hypergeometric Group s,
+Duke Math. J. 163, No. 3,(2014), 591 - 617.
+[145] S. Singh, Arithmeticity of the 4 Monodromy Groups associated to the Ca labiΓÇôYau threefolds, Int.
+Math. Res. Not. 2015, No. 18, (2015), 8874 - 8889.
+[146] J. Steenbrink, Limits of Hodge Structures , Inv. Math 31,(1976), 229 - 257.
+[147] A. Schwarz, V. Vologodsky, Integrality theorems in the theory of topological strings , Nuclear
+Phys. B 821, no. 3, (2009), 506 - 534.
+[148] A. Strominger, S.-T. Yau, E. Zaslow, Mirror Symmetry is T-Duality , Nucl. Phys. B 479, (1996),
+243 - 259.
+[149] R. Thomas, The geometry of mirror symmetry , arXiv:math/0512412 (2005).
+[150] C. Vafa, Topological Mirrors and Quantum Rings , in: Essays on Mirror Manifolds (ed. S.-T.
+Yau), International Press, 96-119, (1992).
+[151] C. Voisin, Symmetrie mirroir , Panorama et synth┬┤ ese, Soc. Math. France, translated as: Mirror
+symmetry, AMS, Providence, RI (1999).
+[152] V. Vologodsky, On the N -Integrality of instanton numbers , arXive:0707.4617 [math.AG]
+(2008).
+[153] E. Witten, Topological sigma models, Comm. Math. Phys. 118 (1988), 353 - 386.
+[154] S.-T. Yau (Editor), Essays on mirror manifolds , Hong Kong: Int. Press. Co., 1992, reprinted
+as: Mirror Symmetry I , AMS, Providence, RI (1998).
+
+CALABIΓÇôYAU OPERATORS 41
+[155] S.-T. Yau and S. Nadis, The shape of inner space. String theory and the geometry of th e Uni-
+versesΓÇÖ hidden dimensions , Basic Books, (2010).
+[156] S. Xambo, Stein Arild Str├╕mme (1951-2014) in memoriam , Eur. Math. Soc, Newsl. 97, (2015),
+9 - 12.
+[157] W. Zudilin, private communication, Oberwolfach, April 2012.
+
+==========================================================================================
+### Doran_Harder_Thompson_2016_Hodge_PicardFuchs.txt  (1700 lines)
+--- HEAD (62) ---
+Symmetry, Integrability and Geometry: Methods and Applications SIGMA 13 (2017), 045, 23 pages
+Hodge Numbers from PicardΓÇôFuchs Equations
+Charles F. DORAN ΓÇá1
+, Andrew HARDER ΓÇá2
+and Alan THOMPSON ΓÇá3ΓÇá4
+ΓÇá1
+Department of Mathematical and Statistical Sciences, 632 CAB, University of Alberta,
+Edmonton, AB, T6G 2G1, Canada
+E-mail: charles.doran@ualberta.ca
+ΓÇá2
+Department of Mathematics, University of Miami, 1365 Memorial Drive, Ungar 515,
+Coral Gables, FL, 33146, USA
+E-mail: a.harder@math.miami.edu
+ΓÇá3
+Mathematics Institute, Zeeman Building, University of Warwick, Coventry, CV4 7AL, UK
+E-mail: a.thompson.8@warwick.ac.uk
+ΓÇá4
+DPMMS, Centre for Mathematical Sciences, University of Cambridge, Wilberforce Road,
+Cambridge, CB3 0WB, UK
+Received January 20, 2017, in final form June 12, 2017; Published online June 18, 2017
+https://doi.org/10.3842/SIGMA.2017.045
+Abstract. Given a variation of Hodge structure over P1 with Hodge numbers (1, 1,..., 1),
+we show how to compute the degrees of the Deligne extension of its Hodge bundles, following
+EskinΓÇôKontsevichΓÇôM┬¿ ollerΓÇôZorich, by using the local exponents of the corresponding PicardΓÇô
+Fuchs equation. This allows us to compute the Hodge numbers of ZuckerΓÇÖs Hodge structure
+on the corresponding parabolic cohomology groups. We also apply this to families of elliptic
+curves, K3 surfaces and CalabiΓÇôYau threefolds.
+Key words: variation of Hodge structures; CalabiΓÇôYau manifolds
+2010 Mathematics Subject Classi∩¼ücation: 14D07; 14D05; 14J32
+1 Introduction
+The goal of this paper is to compute the Hodge numbers of the parabolic cohomology groups of
+a variation of Hodge structure (VHS) in the case where we know the PicardΓÇôFuchs equation.
+In more detail, let us assume thatC is a smooth quasiprojective curve which bears an R-VHS
+of weight k. If V is the underlying local system and j : C Γå¬ΓåÆ C is the embedding of C into its
+smooth completion, then Zucker [31] showed that H1(C,jΓêùV) (which we will call the parabolic
+cohomology of V) bears a pure Hodge structure of weight k + 1. Moreover, Zucker also showed
+that this Hodge structure is closely related to the filtrands of the Leray spectral sequence when
+our VHS comes from a family of manifolds, so one can use the Hodge structure on the parabolic
+cohomology groups to understand the Hodge structure of fibrations and vice versa.
+More recently, following work of Morrison and Walcher [26, 30], interest has arisen in deter-
+mining when the Hodge structure on the parabolic cohomology of specific families of CalabiΓÇôYau
+threefolds admits rational (2, 2) classes, since such classes correspond to possible normal func-
+tions. Morrison and Walcher [26] gave an exciting interpretation of such normal functions of
+families of CalabiΓÇôYau threefolds in terms of D-branes.
+Following this, del Angel, M┬¿ uller-Stach, van Straten, and Zuo [3] sought further examples of
+such normal functions, by studying Hodge structures on the parabolic cohomology of families of
+This paper is a contribution to the Special Issue on Modular Forms and String Theory in honor of Noriko
+Yui. The full collection is available at http://www.emis.de/journals/SIGMA/modular-forms.html
+arXiv:1612.09439v2  [math.AG]  18 Jun 2017
+
+2 C.F. Doran, A. Harder and A. Thompson
+CalabiΓÇôYau threefolds whose underlying VHSΓÇÖs are pull-backs of VHSΓÇÖs on the thrice-punctured
+sphere with b3 = 4; such VHSΓÇÖs with b3 = 4 were classified by Doran and Morgan [12], who
+found 14 cases. They reduced these computations to the computation of the degree of the quasi-
+canonical extension of the Hodge bundles of these VHSΓÇÖs. However, it appears as if the authors
+of [3] were not able to compute these degrees in great generality, thus many entries in their
+tables are left blank. Further progress was made by Holborn and M┬¿ uller-Stach [23], however it
+appears that they were still not able to complete the table from [3]. Some related computations
+of degrees of quasi-canonical extensions of Hodge bundles have also been carried out by Green,
+Griffiths, and Kerr [17].
+Recently, a preprint of Eskin, Kontsevich, M┬¿ oller, and Zorich [13, Section 6] suggested a way
+to compute the degrees of Hodge bundles of R-VHSΓÇÖs of (1, 1,..., 1)-type, when the PicardΓÇô
+--- TAIL (42) ---
+arXiv:1503.07500.
+[12] Doran C.F., Morgan J.W., Mirror symmetry and integral variations of Hodge structure underlying one-
+parameter families of CalabiΓÇôYau threefolds, in Mirror Symmetry. V, AMS/IP Stud. Adv. Math. , Vol. 38,
+Editors J.D. Lewis, S.-T. Yau, N. Yui, Amer. Math. Soc., Providence, RI, 2006, 517ΓÇô537, math.AG/0505272.
+[13] Eskin A., Kontsevich M., Moeller M., Zorich A., Lower bounds for Lyapunov exponents of flat bundles on
+curves, arXiv:1609.01170.
+[14] Filip S., Families of K3 surfaces and Lyapunov exponents, arXiv:1412.1779.
+[15] Fougeron C., Parabolic degrees and Lyapunov exponents for hypergeometric local systems, arXiv:1701.08387.
+
+Hodge Numbers from PicardΓÇôFuchs Equations 23
+[16] Fujino O., A canonical bundle formula for certain algebraic fiber spaces and its applications,Nagoya Math. J.
+172 (2003), 129ΓÇô171.
+[17] Green M., Griffiths P., Kerr M., Some enumerative global properties of variations of Hodge structures,
+Mosc. Math. J. 9 (2009), 469ΓÇô530.
+[18] Griffiths P.A., Periods of integrals on algebraic manifolds. I. Construction and properties of the modular
+varieties, Amer. J. Math. 90 (1968), 568ΓÇô626.
+[19] Griffiths P.A., Periods of integrals on algebraic manifolds. II. Local study of the period mapping, Amer. J.
+Math. 90 (1968), 805ΓÇô865.
+[20] Griffiths P.A., On the periods of certain rational integrals. I, Ann. of Math. 90 (1969), 460ΓÇô495.
+[21] Griffiths P.A., On the periods of certain rational integrals. II, Ann. of Math. 90 (1969), 496ΓÇô541.
+[22] Griffiths P.A., Periods of integrals on algebraic manifolds. III. Some global differential-geometric properties
+of the period mapping, Inst. Hautes ┬┤Etudes Sci. Publ. Math. 38 (1970), 125ΓÇô180.
+[23] Hollborn H., M┬¿ uller-Stach S., Hodge numbers for the cohomology of CalabiΓÇôYau type local systems, in
+Algebraic and Complex Geometry, Springer Proc. Math. Stat. , Vol. 71, Springer, Cham, 2014, 225ΓÇô240,
+arXiv:1302.3047.
+[24] Kappes A., Lyapunov exponents of rank 2-variations of Hodge structures and modular embeddings, Ann.
+Inst. Fourier (Grenoble) 64 (2014), 2037ΓÇô2066, arXiv:1303.1088.
+[25] Miranda R., The basic theory of elliptic surfaces, Dottorato di Ricerca in Matematica, ETS Editrice, Pisa,
+1989.
+[26] Morrison D.R., Walcher J., D-branes and normal functions, Adv. Theor. Math. Phys. 13 (2009), 553ΓÇô598,
+arXiv:0709.4028.
+[27] Narumiya N., Shiga H., The mirror map for a family of K3 surfaces induced from the simplest 3-dimensional
+reflexive polytope, in Proceedings on Moonshine and Related Topics (Montr┬┤ eal, QC, 1999), CRM Proc.
+Lecture Notes, Vol. 30, Amer. Math. Soc., Providence, RI, 2001, 139ΓÇô161.
+[28] Singh S., Arithmeticity of four hypergeometric monodromy groups associated to CalabiΓÇôYau threefolds, Int.
+Math. Res. Not. 2015 (2015), 8874ΓÇô8889, arXiv:1308.4039.
+[29] Singh S., Venkataramana T.N., Arithmeticity of certain symplectic hypergeometric groups, Duke Math. J.
+163 (2014), 591ΓÇô617, arXiv:1208.6460.
+[30] Walcher J., Extended holomorphic anomaly and loop amplitudes in open topological string, Nuclear Phys. B
+817 (2009), 167ΓÇô207, arXiv:0705.4098.
+[31] Zucker S., Hodge theory with degenerating coefficients. L2 cohomology in the Poincar┬┤ e metric, Ann. of
+Math. 109 (1979), 415ΓÇô476.
+
+==========================================================================================
+### Bastian_etal_2023_Quantized_Periods_Boundary.txt  (7760 lines)
+--- HEAD (62) ---
+Beyond Large Complex Structure: Quantized Periods
+and Boundary Data for One-Modulus Singularities
+Brice Bastian, Damian van de Heisteeg ,2 Lorenz Schlechter1
+1 Institute for Theoretical Physics, Utrecht University
+Princetonplein 5, 3584 CC Utrecht, The Netherlands
+2 Center of Mathematical Sciences and Applications, Harvard University
+20 Garden Street, Cambridge, MA 02138, USA
+Abstract
+We study periods in an integral basis near all possible singularities in one-dimensional
+complex structure moduli spaces of Calabi-Yau threefolds. Near large complex structure
+points these asymptotic periods are well understood in terms of the topological data
+of the mirror Calabi-Yau manifold. The aim of this work is to characterize the period
+data near other boundaries in moduli space such as conifold and K-points. Using results
+from Hodge theory, we provide the general form of these periods in a quantized three-
+cycle basis. Based on these periods we compute the prepotential and related physical
+couplings of the underlying supergravity theory. Moreover, we elucidate the meaning of
+the model-dependent coefficients that appear in these expressions: these can be identified
+with certain topological and arithmetic numbers associated to the singular geometry at
+the moduli space boundary. We illustrate our findings by studying a wide set of examples.
+brice_bastian@hotmail.com, dvandeheisteeg@fas.harvard.edu,
+l.k.schlechter@uu.nl
+arXiv:2306.01059v1  [hep-th]  1 Jun 2023
+
+Contents
+1 Introduction 2
+2 Review on Calabi-Yau Periods 4
+2.1 Analytic perspective: Picard-Fuchs systems and transition matrices . . . . . . . 4
+2.2 Hodge-theoretic perspective (1): nilpotent orbits and mixed Hodge structures . . 11
+2.3 Hodge-theoretic perspective (2): integral basis and coordinates . . . . . . . . . . 15
+3 Physical summary: prepotentials and couplings 22
+3.1 Large complex structure points . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+3.2 Conifold points . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+3.3 K-points . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+4 Construction of periods in an integral basis 35
+4.1 Large complex structure points . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+4.2 Conifold points . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40
+4.3 K-points . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 45
+5 Observations and interpretation of boundary data 51
+5.1 Semisimple monodromy factors . . . . . . . . . . . . . . . . . . . . . . . . . . . 51
+5.2 Conifold points . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 56
+5.3 K-points . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 60
+6 Geometric examples of integral periods 63
+6.1 Hypergeometric examples . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 64
+6.2 Other examples . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 76
+7 Conclusions 85
+A Review of 4d supergravity theories 86
+B L-function values and modular forms 89
+C Instanton map formulation of periods 91
+C.1 Constraints on the instanton map . . . . . . . . . . . . . . . . . . . . . . . . . . 91
+C.2 Conifold points in hypergeometric models . . . . . . . . . . . . . . . . . . . . . . 92
+C.3 K-points in hypergeometric models . . . . . . . . . . . . . . . . . . . . . . . . . 92
+D Transition matrices between moduli space patches 93
+1
+
+1 Introduction
+Effective field theories arising from compactifications of string theory vary over scalar field
+spaces that often extend across a number of distinct phases. In a given phase one may typically
+compute physical couplings as expansion series around a singularity. However, these expan-
+sions break down as one passes from one phase to another, signaling the emergence of a dual
+description taking over. In order to get a complete picture of the resulting landscape of effective
+field theories, one is thus required to carefully examine each of the phases in the field space.
+In this work we consider 4d N = 2 (and N = 1) supergravity theories obtained from Type
+--- TAIL (42) ---
+[69] A. A. Beilinson, ΓÇ£Higher regulators and values of l-functions,ΓÇ¥ Journal of Soviet
+Mathematics 30 no. 2, (Jul, 1985) 2036ΓÇô2070. https://doi.org/10.1007/BF02105861.
+[70] W.-C. W. Li, L. Long, F.-T. Tu, et al., ΓÇ£Computing special l-values of certain modular
+forms with complex multiplication,ΓÇ¥ SIGMA. Symmetry, Integrability and Geometry:
+Methods and Applications 14 (2018) 090.
+99
+
+[71] N. Yui, ΓÇ£Update on the modularity of calabi-yau varieties,ΓÇ¥ Calabi-Yau varieties and
+mirror symmetry, 306-362 (2003) (01, 2003) .
+[72] S. Cynk and C. Meyer, ΓÇ£Modular calabiΓÇôyau threefolds of level eight,ΓÇ¥ International
+Journal of Mathematics 18 (2005) 331ΓÇô347.
+[73] S. Bloch, R. de Jong, and E. C. Sert┬¿ oz, ΓÇ£Computing heights via limits of hodge
+structures,ΓÇ¥ 2023.
+[74] J. A. Carlson, ΓÇ£Extensions of mixed hodge structures,ΓÇ¥ 1980.
+[75] P. A. Griffiths, ΓÇ£Periods of integrals on algebraic manifolds. I: Construction and
+properties of the modular varieties,ΓÇ¥ Am. J. Math. 90 (1968) 568ΓÇô626.
+[76] G. Ceresa and A. Collino, ΓÇ£Some remarks on algebraic equivalence of cycles.,ΓÇ¥ Pacific
+Journal of Mathematics 105 no. 2, (1983) 285 ΓÇô 290.
+[77] S. Bloch, ΓÇ£Algebraic cycles and values of L-functions II,ΓÇ¥ Duke Mathematical Journal 52
+no. 2, (1985) 379 ΓÇô 397. https://doi.org/10.1215/S0012-7094-85-05219-6 .
+[78] A. Schwarz, V. Vologodsky, and J. Walcher, ΓÇ£Integrality of Framing and Geometric
+Origin of 2-functions,ΓÇ¥ arXiv:1702.07135 [math.AG].
+[79] R. Jefferson and J. Walcher, ΓÇ£Monodromy of Inhomogeneous Picard-Fuchs Equations,ΓÇ¥
+Commun. Num. Theor. Phys. 08 (2014) 1ΓÇô40, arXiv:1309.0490 [hep-th].
+[80] C. F. Doran, A. Harder, and A. Thompson, ΓÇ£Mirror symmetry, tyurin degenerations and
+fibrations on calabi-yau manifolds,ΓÇ¥ 2016.
+[81] L. Katzarkov and V. Przyjalkowski, ΓÇ£Generalized homological mirror symmetry and
+cubics,ΓÇ¥ Proceedings of the Steklov Institute of Mathematics 264 (2009) 87ΓÇô95.
+[82] D. R. Morrison, Chapter VI. THE CLEMENS-SCHMID EXACT SEQUENCE AND
+APPLICATIONS, pp. 101ΓÇô120. Princeton University Press, Princeton, 1984.
+https://doi.org/10.1515/9781400881659-007.
+[83] R. Livne, ΓÇ£Motivic orthogonal two-dimensional representations of gal( Q/Q),ΓÇ¥ Israel
+Journal of Mathematics 92 (1995) 149ΓÇô156.
+[84] N. D. Elkies and M. Sch┬¿ utt, ΓÇ£Modular forms and k3 surfaces,ΓÇ¥ Advances in Mathematics
+240 (2013) 106ΓÇô131.
+https://www.sciencedirect.com/science/article/pii/S0001870813000728.
+[85] T. LMFDB Collaboration, ΓÇ£The L-functions and modular forms database.ΓÇ¥
+https://www.lmfdb.org, 2023. [Online; accessed 27 April 2023].
+[86] C. Meyer, A dictionary of modular threefolds . PhD thesis, Mainz, 2005.
+[87] B┬¿ onisch, Kilian and Golyshev, Vasily and Klemm, Albrecht, ΓÇ£Fibering out Calabi-Yau
+Motives,ΓÇ¥ To appear .
+100

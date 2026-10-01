@@ -132,6 +132,13 @@ def make_tasks_handler(bindings: dict):
                 goal = tasks_mgr.create_goal(title=payload.get("title", ""), description=payload.get("description", ""),
                                              owner_agent_id=payload.get("owner_agent_id", ""), goal_id=payload.get("goal_id"))
                 _emit("goal_created", goal.owner_agent_id, {"goal_id": goal.goal_id, "title": goal.title})
+                try:
+                    bindings["history"].append(
+                        goal.goal_id, "goal_created",
+                        agent_id=payload.get("owner_agent_id", "portal"),
+                        text=goal.title[:200])
+                except Exception:  # noqa: BLE001 — non-fatal
+                    pass
                 return {"ok": True, "goal": goal.to_meta()}
             if op == "list_goals":
                 goals = []
@@ -184,7 +191,8 @@ def make_chat_board_handler(bindings: dict):
             op = clean.get("op")
             if op == "post":
                 r = chat.post(author_agent_id=clean.get("author_agent_id", ""), text=clean.get("text", ""),
-                              tags=clean.get("tags"), to_agent_id=clean.get("to_agent_id", ""))
+                              tags=clean.get("tags"), to_agent_id=clean.get("to_agent_id", ""),
+                              goal_id=clean.get("goal_id", ""))
                 return {"ok": True, **r}
             if op == "get":
                 return {"ok": True, "messages": [m.to_dict() for m in chat.get(clean.get("limit"))]}
@@ -194,6 +202,102 @@ def make_chat_board_handler(bindings: dict):
                 r = chat.clear(scope=clean.get("scope", "all")); events.append("chat_cleared", "", r)
                 return {"ok": True, **r}
             raise SocialError(f"unknown chat_board op {op!r}", code="bad_request")
+        except SocialError as exc:
+            return exc.as_payload()
+    return handler
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# history — per-goal chat/change memory (history/goal.json)
+# ═══════════════════════════════════════════════════════════════════════════
+def make_history_handler(bindings: dict):
+    history = bindings["history"]
+
+    def handler(payload: dict, context: dict) -> dict:
+        try:
+            clean = {k: v for k, v in payload.items() if v is not None}
+            op = clean.get("op")
+            goal_id = clean.get("goal_id", "")
+            if op == "append":
+                r = history.append(
+                    goal_id=goal_id, kind=clean.get("kind", ""),
+                    agent_id=clean.get("agent_id", ""),
+                    task_id=clean.get("task_id", ""),
+                    text=clean.get("text", ""),
+                    **{k: v for k, v in clean.items()
+                       if k not in ("op", "goal_id", "kind", "agent_id",
+                                    "task_id", "text", "graph", "encoder",
+                                    "limit")})
+                return {"ok": True, **r}
+            if op == "read":
+                return {"ok": True, "memory": history.read(goal_id)}
+            if op == "events":
+                return {"ok": True,
+                        "events": history.events(goal_id, clean.get("limit"))}
+            if op == "agent":
+                return {"ok": True, "events": history.agent_events(
+                    goal_id, clean.get("agent_id", ""), clean.get("limit"))}
+            if op == "excerpt":
+                return {"ok": True, "excerpt": history.memory_excerpt(
+                    goal_id, clean.get("agent_id", ""),
+                    int(clean.get("limit", 8) or 8))}
+            if op == "clear":
+                r = history.append(goal_id, "system", agent_id="portal",
+                                   text="goal history cleared by portal")
+                return {"ok": True, **r}
+            raise SocialError(f"unknown history op {op!r}",
+                              code="bad_request")
+        except SocialError as exc:
+            return exc.as_payload()
+    return handler
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# memory — per-agent memory: GOAL-SCOPED + global, mirrored into the
+#          agent's own ManyAgents/<id>/chat_history folder
+# ═══════════════════════════════════════════════════════════════════════════
+def make_memory_handler(bindings: dict):
+    memory = bindings["goal_memory"]   # GoalAgentMemory (goal-scoped + sync)
+
+    def handler(payload: dict, context: dict) -> dict:
+        try:
+            clean = {k: v for k, v in payload.items() if v is not None}
+            op = clean.get("op")
+            agent_id = clean.get("agent_id", "")
+            goal_id = clean.get("goal_id", "")
+            if op == "append":
+                r = memory.append(
+                    agent_id=agent_id, kind=clean.get("kind", ""),
+                    goal_id=goal_id,
+                    task_id=clean.get("task_id", ""),
+                    text=clean.get("text", ""),
+                    **{k: v for k, v in clean.items()
+                       if k not in ("op", "agent_id", "kind", "goal_id",
+                                    "task_id", "text", "graph", "encoder",
+                                    "limit")})
+                return {"ok": True, **r}
+            if op == "read":
+                return {"ok": True,
+                        "memory": memory.read_merged(agent_id, goal_id)}
+            if op == "excerpt":
+                return {"ok": True, "excerpt": memory.memory_excerpt(
+                    agent_id, goal_id, int(clean.get("limit", 6) or 6))}
+            if op == "pull":
+                # pull db memory INTO the agent's chat_history folder
+                return memory.pull_into_agent_folder(agent_id, goal_id)
+            if op == "push":
+                # push the agent's local chat_history back into the db
+                if not goal_id:
+                    raise SocialError(
+                        "memory push requires goal_id", code="bad_request")
+                return memory.push_from_agent_folder(agent_id, goal_id)
+            if op == "sync_status":
+                return {"ok": True,
+                        **memory.sync_status(agent_id, goal_id)}
+            if op == "delete":
+                memory.delete(agent_id, goal_id)
+                return {"ok": True, "deleted": agent_id}
+            raise SocialError(f"unknown memory op {op!r}", code="bad_request")
         except SocialError as exc:
             return exc.as_payload()
     return handler
@@ -245,7 +349,7 @@ def _top3(capacity: dict) -> list[dict]:
 def make_discover_handler(bindings: dict):
     dataset = bindings["dataset"]
     tasks_mgr = bindings["tasks"]
-    swarm = bindings["swarm"]
+    swarm = bindings.get("swarm")       # absent in social-only constructions
     chat = bindings["chat"]
 
     def handler(payload: dict, context: dict) -> dict:
@@ -285,7 +389,7 @@ def make_discover_handler(bindings: dict):
             if op == "goal_detail":
                 goal = tasks_mgr.get_goal(payload.get("goal_id", ""))
                 out = goal.to_meta(); out["tasks"] = [t.to_meta() for t in tasks_mgr.list_tasks(goal.goal_id)]
-                return out
+                return {"ok": True, "goal": out}
             raise SocialError(f"unknown discover op {op!r}", code="bad_request")
         except SocialError as exc:
             return exc.as_payload()
@@ -295,7 +399,7 @@ def make_discover_handler(bindings: dict):
 # ── command ─────────────────────────────────────────────────────────────────
 def make_command_handler(bindings: dict):
     tasks_mgr = bindings["tasks"]
-    swarm = bindings["swarm"]
+    swarm = bindings.get("swarm")       # absent in social-only constructions
     chat = bindings["chat"]
 
     def handler(payload: dict, context: dict) -> dict:
@@ -303,6 +407,12 @@ def make_command_handler(bindings: dict):
             op = payload.get("op")
             if op == "goal":
                 goal = tasks_mgr.create_goal(title=payload.get("title", ""), description=payload.get("description", ""))
+                try:
+                    bindings["history"].append(
+                        goal.goal_id, "goal_created",
+                        agent_id="portal", text=goal.title[:200])
+                except Exception:  # noqa: BLE001 — non-fatal
+                    pass
                 return {"ok": True, "goal": goal.to_meta()}
             if op == "task":
                 task = tasks_mgr.create_task(goal_id=payload.get("goal_id", ""), title=payload.get("title", ""),
@@ -310,11 +420,30 @@ def make_command_handler(bindings: dict):
                                              assignee_agent_id=payload.get("agent_id", ""), author_agent_id="portal")
                 return {"ok": True, "task": task.to_meta()}
             if op == "instruct":
-                return swarm.instruct(agent_id=payload.get("agent_id", ""),
-                                      instruction=payload.get("instruction", ""), goal_id=payload.get("goal_id"))
+                res = swarm.instruct(agent_id=payload.get("agent_id", ""),
+                                     instruction=payload.get("instruction", ""), goal_id=payload.get("goal_id"))
+                gid = (res or {}).get("goal_id") or payload.get("goal_id") or ""
+                if gid:
+                    try:
+                        bindings["history"].append(
+                            gid, "user_instruction",
+                            agent_id=payload.get("agent_id", ""),
+                            text=payload.get("instruction", "")[:300])
+                    except Exception:  # noqa: BLE001 — non-fatal
+                        pass
+                # the agent's OWN memory remembers the user's instruction
+                if payload.get("agent_id"):
+                    try:
+                        bindings["memory"].append(
+                            payload.get("agent_id", ""), "instruction",
+                            goal_id=gid, text=payload.get("instruction", "")[:300])
+                    except Exception:  # noqa: BLE001 — non-fatal
+                        pass
+                return {"ok": True, **res}
             if op == "board":
                 post_payload = {"op": "post", "author_agent_id": payload.get("author_agent_id", ""),
-                                "text": payload.get("text", ""), "to_agent_id": payload.get("to_agent_id", "")}
+                                "text": payload.get("text", ""), "to_agent_id": payload.get("to_agent_id", ""),
+                                "goal_id": payload.get("goal_id", "")}
                 tags = payload.get("tags")
                 if tags is not None: post_payload["tags"] = tags
                 r = chat.post(**{k: v for k, v in post_payload.items() if k != "op"})
@@ -338,9 +467,13 @@ def make_command_handler(bindings: dict):
 
 # ── monitor ─────────────────────────────────────────────────────────────────
 def make_monitor_handler(bindings: dict):
-    swarm = bindings["swarm"]
+    swarm = bindings.get("swarm")       # absent in social-only constructions
 
     def handler(payload: dict, context: dict) -> Any:
+        if swarm is None:
+            return {"ok": False, "error": "not_connected",
+                    "message": "swarm not available — run inside the "
+                               "Multi Agent platform"}
         since = int(payload.get("since", 0) or 0)
         live = bool(payload.get("live", False))
         timeout_s = float(payload.get("timeout_s", 0) or 0)
@@ -353,14 +486,40 @@ def make_monitor_handler(bindings: dict):
 
 # ── swarm ───────────────────────────────────────────────────────────────────
 def make_swarm_handler(bindings: dict):
-    swarm = bindings["swarm"]
+    swarm = bindings.get("swarm")       # absent in social-only constructions
 
     def handler(payload: dict, context: dict) -> dict:
+        if swarm is None:
+            return {"ok": False, "error": "not_connected",
+                    "message": "swarm not available — run inside the "
+                               "Multi Agent platform"}
         try:
             op = payload.get("op")
+            if op == "templates":
+                return {"ok": True, "templates": swarm.template_store.list()}
+            if op == "template_get":
+                return {"ok": True, "template": swarm.template_store.get(payload.get("template_id"))}
+            if op == "template_save":
+                return {"ok": True, "template": swarm.template_store.save(payload.get("template"))}
+            if op == "template_delete":
+                swarm.template_store.delete(payload.get("template_id"))
+                return {"ok": True}
             if op == "start":
-                return swarm.start(goal_title=payload.get("goal", ""), instructions=payload.get("instructions", ""),
-                                   agent_ids=payload.get("agent_ids"), goal_id=payload.get("goal_id"))
+                res = swarm.start(goal_title=payload.get("goal", ""),
+                                  instructions=payload.get("instructions", ""),
+                                  agent_ids=payload.get("agent_ids"),
+                                  goal_id=payload.get("goal_id"),
+                                  template_id=payload.get("template_id"))
+                gid = (res or {}).get("goal_id") or ""
+                if gid:
+                    try:
+                        bindings["history"].append(
+                            gid, "user_instruction",
+                            agent_id="portal",
+                            text=payload.get("instructions", "")[:300])
+                    except Exception:  # noqa: BLE001 — non-fatal
+                        pass
+                return {"ok": True, **res}
             if op == "stop":
                 return swarm.stop()
             if op == "status":
@@ -368,6 +527,8 @@ def make_swarm_handler(bindings: dict):
             if op == "addresses":
                 return {"ok": True, "addresses": swarm.agent_addresses()}
             raise SocialError(f"unknown swarm op {op!r}", code="bad_request")
+        except ValueError as exc:
+            return {"ok": False, "error": str(exc)}
         except SocialError as exc:
             return exc.as_payload()
     return handler
@@ -375,17 +536,22 @@ def make_swarm_handler(bindings: dict):
 
 # ── settings ────────────────────────────────────────────────────────────────
 def make_settings_handler(bindings: dict):
-    settings = bindings["settings"]
-    swarm = bindings["swarm"]
+    settings = bindings.get("settings")
+    swarm = bindings.get("swarm")
 
     def handler(payload: dict, context: dict) -> dict:
+        if settings is None:
+            return {"ok": False, "error": "not_connected",
+                    "message": "settings not available — run inside the "
+                               "Multi Agent platform"}
         try:
             op = payload.get("op")
             if op == "get":
                 return {"ok": True, "settings": settings.all()}
             if op == "set":
                 updated = settings.update(payload.get("settings") or {})
-                swarm.apply_settings()
+                if swarm is not None:
+                    swarm.apply_settings()
                 return {"ok": True, "settings": updated}
             raise SocialError(f"unknown settings op {op!r}", code="bad_request")
         except SocialError as exc:
