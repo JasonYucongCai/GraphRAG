@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>IWS · Scientific Infrastructure Graph</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="IWS Scientific Infrastructure home">
+      <span class="brand-mark">SI</span>
+      <span class="brand-copy">
+        <strong>IWS</strong>
+        <span>Scientific Infrastructure</span>
+      </span>
+    </a>
+    <div class="topbar-meta">
+      <span class="protocol-badge">SL_V3.0.9</span>
+      <span id="connection-status" class="connection-status">Connecting to corpus…</span>
+    </div>
+  </header>
+
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+  <main class="workspace">
+    <aside class="left-panel panel">
+      <section class="local-graph-section">
+        <div class="section-heading">
+          <span class="eyebrow">02 / EXPLORE</span>
+          <h2>Graph scope</h2>
+        </div>
+        <div class="scope-switch" role="group" aria-label="Graph scope">
+          <button id="scope-global" type="button" class="scope-button" aria-pressed="false">Global</button>
+          <button id="scope-local" type="button" class="scope-button active" aria-pressed="true">Local</button>
+        </div>
+        <form id="graph-form" class="graph-form">
+          <label for="anchor-id">Anchor SI_ID or exact title</label>
+          <input id="anchor-id" name="anchor" type="text" spellcheck="false" required>
+
+          <div class="select-grid">
+            <label>
+              Level
+              <select id="depth" name="depth">
+                <option value="1" selected>Level 1</option>
+                <option value="2">Level 2</option>
+                <option value="3">Level 3</option>
+              </select>
+            </label>
+            <label>
+              Map kind
+              <select id="map-kind" name="kind">
+                <option value="all" selected>All</option>
+                <option value="source">Source Map</option>
+                <option value="content">Content Map</option>
+                <option value="unspecified">Unspecified</option>
+              </select>
+            </label>
+          </div>
+          <label for="direction">Traversal direction</label>
+          <select id="direction" name="direction">
+            <option value="both" selected>Outgoing + incoming</option>
+            <option value="outgoing">Outgoing only</option>
+            <option value="incoming">Incoming only</option>
+          </select>
+          <button type="submit" class="primary-button">Build local graph</button>
+        </form>
+        <p class="hint">Direction controls node discovery; arrows always show the authored SI direction. Selecting a node never rebuilds the graph.</p>
+        <div class="node-browser">
+          <label for="node-filter">Corpus nodes</label>
+          <input id="node-filter" type="search" placeholder="Filter title, SI_ID, or id_i" autocomplete="off">
+          <div id="node-count" class="node-count" aria-live="polite"></div>
+          <div id="node-list" class="node-list" role="listbox" aria-label="SI documents"></div>
+        </div>
+        <div class="search-results-wrap">
+          <label for="search-query">Search SI corpus</label>
+          <form id="search-form" class="search-form">
+            <div class="search-row">
+              <input id="search-query" type="search" placeholder="Keywords or FTS5 query" autocomplete="off">
+              <button type="submit" class="icon-button" aria-label="Search corpus">Search</button>
+            </div>
+          </form>
+          <div id="search-results" class="search-results" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="legend-section">
+        <span class="eyebrow">MAP EVIDENCE</span>
+        <div class="legend-item"><span class="legend-dot source"></span>Source Map</div>
+        <div class="legend-item"><span class="legend-dot content"></span>Content Map</div>
+        <div class="legend-item"><span class="legend-dot unspecified"></span>Unspecified map</div>
+        <p class="hint">Arrows retain the authored SI direction. Traversal direction controls discovery only.</p>
+      </section>
+    </aside>
+
+    <section class="graph-panel panel" aria-label="Knowledge graph visualization">
+      <div class="graph-toolbar">
+        <div>
+          <span class="eyebrow">IWS KNOWLEDGE GRAPH</span>
+          <h2 id="graph-title">Global SI graph</h2>
+        </div>
+        <div id="graph-summary" class="graph-summary">Loading corpus…</div>
+      </div>
+      <div class="graph-controls" role="toolbar" aria-label="Graph visualization controls">
+        <div class="viz-switch" role="group" aria-label="Visualization mode">
+          <button id="viz-svg" type="button" class="viz-button active" aria-pressed="true">SVG</button>
+          <button id="viz-interactive" type="button" class="viz-button" aria-pressed="false">Interactive</button>
+          <button id="viz-mermaid" type="button" class="viz-button" aria-pressed="false">Mermaid</button>
+        </div>
+        <button id="btn-center-selected" type="button" class="tool-button" title="Rebuild the local graph around the selected SI document and center it" disabled>◎ Center selected</button>
+        <div class="zoom-controls" role="group" aria-label="Graph zoom controls">
+          <button id="btn-zoom-out" type="button" class="tool-button" aria-label="Zoom out" title="Zoom out">−</button>
+          <button id="btn-zoom-in" type="button" class="tool-button" aria-label="Zoom in" title="Zoom in">+</button>
+          <button id="btn-fit" type="button" class="tool-button">Fit</button>
+        </div>
+        <button id="btn-reheat" type="button" class="tool-button" title="Restart the force-directed layout">Reheat</button>
+        <button id="btn-download-svg" type="button" class="tool-button">Download SVG</button>
+        <button id="btn-download-mermaid" type="button" class="tool-button" hidden>Download Mermaid</button>
+        <span id="simulation-status" class="simulation-status" role="status">Preparing graph…</span>
+      </div>
+      <div id="graph-stage" class="graph-stage">
+        <svg id="graph-svg" viewBox="0 0 1000 700" role="img" aria-label="Directed graph of SI documents">
+          <defs>
+            <marker id="arrowhead" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
+              <path d="M0,0 L9,4 L0,8 Z"></path>
+            </marker>
+          </defs>
+          <g id="graph-world">
+            <g id="edge-layer"></g>
+            <g id="node-layer"></g>
+          </g>
+        </svg>
+        <div id="graph-empty" class="empty-state" hidden>
+          <span class="empty-mark">SI</span>
+          <strong>No graph data yet</strong>
+          <span>Search for an SI entry or choose a local-map anchor.</span>
+        </div>
+        <div id="node-tooltip" class="node-tooltip" role="tooltip" hidden></div>
+      </div>
+      <div id="mermaid-panel" class="mermaid-panel" hidden>
+        <div class="mermaid-heading">
+          <strong>Offline Mermaid source</strong>
+          <span id="mermaid-summary" class="hint"></span>
+        </div>
+        <pre id="mermaid-output" class="mermaid-output" aria-label="Mermaid relationship source"></pre>
+      </div>
+      <div class="graph-footnote">
+        Labels are decluttered until zoomed in; hover for SI details. Local levels are hop neighborhoods, not a strict tree. Drag nodes, drag blank space to pan, and use the wheel or zoom controls to navigate.
+      </div>
+    </section>
+
+    <aside class="right-panel panel">
+      <div class="section-heading">
+        <span class="eyebrow">03 / INSPECT</span>
+        <h2>SI document</h2>
+      </div>
+      <div id="document-detail" class="document-detail">
+        <div class="detail-placeholder">
+          <span class="placeholder-line"></span>
+          <span class="placeholder-line short"></span>
+          <p>Select a graph node or search result to inspect its SI record.</p>
+        </div>
+      </div>
+      <section class="edge-evidence">
+        <div class="section-heading">
+          <span class="eyebrow">SI MAP EVIDENCE</span>
+          <h3 id="edge-context-title">Visible relationships</h3>
+        </div>
+        <div id="edge-list" class="edge-list">
+          <p class="hint">Edges in the current local graph will appear here.</p>
+        </div>
+        <details id="unresolved-section" class="unresolved-section">
+          <summary>Unresolved declarations <span id="unresolved-count">0</span></summary>
+          <div id="unresolved-list" class="unresolved-list"></div>
+        </details>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span>Read-only graph view · SI SQLite remains the source of truth</span>
+    <span id="corpus-count">— documents</span>
+  </footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>

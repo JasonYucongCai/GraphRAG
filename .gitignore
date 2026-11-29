@@ -1,0 +1,34 @@
+# Rust build output. Keep Cargo.lock tracked for reproducible builds.
+/_tools/target/
+
+# Temporary/editor output and logs generated under the tool crate.
+/_tools/**/*.log
+/_tools/**/*.tmp
+/_tools/**/*.temp
+/_tools/**/*.bak
+/_tools/**/*.swp
+/_tools/**/*~
+
+# A copied corpus and its SQLite sidecars are local data, not source artifacts.
+corpus.sqlite
+corpus.sqlite-wal
+corpus.sqlite-shm
+corpus.sqlite-journal
+/*.sqlite
+/*.sqlite3
+/*.db
+/*.sqlite-wal
+/*.sqlite-shm
+/*.sqlite-journal
+/*.db-wal
+/*.db-shm
+/*.db-journal
+/_tools/*.sqlite
+/_tools/*.sqlite3
+/_tools/*.db
+/_tools/*.sqlite-wal
+/_tools/*.sqlite-shm
+/_tools/*.sqlite-journal
+/_tools/*.db-wal
+/_tools/*.db-shm
+/_tools/*.db-journal
