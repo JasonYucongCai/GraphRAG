@@ -1,0 +1,327 @@
+
+==========================================================================================
+### Schuett_2011_Modularity_Maschke_Octic.txt  (741 lines)
+--- HEAD (62) ---
+arXiv:1112.0405v2  [math.AG]  20 Jan 2012
+MODULARITY OF MASCHKEΓÇÖS OCTIC AND CALABI-YAU THREEFOLD
+MATTHIAS SCH ┬¿UTT
+Abstract. We prove the modularity of MaschkeΓÇÖs octic and two Calabi-Yau threefolds derived
+from it as double octic and quotient thereof by a suitable Heisenberg group, as conjectured by
+Bini and van Geemen. The proofs rely on automorphisms of the varie ties and isogenies of K3
+surfaces.
+1. Introduction
+In their paper [BvG], Bini and van Geemen study MaschkeΓÇÖs octic surf ace S and two Calabi-
+Yau threefolds X and Y which arise as double covering of P3 branched along S and quotient
+thereof by a suitable Heisenberg group. Thanks to the huge autom orphism group of S, Bini
+and van Geemen are able to decompose the cohomology of either var iety into small pieces, each
+of dimension 1, 2 or 3. The decomposition works over Q (for S and Y ) or Q(i) where i2 = ΓêÆ1
+(for X). This leads to the problem of the corresponding Galois representa tions. The aim of
+this note is to prove their modularity, as conjectured by Bini and va n Geemen.
+Throughout the paper we employ the notation from [BvG], see 1.4 fo r a brief account.
+Particularly we are concerned with the following modular forms with no tation from [MFIV]
+indicating the level:
+f 120 weight 4; f 15C, f 24b, f120E weight 2
+(see [MFIV] or [BvG, 7.2] for Fourier coe∩¼âcients). The associated c ompatible systems of Γäô-adic
+Galois representations are denoted by Vf,Γäô. In detail we prove the following:
+1.1. Theorem. MaschkeΓÇÖs double octic X is modular over Q. Its third cohomological Galois
+representation decomposes as
+H 3
+┬┤ et(X, QΓäô) Γê╝= Vf 120,Γäô Γèò Vf 120E,Γäô(ΓêÆ1)32 Γèò (Vf 120E,Γäô(ΓêÆ1) Γèù ╧çΓêÆ1)18 Γèò Vf 24B,Γäô(ΓêÆ1)36
+Γèò(Vf 24B,Γäô(ΓêÆ1) Γèù ╧çΓêÆ1)18 Γèò Vf 15C,Γäô(ΓêÆ1)27 Γèò (Vf 15C,Γäô(ΓêÆ1) Γèù ╧çΓêÆ1)18
+where ╧çΓêÆ1 denotes the quadratic Dirichlet character of conductor 4.
+1.2. Theorem. The Calabi-Yau threefold Y is modular over Q. Its third cohomological Galois
+representation decomposes as
+H 3
+┬┤ et(Y, QΓäô) Γê╝= Vf 120,Γäô Γèò Vf 120E,Γäô(ΓêÆ1)5 Γèò Vf 24B,Γäô(ΓêÆ1)9.
+Date: December 30, 2011.
+1
+
+2 MATTHIAS SCH ┬¿UTT
+1.3. Theorem. MaschkeΓÇÖs octicS is modular over Q. Its transcendental Galois representation
+decomposes as
+TS,Γäô Γê╝= (Vf 15,Γäô)5 Γèò (Sym2Vf 1200,Γäô Γèù ╧çΓêÆ15)18 Γèò (Sym2Vf 1200,Γäô Γèù ╧ç15)12
+for the weight 3 form f 15 of level 15 from [S, Table 2] and the newform f 1200 Γêê S2(╬ô 0(1200), ╧ç3)
+speci∩¼üed in 4.12. The quadratic characters ╧ç3, ╧ç15, ╧çΓêÆ15 are Legendre symbols as indicated in
+the subscript.
+The proof of Theorem 1.2 is given in section 2. It builds on e∩¼Çective (an d feasible) explicit
+methods for two-dimensional Galois representations, combined wit h the use of involutions on Y .
+Section 3 proceeds with the proof of Theorem 1.1, using similar techn iques. A notable di∩¼Çerence
+is that we ∩¼ürst have to prove that the cohomological Galois represe ntation decomposes into 2-
+dimensional pieces over Q. Here again automorphisms of X play a crucial role. The note
+concludes with the proof of Theorem 1.3 in section 4. It proceeds by relating S to a product of
+an elliptic Q-curve E and one of its conjugates through various quotient maps of K3 sur faces
+and eventually a Shioda-Inose structure as elaborated in [GS]. The n this Q-curve is modular
+with associated newform f 1200, and we verify the claimed equality. As a by-product we also
+deduce the modularity of the K3 surfaces involved in this construct ion, and of another K3
+surface related to E by [GS] (see Remark 4.14).
+1.4. Notation and Set-up. MaschkeΓÇÖs octic is de∩¼üned by the homogeneous equation
+S =
+{ 3Γêæ
+i=0
+x8
+i + 14
+Γêæ
+i<j
+x4
+i x4
+--- TAIL (42) ---
+det Sym2Vf 1200,Γäô = ╧ç3 ╧ç3
+Γäô .
+Then one checks that also the irrational eigenvalues of TΓäô and Sym 2 Vf 1200,Γäô are related by the
+character ╧ç15 (as they should be since we have two absolutely irreducible Galois repr esentations
+over Q). Thus we deduce
+TΓäô Γê╝
+= (Sym2Vf 1200,Γäô) Γèù ╧ç15.(9)
+By [BvG, 5.7] and (7), we know that
+TS,Γäô = (Vf 15,Γäô)5 Γèò (TΓäô Γèù ╧çΓêÆ1)18 Γèò T 12
+Γäô .
+Together with (9) this combines to the statement of Theorem 1.3. Γûí
+4.14. Remark. Note that the above argument proves in particular the modularity o f the K3
+surfaces S1, . . . , S5 and X over Q. For instance we obtain
+T (X)Γäô Γê╝= (Sym2Vf 1200,Γäô) Γèù ╧çΓêÆ15.
+
+16 MATTHIAS SCH ┬¿UTT
+Acknowledgements. Thanks to Gilberto Bini and Bert van Geemen for the detailed d iscussions
+which lead to this paper, and to the referee for many helpful c omments. Partial support from ERC
+through StG 279723 (SURF ARI) is gratefully acknowledged.
+References
+[BvG] G. Bini, B. van Geemen, Geometry and Arithmetic of MaschkeΓÇÖs Calabi-Yau Threefold , preprint (2011),
+arXiv:1110.0106.
+[GS] A. Garbagnati, M. Sch┬¿ utt, Enriques Surfaces - Brauer groups and Kummer structures , preprint (2010),
+arXiv:1006.4952.
+[I] Inose, H.: De∩¼üning equations of singular K3 surfaces and a notion of isogeny , in: Proceedings of the
+International Symposium on Algebraic Geometry (Kyoto Univ., Kyoto, 1977), Kinokuniya Book Store,
+Tokyo (1978), 495ΓÇô502.
+[J] J. Jones, Tables of Number Fields with Prescribed Rami∩¼ücation , available at
+http://hobbes.la.asu.edu/number∩¼üelds-old
+[L] R. Livn┬┤ e, Cubic exponential sums and Galois representations, I n Current trends in arithmetical algebraic
+geometry (Arcata, Calif. 1985) , Contemp. Math. 67, K. Ribet (ed.), Amer. Math. Soc., Providence
+R.I. (1987), 247ΓÇô261.
+[Ma] B. Mazur, Frobenius and the Hodge ∩¼ültration , Bull. AMS 78 (1972), 653ΓÇô667.
+[MFIV] Modular Functions of One Variable IV, eds. B. J. Birch and W. K uyk. Springer LNM 476, 1975.
+[Mo] Morrison, D. R.: On K3 surfaces with large Picard number , Invent. Math. 75 (1984), no. 1, 105ΓÇô121.
+[O] K. Oguiso On Jacobian ∩¼übrations on the Kummer surfaces of the product o f nonisogenous elliptic curves ,
+J. Math. Soc. Japan 41 (1989), no. 4, 651ΓÇô680.
+[Q] J. Quer, Q-curves and abelian varieties of GL2-type, Proc. London Math. Soc. 81 (2000) 285ΓÇô317.
+[S] M. Sch┬¿ utt, CM newforms with rational coe∩¼âcients , Ramanujan J. 19 (2009) 187ΓÇô205.
+Institut f ┬¿ur Algebraische Geometrie, Leibniz Universit ┬¿at Hannover, Welfengarten 1, 30167
+Hannover, Germany
+E-mail address : schuett@math.uni-hannover.de
+
+==========================================================================================
+### Bini_vanGeemen_2011_Maschke_CY3_Geometry_Arithmetic.txt  (1856 lines)
+--- HEAD (62) ---
+arXiv:1110.0106v1  [math.AG]  1 Oct 2011
+GEOMETRY AND ARITHMETIC OF MASCHKEΓÇÖS CALABI-YAU
+THREEFOLD
+GILBERTO BINI AND BERT V AN GEEMEN
+Abstract. MaschkeΓÇÖs Calabi-Yau threefold is the double cover of projective th ree space
+branched along MaschkeΓÇÖs octic surface. This surface is de∩¼üned by the lowest degree invariant
+of a certain ∩¼ünite group acting on a four dimensional vector space. Using this group, we show
+that the middle Betti cohomology group of the threefold decompos es into the direct sum of 150
+two-dimensional Hodge substructures. We exhibit one dimensional families of rational curves
+on the threefold and verify that the associated Abel-Jacobi map is non-trivial. By counting
+the number of points over ∩¼ünite ∩¼üelds, we determine the rank of the N┬┤ eron-Severi group of
+MaschkeΓÇÖs surface and the Galois representation on the transcen dental lattice of some of its
+quotients. We also formulate precise conjectures on the modularit y of the Galois representa-
+tions associated to MaschkeΓÇÖs threefold and to a genus 33 curve wh ich parametrizes rational
+curves in the threefold.
+The Hodge structure on the middle dimensional Betti cohomology gr oup of a Calabi-Yau
+threefold carries important information on the moduli and the one- dimensional algebraic cycles
+on the threefold. However, if the threefold is easy to de∩¼üne, say b y one equation in a (weighted)
+projective space, the dimension h3 of this vector space tends to be large. For example, a smooth
+quintic threefold in P4 has h3 = 204 and a double octic, i.e. a double cover of P3 branched along
+a smooth surface of degree 8, has h3 = 300. Using automorphisms of the threefolds, one can
+decompose the cohomology into subrepresentations, which give ris e to Hodge substructures. In
+this paper we consider a double octic with a particularly large automor phism group G of order
+16┬╖ (6!) = 11520.
+In 1887 Heinrich Maschke studied the invariants of a ∩¼ünite group G, related to genus two
+theta functions, acting on a four dimensional complex vector spac e ([Mas]). The group G is
+the image of G in Aut(P3), it is the quotient of G by its center, which is cyclic of order four.
+MaschkeΓÇÖs main result is the determination of generators of the ring of G-invariants.
+In particular, the lowest degree invariant has degree 8 and is given b y ([Mas], (12))
+F :=
+3Γêæ
+i=0
+x8
+i + 14
+Γêæ
+i<j
+x4
+i x4
+j + 168 x2
+0x2
+1x2
+2x2
+3.
+The octic surface S in P3 de∩¼üned by this polynomial
+S := Zeroes (F ) ( Γèé P3)
+1
+
+2 GILBERTO BINI AND BERT V AN GEEMEN
+is a smooth surface, which we call MaschkeΓÇÖs surface. This surface , and a subgroup G8 of its
+automorphism group, appeared recently in [BS]. The double cover X of P3, branched along S,
+is a smooth Calabi-Yau threefold which we call MaschkeΓÇÖs double octic.
+Using an easy generalization of a formula of Ch╦å enevert [Ch] (see se ction 10) and a computer,
+we ∩¼ünd in section 6.2 that H 3(X, Q) is a direct sum of two dimensional Hodge substructures.
+As the action of G on C4 is given by matrices with coe∩¼âcients in the ∩¼üeld Q(i), i2 =ΓêÆ1, the
+┬┤ etale cohomology groupH 3
+┬┤ et(X, QΓäô) is decomposed into two dimensional GQ(i) := Gal(
+Q/Q(i))-
+representations. Our numerical results, using point counting ove r ∩¼ünite ∩¼üelds with MAGMA
+([Mag]) and the Lefschetz ∩¼üxed point formula, suggest that H 3
+┬┤ et(X, QΓäô) is a direct sum of two
+dimensional GQ := Gal(Q/Q)-representations. For such representations there are now va rious
+modularity results, and we did succeed in matching the numerical dat a to explicitly given
+--- TAIL (42) ---
+arXiv:0908.1748.
+
+GEOMETRY AND ARITHMETIC OF MASCHKEΓÇÖS CALABI-YAU THREEFOLD 35
+[CK] D.A. Cox, S. Katz, Mirror Symmetry and Algebraic Geometry. AM S1999.
+[CR] W. Chen, Y. Ruan, A new cohomology theory of orbifold , Comm. Math. Phys. 248 (2004) 1ΓÇô31.
+[D] L. Dieulefait, On the modularity of rigid Calabi-Yau threefolds: epilogue . Zap. Nauchn. Sem. S.-
+Peterburg. Otdel. Mat. Inst. Steklov. (POMI) 377 (2010) Issledovaniya po Teorii Chisel. 10 44ΓÇô49,
+241.
+[GS] A. Garbagnati, M. Sch┬¿ utt, Enriques Surfaces - Brauer groups and Kummer structures , eprint
+arXiv:1006.4952, to appear in Mich. Math. J.
+[GY] F.Q. Gouv╦å ea, N. Yui, Rigid Calabi-Yau threefolds over Q are modular, Expo. Math. 29 (2011) 142ΓÇô149.
+[GW] R. Goodman, N.R. Wallach, Representations and invariants of th e classical groups. Cambridge University
+Press, Cambridge, 1998.
+[HV] K. Hulek, H. Verrill, On the modularity of Calabi-Yau threefolds containing elli ptic ruled surfaces , with
+an appendix by Luis V. Dieulefait, in: AMS/IP Stud. Adv. Math., 38, Mir ror symmetry. V, 1934, AMS,
+2006.
+[K] M. Kisin, Modularity of 2-adic Barsotti-Tate representations , Invent. Math. 178 (2009) 587ΓÇô634.
+[L] R. Lazarsfeld, A Barth-Type Theorem for Branched Coverings of Projective S pace, Math. Ann. 249
+(1980) 153-162.
+[L W] R. Lee, S.H. Weintraub, The Siegel modular variety of degree tw o and level four. Mem. Amer. Math.
+Soc. 133 (1998) 1ΓÇô58.
+[Mag] W. Bosma, J. Cannon, and C. Playoust, The Magma algebra system. I. The user language , J. Symbolic
+Comput., 24 (1997) 235ΓÇô265.
+[Mas] H. Maschke, Ueber die quatern┬¿ are, endliche, lineare Substitutionsgr uppe der BorchardtΓÇÖschen Moduln ,
+Math. Ann. 30 (1887) 496ΓÇô515.
+[Mo] D.R. Morrison, Picard-Fuchs equations and mirror maps for hypersurfaces , in: Essays on mirror mani-
+folds, 241ΓÇô264, Int. Press, Hong Kong, 1992.
+[MW] D.R. Morrison, J. Walcher, D-branes and normal functions , Adv. Theor. Math. Phys. 13 (2009) 553ΓÇô598.
+[MFIV] Modular Functions of One Variable IV, eds. B.J. Birch and W. Ku yk. Springer LNM 476, 1975.
+[Mu] A. Mustata, Degree 1 curves in the Dwork pencil and the Mirror Quintic , to appear in Math. Ann.
+[P] C.A.M. Peters, Some applications of the Lefschetz ∩¼üxed point theorems in (c omplex) algebraic geometry ,
+in: The Lefschetz centennial conference, Part I (Mexico City, 19 84), 213ΓÇô221, Contemp. Math., 58,
+Amer. Math. Soc., Providence, RI, 1986.
+[Q] J. Quer, Q-curves and abelian varieties of GL2-type, Proc. London Math. Soc. 81 (2000) 285ΓÇô317.
+[RS] S. Rams, M. Sch┬¿ utt, The Barth quintic surface has Picard number 41, arXiv:1107.2210.
+[S] M. Sch┬¿ utt, CM newforms with rational coe∩¼âcients , Ramanujan J. 19 (2009) 187ΓÇô205.
+[V] C. Voisin, Hodge Theory and Complex Algebraic Geometry I. Cambr idge University Press 2002.
+[W] R.F. Westho∩¼Ç, Computing the in∩¼ünitesimal invariants associated to defor mations of subvarieties , Paci∩¼üc
+J. of Math. 183 (1998) 375ΓÇô397.
+Dipartimento di Matematica, Universit `a di Milano, Via Saldini 50, I-20133 Milano, Italia
+E-mail address : gilberto.bini@unimi.it
+E-mail address : lambertus.vangeemen@unimi.it
+
+==========================================================================================
+### Dieulefait_Pacetti_Schuett_2010_Consani_Scholten_Quintic.txt  (1880 lines)
+--- HEAD (62) ---
+arXiv:1005.4523v3  [math.NT]  12 Dec 2012
+1
+Modularity of the Consani-Scholten quintic
+with an Appendix by Jos ┬┤
+e Burgos Gil and Ariel Pacetti
+Luis Dieulefait, Ariel Pacetti 1 and Matthias Sch ┬¿utt 2,3
+Abstract. We prove that the Consani-Scholten quintic, a Calabi-
+Yau threefold over Q, is Hilbert modular. For this, we re∩¼üne sev-
+eral techniques known from the context of modular forms. Most n o-
+tably, we extend the Faltings-Serre-Livn┬┤ e method to induced fou r-
+dimensional Galois representations over Q. We also need a Sturm
+bound for Hilbert modular forms; this is developed in an appendix by
+Jos┬┤ e Burgos Gil and the second author.
+2000 Mathematics Subject Classi∩¼ücation: Primary: 11F41; Sec-
+ondary: 11F80, 11G40, 14G10, 14J32
+Keywords and Phrases: Consani-Scholten quintic, Hilbert modular
+form, FaltingsΓÇôSerreΓÇôLivn┬┤ e method, Sturm bound
+1 Introduction
+The modularity conjecture for Calabi-Yau threefolds de∩¼üned over Q is a
+particular instance of the Langlands correspondence. Given a Cala bi-Yau
+threefoldX over Q we consider the compatible family of Galois representations
+╧üΓäô of dimension, say, n, giving the action of GQ = Gal( ┬»Q/Q) on H 3(X ┬»Q, QΓäô):
+the conjecture says that there should exist an automorphic form ╧Ç of GL n
+such that Γäô-adic Galois representations attached to ╧Ç are isomorphic to the
+representations ╧üΓäô. This implies that the L-functions of ╧Ç and ╧üΓäô agree, at
+least up to ∩¼ünitely many local factors. Observe that (according to Langlands
+functoriality) ╧Ç should be cuspidal if and only if the representations ╧üΓäô are
+absolutely irreducible.
+The only case where the conjecture is known in general (among Cala bi-Yau
+threefolds) is the rigid case, i.e., the case with n = 2. In this case modularity
+1AP partially supported by CONICET PIP 2010-2012 and FonCyT B ID-PICT 2010-0681.
+2MS partially supported by DFG under grant Schu 2266/2-2 and b y ERC through
+StG 279723 (SURF ARI).
+3JBG partially supported by grants MTM2009-14163-c02-01 an d CSIC-2009501001.
+
+2 Luis Dieulefait, Ariel Pacetti and Matthias Sch ┬¿utt
+was established by the ∩¼ürst author and Manoharmayum (cf. [DM03]) under
+some mild local conditions. These local assumptions are no longer req uired
+since it is known that modularity of all rigid Calabi-Yau threefolds de∩¼ün ed
+over Q follows from SerreΓÇÖs conjecture and the later has recently been pr oved
+(cf. [KW09b], [KW09a], [Die10], [GY11]).
+It was observed by Hulek and Verrill in [HV06] that the modularity re sult
+in [DM03] can be extended to show modularity of those Calabi-Yau thr ee-
+folds such that the representations ╧üΓäô are (for every Γäô) reducible and have
+2-dimensional irreducible components. In fact, using SerreΓÇÖs conj ecture, one
+can show that this is true even if reducibility occurs only after exten ding
+scalars, assuming that reducibility is a uniform property, i.e., indepen dent of Γäô
+(this uniformity follows for instance from TateΓÇÖs conjecture).
+In this paper, we will prove modularity for a non-rigid Calabi-Yau thre efold
+over Q such that the representations ╧üΓäô are irreducible. To our knowledge such
+an example has not been known before. We sketch the basic set-up :
+In [CS01], Consani and Scholten consider a quintic threefold ╦£X which we will
+review in section 3. It has good reduction outside the set {2, 3, 5} and Hodge
+numbers:
+h3,0 = 1 = h2,1, h 2,0 = 0 = h1,0 and h1,1 = 141.
+In particular the third ┬┤ etale cohomology is four dimensional. If we ∩¼üx a prime
+Γäô, the action of the Galois group Gal( ┬»Q/Q) on the third ┬┤ etale cohomology gives
+a 4-dimensional representation
+╧üΓäô : Gal( ┬»Q/Q) ΓåÆ GL(H3( ╦£X ┬»Q, QΓäô)) Γëâ GL4(QΓäô).
+Let F = Q[
+ΓêÜ
+5] and OF its ring of integers. In [CS01] it is shown that the
+--- TAIL (42) ---
+able from http://pari.math.u-bordeaux.fr/.
+[Rap78] M. Rapoport. Compacti∩¼ücations de lΓÇÖespace de modules de Hilb ert-
+Blumenthal. Compositio Math., 36(3):255ΓÇô335, 1978.
+[Shi78] Goro Shimura. The special values of the zeta functions asso ciated
+with Hilbert modular forms. Duke Math. J. , 45(3):637ΓÇô679, 1978.
+[Tay89] Richard Taylor. On Galois representations associated to Hilb ert
+modular forms. Invent. Math. , 98(2):265ΓÇô280, 1989.
+[vdG88] Gerard van der Geer. Hilbert modular surfaces, volume 16 of Ergeb-
+nisse der Mathematik und ihrer Grenzgebiete (3) [Results in Math-
+ematics and Related Areas (3)] . Springer-Verlag, Berlin, 1988.
+
+Modularity of the Consani-Scholten quintic 35
+Luis Dieulefait,
+Departament dΓÇÖ `Algebra i
+Geometria,
+Facultat de Matem` atiques,
+Universitat de Barcelona,
+Gran Via de les Corts Cata-
+lanes, 585.
+08007 Barcelona.
+ldieulefait@ub.edu
+Ariel Pacetti
+Departamento de
+Matem┬┤ atica,
+Universidad de Buenos
+Aires,
+Pabell┬┤ on I, Ciudad Univer-
+sitaria. C.P:1428,
+Buenos Aires, Argentina
+apacetti@dm.uba.ar
+Matthias Sch┬¿ ut
+Institut f┬¿ ur Algebraische
+Geometrie,
+Leibniz Universit┬¿ at Han-
+nover,
+Welfengarten 1, 30167
+Hannover, Germany
+schuett@math.uni-
+hannover.de
+Jos┬┤ e Burgos Gil
+ICMAT-CSIC
+jiburgosgil@gmail.com

@@ -1,0 +1,327 @@
+
+==========================================================================================
+### Davies_2013_Classification_Hyperconifolds.txt  (1208 lines)
+--- HEAD (62) ---
+Classi∩¼ücation and Properties of
+Hyperconifold Singularities and Transitions
+Rhys DaviesΓÇá
+Mathematical Institute
+University of Oxford
+Andrew Wiles Building
+Radcli∩¼Çe Observatory Quarter
+Woodstock Road, Oxford
+OX2 6GG, UK
+Abstract
+This paper is a detailed study of a class of isolated Gorenstein threefold
+singularities, called hyperconifolds, that are ∩¼ünite quotients of the conifold. First, it
+is shown that hyperconifold singularities arise naturally in limits of smooth, compact
+CalabiΓÇôYau threefolds (in particular), when the group action on the covering space
+develops a ∩¼üxed point. The Zn-hyperconifoldsΓÇöthose for which the quotient group
+is cyclicΓÇöare classi∩¼üed, demonstrating a one-to-one correspondence between these
+singularities and three-dimensional lens spaces L(n, k), which occur as the vanishing
+cycles. The classi∩¼ücation is constructive, and leads to a simple proof that a
+Zn-hyperconifold is mirror to an n-nodal variety. It is then argued that all factorial
+Zn-hyperconifolds have crepant, projective resolutions, and this gives rise to transitions
+between smooth compact CalabiΓÇôYau threefolds, which are mirror to certain conifold
+transitions. Formulae are derived for the change in both fundamental group and Hodge
+numbers under such hyperconifold transitions.
+Finally, a number of explicit examples are given, to illustrate how to construct
+new CalabiΓÇôYau manifolds using hyperconifold transitions, and also to highlight the
+di∩¼Çerences which can occur when these singularities occur in non-factorial varieties.
+ΓÇádaviesr@maths.ox.ac.uk
+arXiv:1309.6778v1  [math.AG]  26 Sep 2013
+
+Contents
+1 Introduction and motivation 1
+2 The conifold 4
+2.1 Symmetries . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+3 The Zn-hyperconifold singularities 6
+3.1 Classi∩¼ücation of Zn-hyperconifolds . . . . . . . . . . . . . . . . . . . . . . . . 6
+3.2 Topology . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+3.3 Mirror symmetry . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+4 Singularity resolution and hyperconifold transitions 10
+4.1 Projective crepant resolutions . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+4.1.1 The local ample/K┬¿ ahler cone . . . . . . . . . . . . . . . . . . . . . . 16
+4.2 Topological data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+4.2.1 Hodge numbers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+4.2.2 The fundamental group . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+4.2.3 Intersection numbers . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+5 Examples and applications 21
+A The exceptional hyperconifold 28
+
+1 Introduction and motivation
+One of the intriguing features of three-dimensional CalabiΓÇôYau manifolds 1 is that many
+(perhaps all) deformation families are connected by topological transitions: a smooth space
+is deformed until it becomes mildly singular, and the singularity is then resolved in such a way
+as to preserve the CalabiΓÇôYau conditions. Unlike the two-dimensional case of K3 surfaces,
+the resulting manifold is not usually di∩¼Çeomorphic to the one with which we started. The
+best-known of these transitions is the conifold transition, where the intermediate singular
+variety is nodal [1, 2]. The purpose of this paper is to describe another class of transitions,
+introduced in [3,4], called hyperconifold transitions. A hyperconifold singularity is a quotient
+of a node (a precise de∩¼ünition shall be given shortly), and this paper focusses on the cases
+where the quotient group is a ∩¼ünite cyclic group.
+Hyperconifold singularities are of interest for various reasons. They arise very naturally in
+compact CalabiΓÇôYau threefolds, and the associated transitions can change the fundamental
+group, which cannot happen in a conifold transition. The best way to understand these
+statements is to ∩¼ürst discuss smooth multiply-connected CalabiΓÇôYau threefolds.
+--- TAIL (42) ---
+(1986) 671ΓÇô689.
+[22] R. Friedman, ΓÇ£On threefolds with trivial canonical bundle,ΓÇ¥ Proc. Symposia Pure
+Math 53 (1991) 103ΓÇô134.
+[23] R. Lazarsfeld, Positivity in Algebraic Geometry I: Classical Setting: Line Bundles and
+Linear Series. Ergebnisse der Mathematik und ihrer Grenzgebiete. 3. Folge A Series of
+Modern Surveys in Mathematics. Springer, 2004.
+[24] J. Koll┬┤ ar, ΓÇ£Projectivity of complete moduli,ΓÇ¥Journal of Di∩¼Çerential Geometry 32
+no. 1, (1990) 235ΓÇô268.
+[25] W. Fulton, Introduction to Toric Varieties. Princeton University Press, 1993.
+[26] A. Hatcher, Algebraic Topology. Cambridge University Press, 2002.
+[27] I. R. Shafarevich, Basic Algebraic Geometry, vol. 1. Springer-Verlag, second ed., 1994.
+[28] M. Kreuzer and H. Skarke, ΓÇ£Complete classi∩¼ücation of re∩¼éexive polyhedra in
+four-dimensions,ΓÇ¥ Adv.Theor.Math.Phys. 4 (2002) 1209ΓÇô1230, hep-th/0002240.
+[29] Wolfram Research, Inc., Mathematica, version 8.0 . Wolfram Research, Inc., 2010.
+[30] V. Braun, P. Candelas, and R. Davies, ΓÇ£A Three-Generation Calabi-Yau Manifold
+with Small Hodge Numbers,ΓÇ¥ Fortsch. Phys. 58 (2010) 467ΓÇô502, arXiv:0910.5464
+[hep-th].
+30
+
+[31] V. Balasubramanian, P. Berglund, J. P. Conlon, and F. Quevedo, ΓÇ£Systematics of
+moduli stabilisation in Calabi-Yau ∩¼éux compacti∩¼ücations,ΓÇ¥ JHEP 0503 (2005) 007,
+arXiv:hep-th/0502058 [hep-th] .
+[32] J. P. Conlon, F. Quevedo, and K. Suruliz, ΓÇ£Large-volume ∩¼éux compacti∩¼ücations:
+Moduli spectrum and D3/D7 soft supersymmetry breaking,ΓÇ¥ JHEP 0508 (2005) 007,
+arXiv:hep-th/0505076 [hep-th] .
+[33] M. Cicoli, J. P. Conlon, and F. Quevedo, ΓÇ£General Analysis of LARGE Volume
+Scenarios with String Loop Moduli Stabilisation,ΓÇ¥ JHEP 0810 (2008) 105,
+arXiv:0805.1029 [hep-th] .
+[34] J. Gray, Y.-H. He, V. Jejjala, B. Jurke, B. D. Nelson, and J. Sim┬┤ on, ΓÇ£Calabi-Yau
+Manifolds with Large Volume Vacua,ΓÇ¥ Phys.Rev. D86 (2012) 101901,
+arXiv:1207.5801 [hep-th] .
+[35] V. Balasubramanian, P. Berglund, V. Braun, and I. Garcia-Etxebarria, ΓÇ£Global
+embeddings for branes at toric singularities,ΓÇ¥ JHEP 1210 (2012) 132,
+arXiv:1201.5379 [hep-th] .
+[36] J. P. Gauntlett, D. Martelli, J. Sparks, and D. Waldram, ΓÇ£Sasaki-Einstein metrics on
+S**2 x S**3,ΓÇ¥ Adv.Theor.Math.Phys. 8 (2004) 711ΓÇô734, hep-th/0403002.
+[37] D. Martelli and J. Sparks, ΓÇ£Toric geometry, Sasaki-Einstein manifolds and a new
+in∩¼ünite class of AdS/CFT duals,ΓÇ¥ Commun.Math.Phys. 262 (2006) 51ΓÇô89,
+hep-th/0411238.
+[38] V. Braun, ΓÇ£The 24-Cell and Calabi-Yau Threefolds with Hodge Numbers (1,1),ΓÇ¥
+JHEP 1205 (2012) 101, arXiv:1102.4880 [hep-th] .
+31
+
+==========================================================================================
+### Davies_2011_Hyperconifold_Transitions.txt  (930 lines)
+--- HEAD (62) ---
+Hyperconifold Transitions, Mirror Symmetry,
+and String Theory
+Rhys Davies1
+Mathematical Institute,
+University of Oxford,
+24-29 St Giles, Oxford
+OX1 3LB, UK
+Abstract
+Multiply-connected Calabi-Yau threefolds are of particular interest for both string
+theorists and mathematicians. Recently it was pointed out that one of the generic
+degenerations of these spaces (occurring at codimension one in moduli space) is an
+isolated singularity which is a ∩¼ünite cyclic quotient of the conifold; these were called
+hyperconifolds. It was also shown that if the order of the quotient group is even,
+such singular varieties have projective crepant resolutions, which are therefore smooth
+Calabi-Yau manifolds. The resulting topological transitions were called hyperconifold
+transitions, and change the fundamental group as well as the Hodge numbers. Here
+BatyrevΓÇÖs construction of Calabi-Yau hypersurfaces in toric fourfolds is used to demon-
+strate that certain compact examples containing the remaining hyperconifolds ΓÇö the
+Z3 and Z5 cases ΓÇö also have Calabi-Yau resolutions. The mirrors of the resulting
+transitions are studied and it is found, surprisingly, that they are ordinary conifold
+transitions. These are the ∩¼ürst examples of conifold transitions with mirrors which are
+more exotic extremal transitions. The new hyperconifold transitions are also used to
+construct a small number of new Calabi-Yau manifolds, with small Hodge numbers and
+fundamental group Z3 or Z5. Finally, it is demonstrated that a hyperconifold is a phys-
+ically sensible background in Type IIB string theory. In analogy to the conifold case,
+non-perturbative dynamics smooth the physical moduli space, such that hyperconifold
+transitions correspond to non-singular processes in the full theory.
+1daviesr@maths.ox.ac.uk
+1
+arXiv:1102.1428v3  [hep-th]  28 Apr 2011
+
+Contents
+1 Introduction and discussion 2
+2 T oric geometry and the Batyrev construction 4
+2.1 Homogeneous coordinates . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+3 T ransitions between toric hypersurfaces and their quotients 6
+3.1 The Z3 quotient of the bicubic . . . . . . . . . . . . . . . . . . . . . . . 6
+3.1.1 The mirror transition . . . . . . . . . . . . . . . . . . . . . . . . 10
+3.1.2 Multiple hyperconifolds . . . . . . . . . . . . . . . . . . . . . . . 12
+3.1.3 New manifolds from the Z3 x Z3ΓÇÖ quotient . . . . . . . . . . . . . 13
+3.2 The Z5 quotient of the quintic . . . . . . . . . . . . . . . . . . . . . . . . 13
+3.2.1 More transitions, and another new manifold . . . . . . . . . . . . 14
+3.3 Calabi-Yau hypersurfaces in P4(2,1,1,1,1) . . . . . . . . . . . . . . . . . 15
+4 Hyperconifolds in Type IIB string theory 16
+4.1 The conifold . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+4.2 Hyperconifolds and their resolutions . . . . . . . . . . . . . . . . . . . . 18
+1 Introduction and discussion
+This paper is a follow-up to [1], in which a class of threefold singularities and asso-
+ciated topological transitions were studied. These are isolated Calabi-Yau threefold
+singularities which are quotients of the conifold by a ∩¼ünite cyclic group ZN; such a sin-
+gularity was named a ZN-hyperconifold. They occur naturally in singular Calabi-Yau
+varieties which are limits of families of smooth multiply-connected spaces, when the
+generically-free group action on the covering space develops a ∩¼üxed point.
+It was shown in [1] that any projective variety with aZ2M-hyperconifold singularity
+has a projective crepant resolution, establishing the existence of hyperconifold transi-
+tions between smooth compact Calabi-Yau threefolds. The analysis was not su∩¼âcient
+to demonstrate the existence of the remaining cases ΓÇö the Z3- and Z5-hyperconifold
+transitions ΓÇö as the local resolution process did not guarantee that the resolved man-
+ifold was projective (and hence K┬¿ ahler). Like the more familiar conifold transitions,
+hyperconifold transitions change the Hodge numbers; for a ZN-hyperconifold transi-
+tion, the change is
+╬┤(h1,1, h2,1)ZN = (NΓêÆ 1,ΓêÆ1) . (1)
+--- TAIL (42) ---
+[19] P. Candelas and A. Constantin, ΓÇ£Completing the Web of Z3 - Quotients of
+Complete Intersection Calabi-Yau Manifolds,ΓÇ¥ arXiv:1010.1878 [hep-th] .
+[20] V. Braun, P. Candelas, and R. Davies, ΓÇ£A Three-Generation Calabi-Yau
+Manifold with Small Hodge Numbers,ΓÇ¥ Fortsch. Phys. 58 (2010) 467ΓÇô502,
+arXiv:0910.5464 [hep-th] .
+[21] G. Horrocks and D. Mumford, ΓÇ£A rank 2 vector bundle on P4 with 15,000
+symmetries,ΓÇ¥ Topology 12 (1973) 63ΓÇô81.
+[22] M. Gross and S. Popescu, ΓÇ£Calabi-Yau Threefolds and Moduli of Abelian
+Surfaces I,ΓÇ¥ Compositio Mathematica 127 (2001) 169, arXiv:math/0001089.
+[23] M. Gross and S. Popescu, ΓÇ£Calabi-Yau Threefolds and Moduli of Abelian
+Surfaces II,ΓÇ¥ arXiv:0904.3354.
+[24] D. A. Cox, ΓÇ£The Homogeneous Coordinate Ring of a Toric Variety, Revised
+Version,ΓÇ¥ arXiv:alg-geom/9210008.
+[25] M. Kreuzer and H. Skarke, ΓÇ£PALP: A Package for analyzing lattice polytopes
+with applications to toric geometry,ΓÇ¥ Comput. Phys. Commun. 157 (2004)
+87ΓÇô106, arXiv:math/0204356.
+[26] P. Candelas, X. de la Ossa, Y.-H. He, and B. Szendroi, ΓÇ£Triadophilia: A Special
+Corner in the Landscape,ΓÇ¥ Adv. Theor. Math. Phys. 12 (2008) 2,
+arXiv:0706.3134 [hep-th] .
+[27] W. Fulton, Introduction to Toric Varieties . Princeton University Press, 1993.
+[28] S.-T. Yau, ΓÇ£Compact three-dimensional K┬¿ ahler manifolds with zero Ricci
+curvature,ΓÇ¥. In *Argonne/chicago 1985, Proceedings, Anomalies, Geometry,
+Topology*, 395-406.
+[29] B. R. Greene, K. H. Kirklin, P. J. Miron, and G. G. Ross, ΓÇ£A Three Generation
+Superstring Model. 1. Compacti∩¼ücation and Discrete Symmetries,ΓÇ¥ Nucl. Phys.
+B278 (1986) 667.
+[30] L. J. Dixon, J. A. Harvey, C. Vafa, and E. Witten, ΓÇ£Strings on Orbifolds,ΓÇ¥ Nucl.
+Phys. B261 (1985) 678ΓÇô686.
+[31] L. J. Dixon, J. A. Harvey, C. Vafa, and E. Witten, ΓÇ£Strings on Orbifolds. 2.,ΓÇ¥
+Nucl.Phys. B274 (1986) 285ΓÇô314.
+22
+
+[32] A. Strominger, ΓÇ£Massless black holes and conifolds in string theory,ΓÇ¥ Nucl.Phys.
+B451 (1995) 96ΓÇô108, arXiv:hep-th/9504090 [hep-th] .
+[33] R. Gopakumar and C. Vafa, ΓÇ£Branes and fundamental groups,ΓÇ¥
+Adv.Theor.Math.Phys. 2 (1998) 399ΓÇô411, arXiv:hep-th/9712048 [hep-th] .
+[34] P. Candelas and X. de la Ossa, ΓÇ£Moduli Space of Calabi-Yau Manifolds,ΓÇ¥
+Nucl.Phys. B355 (1991) 455ΓÇô481.
+[35] N. Seiberg and E. Witten, ΓÇ£Electric - magnetic duality, monopole condensation,
+and con∩¼ünement in N=2 supersymmetric Yang-Mills theory,ΓÇ¥ Nucl.Phys. B426
+(1994) 19ΓÇô52, arXiv:hep-th/9407087 [hep-th] .
+23
+
+==========================================================================================
+### Picard_2025_CY3_Quadratic_Singularities.txt  (1562 lines)
+--- HEAD (62) ---
+CALABI-Y AU THREEFOLDS ACROSS QUADRA TIC
+SINGULARITIES
+S┬┤EBASTIEN PICARD
+Abstract. These are lecture notes on non-K┬¿ ahler complex threefolds
+presented at the MATRIX program ΓÇ£The geometry of moduli spaces
+in string theoryΓÇ¥. We review some basics of Calabi-Yau geometry in
+Section 1, describe topological features of the conifold transition in Sec-
+tion 2, and survey recent developments on the geometrization of conifold
+transitions in Section 3.
+1. Calabi-Yau Threefolds
+1.1. Definitions. The topic of this survey is the Calabi-Yau threefold.
+Definition 1.1. We take the definition of a Calabi-Yau threefold X to be
+a compact complex manifold with dimC X = 3 which is projective, satisfies
+H 1(X, C) = 0, and admits a holomorphic volume form Γäª.
+Recall that a holomorphic volume form on X is given by a (3 , 0)-form Γäª
+such that
+Γäª loc= f (z) dz1 Γêº dz2 Γêº dz3
+where f (z) is a local nowhere vanishing holomorphic function.
+Remark 1.2. The definition of a Calabi-Yau threefold is not standardized
+in the literature, and some setups do not require the vanishing of H 1(X, C)
+or generalize the existence of a holomorphic volume form Γäª to c1(X) = 0. A
+consequence of the Calabi-Yau [13, 113] theorem is that a K┬¿ ahler manifoldX
+with c1(X) = 0 must have KX holomorphically torsion, but not necessarily
+trivial. Also, in the given definition projectivity is redundant as it follows
+from H 1(X, C) = 0, which implies h0,2 = 0, and projectivity then follows
+from the Kodaira embedding theorem.
+Example 1.3. A basic example of a Calabi-Yau threefold is the following
+quintic threefold:
+X =
+ 4X
+i=0
+Z5
+i = 0
+
+Γèé P4.
+This defines a smooth complex manifold by the implicit function theorem,
+since a hypersurface {P = 0 } ΓèåPn with P a homogeneous polynomial
+The author is supported by an NSERC Discovery Grant.
+1
+arXiv:2501.19313v1  [math.DG]  31 Jan 2025
+
+2 S. PICARD
+is smooth if there is no non-zero point where simultaneously P = 0 and
+DP = 0. The holomorphic volume form in this case is
+Γäª loc= dw1 Γêº dw2 Γêº dw3
+w4
+4
+, w i = Zi
+Z0
+over the open set U = {Z0 ╠╕= 0 , w4 ╠╕= 0 }. This formula can be veri-
+fied to glue on overlaps of similar local open sets to define a global section
+Γäª Γêê H 0(X, Γäª3). That X satisfies H 1(X, C) = 0 follows from the Lefschetz
+hyperplane theorem. Γû▓
+Example 1.4. Any homogeneous degree 5 polynomial P will also define a
+Calabi-Yau threefold {P = 0} ΓèåP4 provided the zero locus is smooth. Γû▓
+Example 1.5. For more examples of Calabi-Yau threefolds beyond quintics
+{P = 0} ΓèåP4, we refer to for example H┬¿ ubschΓÇÖs book [60]. Γû▓
+The Hodge diamond of a Calabi-Yau threefold has two parameters:
+1
+0 0
+0 h1,1 0
+1 h2,1 h2,1 1
+--- TAIL (42) ---
+Nuclear Physics B 479 (1996), 243ΓÇô259.
+[102] G. Tian, Smoothness of the universal deformation space of compact
+Calabi-Yau manifolds and its Petersson-Weil metric , Mathematical as-
+pects of string theory (San Diego, Calif., 1986), World Sci. Publishing,
+Singapore, 1987, Adv. Ser. Math. Phys., vol. 1, 629ΓÇô646.
+[103] G. Tian, Smooth 3-folds with trivial canonical bundle and ordinary
+double points , Essays on mirror manifolds, 458ΓÇô479, Int. Press, Hong
+Kong, 1992.
+[104] A Todorov, The Weil-Petersson geometry of the moduli space of SU(n)
+(Calabi-Yau) manifolds. I , Comm. Math. Phys. 126 (1989), no. 2,
+325ΓÇô346.
+[105] A. Tomasiello, Reformulating supersymmetry with a generalized Dol-
+beault operator, JHEP02 (2008) 010. [ arXiv:0704.2613]
+[106] V. Tosatti, Non-K┬¿ ahler Calabi-Yau manifolds, Contemp. Math. 644
+(2015), 261-277. [ arXiv:1401.4797]
+
+34 S. PICARD
+[107] V. Tosatti and B. Weinkove, The Monge-Amp` ere equation for (n-1)-
+plurisubharmonic functions on a compact K┬¿ ahler manifold , J. Amer.
+Math. Soc. 30 (2017), no. 2, 311-346. [ arXiv:1305.7511]
+[108] L.-S. Tseng and S.-T. Yau, Non-Kaehler Calabi-Yau manifolds , Proc.
+Sympos. Pure Math. 85 (2012), 241-254.
+[109] K. Uhlenbeck and S.T. Yau, On the existence of Hermitian-Yang-Mills
+connections in stable vector bundles , Comm. Pure Appl. Math. 39-S
+(1986), 257ΓÇô293; 42 (1989), 703ΓÇô707.
+[110] C. T. C. Wall, Classification problems in topology V : On certain 6-
+manifolds, Invent. Math. 1 (1966), 355-374.
+[111] S.-S. Wang, On the connectedness of the standard web of Calabi-Yau
+3-folds and small transitions , Asian J. Math. 22 (2018), no. 6, 981-1004.
+[arXiv:1603.03929]
+[112] C.-C. Wu, On the Geometry of Superstrings with Torsion , Thesis in
+the Department of Mathematics, Harvard University (2006).
+[113] S.-T. Yau, On the Ricci curvature of a compact K┬¿ ahler manifold and
+the complex Monge-Amp` ere equation. I, Comm. Pure Appl. Math. 31
+(1978), 339-411.
+[114] S.T. Yau and S. Nadis, The shape of inner space: String theory and
+the geometry of the universeΓÇÖs hidden dimensions , Basic Books, 2010.
+[115] J. Zhang, On polynomial convergence to tangent cones for singular
+Kahler-Einstein metrics , preprint. [arXiv:2407.07382]
+Email address: spicard@math.ubc.ca
+Department of Mathematics, The University of British Columbia, 1984 Math-
+ematics Road, V ancouver BC Canada V6T 1Z2

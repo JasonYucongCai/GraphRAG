@@ -1,0 +1,218 @@
+
+==========================================================================================
+### Huang_Taylor_2018_Prevalence_Elliptic_Fibrations.txt  (1900 lines)
+--- HEAD (62) ---
+Prepared for submission to JHEP MIT-CTP-4993
+On the prevalence of elliptic and genus one ∩¼übrations
+among toric hypersurface Calabi-Yau threefolds
+Yu-Chien Huang, Washington Taylor
+Center for Theoretical Physics
+Department of Physics
+Massachusetts Institute of Technology
+77 Massachusetts Avenue
+Cambridge, MA 02139, USA
+E-mail: yc_huang at mit.edu, wati at mit.edu
+Abstract: We systematically analyze the ∩¼übration structure of toric hypersurface Calabi-
+Yau threefolds with large and small Hodge numbers. We show that there are only four such
+Calabi-Yau threefolds withh1,1ΓëÑ 140 or h2,1ΓëÑ 140 that do not have manifest elliptic or
+genus one ∩¼übers arising from a ∩¼übration of the associated 4D polytope. There is a genus one
+∩¼übration whenever either Hodge number is 150 or greater, and an elliptic ∩¼übration when either
+Hodge number is 228 or greater. We ∩¼ünd that for smallh1,1 the fraction of polytopes in the
+KS database that do not have a genus one or elliptic ∩¼übration drops exponentially ash1,1
+increases. We also consider the di∩¼Çerent toric ∩¼über types that arise in the polytopes of elliptic
+Calabi-Yau threefolds.
+arXiv:1809.05160v2  [hep-th]  26 Dec 2018
+
+Contents
+1 Introduction 2
+2 Identifying toric ∩¼übers 3
+2.1 Toric hypersurfaces and the 16 re∩¼éexive 2D ∩¼übers 3
+2.2 Algorithm for checking a polytope for ∩¼übrations 4
+2.3 Stacked ∩¼übrations and negative self-intersection curves in the base 6
+2.3.1 Stacked ∩¼übrations 6
+2.3.2 Negative curve bounds 8
+2.4 Explicit construction of re∩¼éexive polytopes from stackings 10
+3 Results at large Hodge numbers 11
+3.1 Calabi-Yau threefolds without manifest genus one ∩¼übers 12
+3.2 Calabi-Yau threefolds without manifest elliptic ∩¼übers 13
+3.3 Fiber types 14
+3.4 Multiple ∩¼übrations 15
+3.5 Standard vs. non-standard P2,3,1-∩¼übered polytopes 19
+4 Fibration prevalence as a function ofh1,1(X) 21
+4.1 Cubic intersection forms and genus one ∩¼übrations 21
+4.1.1 Number theoretic obstructions 22
+4.1.2 Cone obstructions 23
+4.2 Numerical results for Calabi-Yau threefolds at smallh1,1(X) 24
+5 Conclusions 24
+A The 16 re∩¼éexive 2D ∩¼über polytopesΓêç2 27
+B The 16 dual polytopesΓêå2 28
+C Distribution of polytopes with each ∩¼über type 29
+D Automorphism symmetries and ∩¼übrations 32
+D.1 Polytopes with non-trivial ∩¼übration orbits in the regionsh1,1,h 2,1ΓëÑ 140 32
+D.2 An example: the automorphism group of M:7 5 N:201 5 H:149,1 [[296]] 33
+ΓÇô 1 ΓÇô
+
+1 Introduction
+Calabi-Yau manifolds play a central role in string theory; these geometric spaces can describe
+extra dimensions of space-time in supersymmetric ΓÇ£compacti∩¼ücationsΓÇ¥ of the theory. The
+analysis of Calabi-Yau manifolds has been a major focus of the work of mathematicians and
+physicists since this connection was ∩¼ürst understood [1]. Nonetheless, it is still not known
+whether the number of distinct topological types of Calabi-Yau threefolds is ∩¼ünite or in∩¼ünite.
+A large class of Calabi-Yau threefolds can be described as hypersurfaces in toric varieties;
+these were systematically classi∩¼üed by Kreuzer and Skarke [2, 3] and represent most of the
+explicitly known Calabi-Yau threefolds at large Hodge numbers.
+A speci∩¼üc class of Calabi-Yau manifolds that are of particular mathematical and physical
+interest are those that admit a genus one or elliptic ∩¼übration (an elliptic ∩¼übration is a genus
+one ∩¼übration with a global section). Elliptically ∩¼übered Calabi-Yau manifolds have additional
+--- TAIL (42) ---
+(ΓêÆ1,ΓêÆ1) {2, 3, 2, 1, 0, (0), 0} M:169 13 N:17 9 H:11,131 F6
+F6
+(1, 0) {4, 3, 1, 0, 0, (0), 0} M:62 9 N:13 7 H:11,59 F4
+(0, 1) {2, 3, 2, 1, 0, (0), 0} M:169 9 N:19 7 H:14,130 F6
+(ΓêÆ1, 1) {2, 2, 2, 1, 1, (0), 0} M:310 9 N:19 7 H:11,227 F8
+(ΓêÆ1,ΓêÆ1) {3, 2, 2, 1, 0, (0), 0} M:158 9 N:16 7 H:11,131 F6
+F7
+(1, 1), (1, 0), (0, 1),
+(0,ΓêÆ1), (ΓêÆ1, 0), (ΓêÆ1,ΓêÆ1) {2, 3, 2, 0, 0, (0), 0} M:88 16 N:15 10 H:10,76[3] F4
+F8
+(1, 1) {2, 2, 3, 0, 0, (0), 0} M:106 8 N:14 6 H:9,93 F8
+(1, 0) {3, 3, 1, 0, 0, (0), 0} M:61 9 N:16 7 H:12,58 F4
+(ΓêÆ1, 1) {2, 1, 2, 1, 1, (0), 0} M:296 9 N:22 7 H:11,227 F8
+(ΓêÆ1,ΓêÆ1) {3, 2, 2, 0, 0, (0), 0} M:79 8 N:14 6 H:10,76 F4
+F9
+(1, 0) {3, 3, 1, 0, 0, (0), 0} M:61 13 N:15 9 H:11,59 F4
+(0, 1), (0,ΓêÆ1) {2, 3, 2, 0, 0, (0), 0} M:88 12 N:16 8 H:11,75[2] F4
+(ΓêÆ1, 1), (ΓêÆ1,ΓêÆ1) {2, 2, 2, 1, 0, (0), 0} M:144 14 N:19 10 H:12,120 F6
+F10
+(1, 0) {4, 2, 1, 0, 0, (0), 0} M:63 5 N:11 5 H:11,59 F4
+(0, 1) {3, 2, 1, 1, 0, (0), 0} M:125 5 N:17 5 H:11,131 F6
+(ΓêÆ3,ΓêÆ2) {2, 1, 1, 1, 1, (0), 1} M:680 5 N:26 5 H:11,491 F12
+F11
+(1, 0) {3, 2, 1, 0, 0, (0), 0} M:51 9 N:16 7 H:11,59 F4
+(ΓêÆ1, 2) {2, 1, 1, 1, 1, (0), 0} M:257 9 N:24 7 H:11,227 F8
+(0,ΓêÆ1) {2, 3, 1, 0, 0, (0), 0} M:60 9 N:20 7 H:15,57[2] F4
+(ΓêÆ1,ΓêÆ1) {2, 2, 1, 1, 0, (0), 0} M:124 9 N:20 7 H:11,131 F6
+F12
+(1, 0), (0, 1) {2, 3, 1, 0, 0, (0), 0} M:60 13 N:18 9 H:12,58 F4
+(1,ΓêÆ1), (ΓêÆ1, 1) {2, 2, 2, 0, 0, (0), 0} M:78 12 N:16 8 H:10,76 F4
+(ΓêÆ1,ΓêÆ1) {2, 1, 2, 1, 0, (0), 0} M:145 13 N:21 9 H:11,131 F6
+F13
+(1, 0) {3, 1, 1, 0, 0, (0), 0} M:60 13 N:18 9 H:12,58 F4
+(ΓêÆ1, 2), (ΓêÆ1,ΓêÆ2) {2, 1, 1, 0, 1, (0), 0} M:181 5 N:25 5 H:11,227 F8
+F14
+(2,ΓêÆ1), (ΓêÆ1, 2) {2, 1, 1, 1, 0, (0), 0} M:112 9 N:22 7 H:11,131 F6
+(0,ΓêÆ1), (ΓêÆ1, 0) {2, 2, 1, 0, 0, (0), 0} M:50 9 N:19 7 H:12,58 F4
+F15 (ΓêÆ1, 1), (1, 1), (ΓêÆ1,ΓêÆ1), (1,ΓêÆ1) {2, 1, 2, 0, 0, (0), 0} M:68 8 N:17 6 H:10,76 F4
+F16 (2,ΓêÆ1), (ΓêÆ1, 2), (ΓêÆ1,ΓêÆ1) {2, 1, 0, 1, 0, (0), 0} M:79 5 N:23 5 H:11,131 F6
+T able 8. Line bundles in thevs stackingF-∩¼übered construction, with examples over Hirzebruch surfacesFm,
+whereΓêÆm saturates the negative curve bound in each case.
+ΓÇô 37 ΓÇô
+
+==========================================================================================
+### Huang_Taylor_2018_Elliptic_vs_Toric_Large_Hodge.txt  (4906 lines)
+--- HEAD (62) ---
+Prepared for submission to JHEP MIT-CTP-4906
+Comparing elliptic and toric hypersurface
+Calabi-Y au threefolds at large Hodge numbers
+Yu-Chien Huang, Washington Taylor
+Center for Theoretical Physics
+Department of Physics
+Massachusetts Institute of Technology
+77 Massachusetts Avenue
+Cambridge, MA 02139, USA
+E-mail: yc_huang at mit.edu, wati at mit.edu
+Abstract: We compare the sets of Calabi-Yau threefolds with large Hodge numbers that
+are constructed using toric hypersurface methods with those can be constructed as elliptic
+∩¼übrations using Weierstrass model techniques motivated by F-theory. There is a close corre-
+spondence between the structure of ΓÇ£topsΓÇ¥ in the toric polytope construction and Tate form
+tunings of Weierstrass models for elliptic ∩¼übrations. We ∩¼ünd that all of the Hodge number
+pairs (h1,1,h 2,1) withh1,1 or h2,1ΓëÑ 240 that are associated with threefolds in the Kreuzer-
+Skarke database can be realized explicitly by generic or tuned Weierstrass/Tate models for
+elliptic ∩¼übrations over complex base surfaces. This includes a relatively small number of some-
+what exotic constructions, including elliptic ∩¼übrations over non-toric bases, models with new
+Tate tunings that can give rise to exotic matter in the 6D F-theory picture, tunings of gauge
+groups over non-toric curves, tunings with very large Hodge number shifts and associated
+nonabelian gauge groups, and tuned Mordell-Weil sections associated with U(1) factors in the
+corresponding 6D theory.
+arXiv:1805.05907v6  [hep-th]  4 May 2019
+
+Contents
+1 Introduction 1
+2 F-theory physics and elliptic Calabi-Yau threefold geometry 3
+2.1 Hodge numbers and the 6D massless spectrum 4
+2.2 Generic and tuned Weierstrass models for elliptic Calabi-Yau manifolds 5
+2.3 Tate form and the Tate algorithm 8
+2.4 The Zariski decomposition 11
+2.5 Zariski decomposition of a Tate tuning 12
+2.6 Matter content from anomaly constraints in F-theory 14
+2.7 Global symmetry constraints in F-theory 16
+2.8 Base surfaces for 6D F-theory models 17
+3 Elliptic ∩¼übrations in the toric re∩¼éexive polytope construction 18
+3.1 Brief review of toric varieties 18
+3.2 BatyrevΓÇÖs construction of Calabi-Yau manifolds from re∩¼éexive polytopes 20
+3.3 Fibered polytopes in the KS database 22
+3.4 Standard P2,3,1-∩¼übered polytopes and corresponding Tate models 23
+3.5 A method for analyzing ∩¼übered polytopes: ∩¼über types and 2D toric bases 26
+4 Tate tunings and the Kreuzer-Skarke database 29
+4.1 Re∩¼éexive polytopes from elliptic ∩¼übrations without singular ∩¼übers 30
+4.2 Tate tuning and polytope tops 32
+4.3 Re∩¼éexive polytopes for NHCs and Tate tunings 35
+4.3.1 NHCs with immediately re∩¼éexive polytopes 35
+4.3.2 Other NHCs: re∩¼éexive polytopes from the dual of the dual 37
+4.3.3 Re∩¼éexive polytopes from Tate tunings 37
+4.4 Multiple tops 39
+4.5 Combining tunings 43
+4.6 Tate tunings and polytope models ofso(n) gauge algebras 46
+4.7 Multiplicity in the KS database 49
+4.8 Bases with large Hodge numbers 53
+5 Systematic construction of Tate-tuned models in the KS database 54
+5.1 Algorithm: Global symmetries and Zariski decomposition for Weierstrass models 55
+5.2 Main structure of the algorithm: bases with a non-Higgsablee7 or e8 56
+5.3 Special cases: bases lacking curves of self-intersectionmΓëñΓêÆ 7 and/or having
+curves of non-negative self intersection 59
+5.4 Tate-tuned models 61
+ΓÇô i ΓÇô
+
+--- TAIL (42) ---
+threefolds,ΓÇ¥ Commun. Num. Theor. Phys.6, 51 (2012)arXiv:1109.0042 [hep-th] .
+[46] V. Kumar, D. R. Morrison and W. Taylor, ΓÇ£Global aspects of the space of 6DN = 1
+supergravities,ΓÇ¥ JHEP1011, 118 (2010)arXiv:1008.1062 [hep-th] .
+[47] M. Bertolini, P. R. Merkx and D. R. Morrison, ΓÇ£On the global symmetries of 6D superconformal
+∩¼üeld theories,ΓÇ¥ JHEP1607, 005 (2016)arXiv:1510.08056 [hep-th] .
+[48] J. J. Heckman, D. R. Morrison and C. Vafa, ΓÇ£On the Classi∩¼ücation of 6D SCFTs and
+Generalized ADE Orbifolds,ΓÇ¥ JHEP1405, 028 (2014) Erratum: [JHEP1506, 017 (2015)]
+arXiv:1312.5746 [hep-th] .
+[49] A. Grassi, ΓÇ£On minimal models of elliptic threefolds,ΓÇ¥ Math. Ann.290 (1991) 287ΓÇô301.
+[50] William Fulton, ΓÇ£Introduction to Toric Varieties,ΓÇ¥ Annals of Mathematics Study 131, Princeton
+University Press, Princeton, 1993.
+[51] K. Hori et al., ΓÇ£Mirror Symmetry,ΓÇ¥ American Mathematical Society, 2003.
+[52] V. V. Batyrev, ΓÇ£Dual polyhedra and mirror symmetry for Calabi-Yau hypersurfaces in toric
+varieties,ΓÇ¥ J. Alg. Geom.3, 493 (1994) [alg-geom/9310003].
+[53] M. Kreuzer and H. Skarke,PALP: a Package for Analyzing Lattice Polytopes.
+http://hep.itp.tuwien.ac.at/~kreuzer/CY/CYpalp.html.
+[54] A. C. Avram, M. Kreuzer, M. Mandelberg and H. Skarke, ΓÇ£Searching for K3 ∩¼übrations,ΓÇ¥ Nucl.
+Phys. B 494, 567 (1997)hep-th/9610154.
+[55] M. Kreuzer and H. Skarke, ΓÇ£Calabi-Yau four folds and toric ∩¼übrations,ΓÇ¥ J. Geom. Phys.26, 272
+(1998) hep-th/9701175.
+[56] H. Skarke, ΓÇ£String dualities and toric geometry: An Introduction,ΓÇ¥ Chaos Solitons Fractals10,
+543 (1999) hep-th/9806059.
+[57] D. Klevers, D. K. Mayorga Pena, P. K. Oehlmann, H. Piragua and J. Reuter, ΓÇ£F-Theory on all
+Toric Hypersurface Fibrations and its Higgs Branches,ΓÇ¥ JHEP1501, 142 (2015)
+arXiv:1408.4808 [hep-th] .
+[58] P. Candelas, E. Perevalov and G. Rajesh, ΓÇ£Toric geometry and enhanced gauge symmetry of F
+theory / heterotic vacua,ΓÇ¥ Nucl. Phys. B507, 445 (1997)hep-th/9704097
+[59] E. Perevalov and H. Skarke, ΓÇ£Enhanced gauged symmetry in type II and F theory
+compacti∩¼ücations: Dynkin diagrams from polyhedra,ΓÇ¥ Nucl. Phys. B505, 679 (1997)
+hep-th/9704129.
+[60] SageMath, the Sage Mathematics Software System (Version 7.1) , The Sage Developers, 2016.
+http://sagemath.org/doc/reference/schemes/sage/schemes/toric/weierstrass.html.
+[61] R. Slansky, ΓÇ£Group theory for uni∩¼üed model building,ΓÇ¥ Phys. Reports79, 1-128 (1981).
+[62] L. Anderson, J. Gray,N. Raghuram and W. Taylor, ΓÇ£Matter in Transition,ΓÇ¥ JHEP1604, 080
+(2016). arXiv:1512.05791 [hep-th]
+ΓÇô 93 ΓÇô
+
+[63] D. R. Morrison and D. S. Park, ΓÇ£F-Theory and the Mordell-Weil Group of Elliptically-Fibered
+Calabi-Yau Threefolds,ΓÇ¥ JHEP1210, 128 (2012)arXiv:1208.2695 [hep-th] .
+[64] V. Braun, T. W. Grimm and J. Keitel, ΓÇ£Complete Intersection Fibers in F-Theory,ΓÇ¥ JHEP
+1503, 125 (2015)arXiv:1411.2615 [hep-th] .
+ΓÇô 94 ΓÇô

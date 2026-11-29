@@ -1,0 +1,327 @@
+
+==========================================================================================
+### Anderson_etal_2026_Elliptic_Reids_Fantasy.txt  (623 lines)
+--- HEAD (62) ---
+MIT-CTP/5986
+An elliptic approach to ReidΓÇÖs fantasy
+Lara B. Anderson, 1,Γêù James Gray, 1,ΓÇá Richard Nally, 2,ΓÇí and Washington Taylor 2,┬º
+1Department of Physics, Robeson Hall, 0435, Virginia Tech,
+850 West Campus Drive, Blacksburg, V A 24061, USA
+2MIT Center for Theoretical Physics - a Leinweber Institute, Cambridge, MA 02139, USA
+(Dated: June 9, 2026)
+It is a long-standing problem to prove that the number of distinct topological types of Calabi-Yau
+threefolds is finite. A related proposition, ReidΓÇÖs fantasy, conjectures that all Calabi-Yau threefolds
+are connected in a single moduli space through extremal transitions. Finiteness of topological types
+has been proven for the class of elliptic and genus one fibered Calabi-Yau threefolds, which recently
+have been shown to constitute the vast majority of known Calabi-Yau threefolds; the moduli space of
+elliptic CY3ΓÇÖs is connected. In this letter, we demonstrate that all non-fibered Calabi-Yau threefolds
+in two of the largest known classes (toric hypersurfaces and complete intersections in products of
+projective spaces) are connected to fibered Calabi-Yau threefolds through a simple class of geometric
+transitions involving the shrinking of a single divisor from a fibered geometry. This suggests that
+non-fibered Calabi-Yau threefolds are rare special cases that are reached by simplifying fibered
+Calabi-Yau threefolds, and points to a natural path towards proving finiteness and ReidΓÇÖs fantasy
+for Calabi-Yau threefolds.
+INTRODUCTION
+Calabi-Yau manifolds play a central role in efforts to
+connect string theory to observable physics. The key fea-
+tures of a Calabi-Yau (CY) threefoldX, namely the ex-
+istence of a Ricci-flat metric and SU(3) holonomy, enable
+the compactification of 10D string theory to a space-time
+M10 =X├ùR 1,3 in a way that gives a solution of Ein-
+steinΓÇÖs equations preserving some supersymmetry. (Note
+that a CY threefold has three complex dimensions, and
+six real dimensions).
+While Calabi-Yau threefolds have been the subject
+of intense study by both physicists and mathematicians
+over the last four decades, some fundamental questions
+about these spaces remain unanswered. In particular, it
+is not yet known whether the number of distinct topo-
+logical types of Calabi-Yau threefolds is finite or infinite.
+Along related lines, ReidΓÇÖs fantasy [1] conjectures that
+all Calabi-Yau threefolds (including both smooth CY3s
+and spaces with some appropriate class of singularities)
+are connected to one another through various geometric
+transitions through intermediate singular geometries, in-
+cluding, for example, the famous conifold transition (see,
+e.g., [2], and references therein). It has long been known
+that complete intersection CY3s in products of projective
+space [3ΓÇô6] and hypersurface CY3s in weighted projective
+space [7] are connected by geometric transitions.
+A large class of Calabi-Yau threefolds that can be ana-
+lyzed more systematically is the set of Calabi-Yau three-
+folds that admit the structure of an elliptic or genus one
+fibration, i.e., where there is a map╧Ç:XΓåÆB 2, with
+╧ÇΓêÆ1(p) Γê╝= T 2 for almost all pointspΓêêB 2 (such a fibra-
+tion ofXis elliptic if there is an appropriate rational
+section╧â:B 2 ΓåÆX, ╧Ç╧â= id). It has been shown that
+the number of topological types of elliptic and genus one
+fibered Calabi-Yau threefolds is finite [8ΓÇô11]. Elliptically
+fibered CY3s are all connected through extremal transi-
+tions,a laReidΓÇÖs fantasy. Furthermore, recent work has
+shown that almost all known Calabi-Yau threefolds are
+equivalent through simple ΓÇ£flopΓÇ¥ transitions to an elliptic
+CY3 (99.7% of CICYs [12], 99.99% of toric hypersurface
+CY3s [13]). It is thus natural to ask whether the elliptic
+and genus one fibered CY3s in fact represent ΓÇ£typicalΓÇ¥
+Calabi-Yau threefolds, and whether there is a simple way
+--- TAIL (42) ---
+693 (1994).
+[33] S.-T. Yau, Compact Three-dimensional Kahler Manifolds
+with Zero Ricci Curvature (1986).
+[34] T. Hubsch, Calabi-yau Manifolds: Motivations and Con-
+structions, Commun. Math. Phys.108, 291 (1987).
+[35] P. Green and T. Hubsch, Calabi-yau Manifolds as Com-
+plete Intersections in Products of Complex Projective
+Spaces, Commun. Math. Phys.109, 99 (1987).
+[36] P. Candelas, A. M. Dale, C. A. Lutken, and R. Schimm-
+rigk, Complete Intersection Calabi-Yau Manifolds, Nucl.
+Phys. B298, 493 (1988).
+[37] J. Gray, A. S. Haupt, and A. Lukas, Topological Invari-
+ants and Fibration Structure of Complete Intersection
+Calabi-Yau Four-Folds, JHEP09, 093, arXiv:1405.2073
+[hep-th].
+[38] V. Braun, T. W. Grimm, and J. Keitel, Com-
+plete Intersection Fibers in F-Theory, JHEP03, 125,
+arXiv:1411.2615 [hep-th].
+[39] M. Gross, Primitive calabi-yau threefolds, Journal of Dif-
+ferential Geometry45, 288 (1997).
+[40] C. Vafa, Evidence for F theory, Nucl. Phys. B469, 403
+(1996), arXiv:hep-th/9602022.
+[41] D. R. Morrison and C. Vafa, Compactifications of F the-
+ory on Calabi-Yau threefolds. 1, Nucl. Phys. B473, 74
+(1996), arXiv:hep-th/9602114.
+[42] D. R. Morrison and C. Vafa, Compactifications of F the-
+ory on Calabi-Yau threefolds. 2., Nucl. Phys. B476, 437
+(1996), arXiv:hep-th/9603161.
+[43] D. Klevers, D. K. Mayorga Pena, P.-K. Oehlmann, H. Pi-
+ragua, and J. Reuter, F-Theory on all Toric Hypersur-
+face Fibrations and its Higgs Branches, JHEP01, 142,
+arXiv:1408.4808 [hep-th].
+[44] L. B. Anderson, J. Gray, Y.-H. He, S.-J. Lee, and A.
+Lukas, CICY package, based on methods described in
+arXiv:0911.1569, arXiv:0911.0865, arXiv:0805.2875, hep-
+th/0703249, hep-th/0702210.
+[45] H. Skarke, Weight systems for toric calabi-yau varieties
+and reflexivity of newton polyhedra, Modern Physics Let-
+ters A11, 1637 (1996).
+[46] V. Batyrev, The stringy euler number of calabiΓÇôyau hy-
+persurfaces in toric varieties and the mavlyutov duality,
+Pure and Applied Mathematics Quarterly13, 1 (2018).
+
+==========================================================================================
+### Filipazzi_Hacon_Svaldi_2021_Boundedness_Elliptic_CY3.txt  (3358 lines)
+--- HEAD (62) ---
+arXiv:2112.01352v2  [math.AG]  27 Mar 2024
+BOUNDEDNESS OF ELLIPTIC CALABIΓÇôY AU THREEFOLDS
+STEFANO FILIPAZZI, CHRISTOPHER D. HACON, AND ROBERTO SVALDI
+Abstract. We show that elliptic CalabiΓÇôYau threefolds form a bounded f amily. We also show that the
+same result holds for minimal terminal threefolds of Kodair a dimension 2, upon ∩¼üxing the rate of growth of
+pluricanonical forms and the degree of a multisection of the Iitaka ∩¼übration. Both of these hypotheses are
+necessary to prove the boundedness of such a family.
+Contents
+1. Introduction 1
+2. Preliminaries 5
+3. Finiteness of models for elliptic CalabiΓÇôYau ∩¼über spaces 17
+4. Deforming divisors in a family 29
+5. Interludium: an example 31
+6. Elliptic threefolds 34
+7. Proof of the main results 50
+References 51
+1. Introduction
+Throughout this paper, we work over the ∩¼üeld of complex numbers C.
+Normal projective varieties with numerically trivial canonical bundle (in short, K-trivial varieties) and
+mild singularities are one of the fundamental building blocks in the birat ional classi∩¼ücation of projective
+varieties and they play a prominent role in many areas of research. I t is well known that their birational
+geometry is rather rich and subtle, and many phenomena in this cont ext are yet to be fully understood.
+AmongK-trivial varieties, an important and rich class that still de∩¼ües our un derstanding is given by CalabiΓÇô
+Yau varieties, i.e., projective varieties X with Q-factorial terminal singularities, KX Γê╝ 0 and hi(OX ) = 0
+for 0 <i< dimX.
+A fundamental and long-standing question, originally due to M. Reid a nd S.-T. Yau, see, for exam-
+ple, [ Rei87, Yau09], is whether CalabiΓÇôYau threefolds have ∩¼ünitely many topological typ es. From the point
+of view of birational geometry, one could try to answer a∩¼ârmatively the above question by showing that
+2020 Mathematics Subject Classi∩¼ücation. Primary 14E30, 14J27, 14J32, Secondary 14D06.
+Key words and phrases. CalabiΓÇôYau threefolds, elliptic ∩¼übrations, boundedness, minimal model program, KawamataΓÇô
+Morrison cone conjecture.
+SF was partially supported by ERC starting grant #804334. CH was partially supported by NSF research grants no: DMS-
+1952522, DMS-1801851 and by a grant from the Simons Foundati on; Award Number: 256202. RS gratefully acknowledges
+support from the European UnionΓÇÖs Horizon 2020 research and innovation programme under the Marie Sk/suppress lodowska-Curie grant
+agreement No. 842071 and from the ΓÇ£Programma per giovani ric ercatori Rita Levi MontalciniΓÇ¥ of the Italian Ministry of
+University and Research (MUR). RS is a member of GNSAGA of IND AM.
+1
+
+2 S. FILIPAZZI, C.D. HACON, AND R. SV ALDI
+CalabiΓÇôYau threefolds are parametrized by ∩¼ünitely many algebraic fa milies of deformations. In general, K-
+trivial varieties certainly do not form ∩¼ünitely many algebraic families: in dimension 3, it su∩¼âces to consider,
+for example, the case of products of K3 surfaces and elliptic curve s ΓÇô although this example does not con-
+tradict the conjecture on the ∩¼üniteness of topological types in a ∩¼ü xed dimension. Hence, we cannot drop the
+condition on the vanishing of the middle cohomology of the structure sheaf. An interesting and important
+result towards a de∩¼ünitive answer to the question posed by Reid and Yau is due to Gross [
+Gro94]: he showed
+that there exist ∩¼ünitely many projective families Xi ΓåÆ Si ΓåÆTi over ∩¼ünite type schemes Ti such that for any
+elliptic CalabiΓÇôYau ∩¼übration f : X ΓåÆS, whose base S is a rational surface, there is a closed point t in some
+Ti such that X (resp. S) is birationally isomorphic to the ∩¼über Xt (resp. St) over t and these birational
+isomorphism can be chosen so that they identify f with the induced ∩¼übration Xt ΓåÆ St. Even better, it is
+not hard to show that the birational map X /axisshort/axisshort/arrowaxisrightXt is an isomorphism in codimension 1, and hence can be
+decomposed into a ∩¼ünite sequence of ∩¼éops. We summarize this prope rty by saying that elliptic CalabiΓÇôYau
+threefolds form a bounded family modulo ∩¼éops. Recently, Wilson [ Wil21,Wil20] has proven some new results
+in the context of boundedness of CalabiΓÇôYau threefolds at large.
+The class of elliptic CalabiΓÇôYau threefolds is of central importance in t he study of CalabiΓÇôYau threefolds
+in general: indeed, it is expected, based on known examples, that Ca labiΓÇôYau threefolds of large Picard
+rank are always elliptically ∩¼übered, perhaps after ∩¼éopping a ∩¼ünite num ber of curves. Thus, this approach
+may eventually show that CalabiΓÇôYau threefolds of large Picard rank have ∩¼ünitely many topological types.
+When the base S of an elliptic CalabiΓÇôYau f : X ΓåÆ S is not rational, then it is birational to a (possibly
+singular) Enriques surface and f is isotrivial, see [ Gra91, Theorem 3.1]. Thus, the birational geometry of
+these ∩¼übrations is well understood. Even better, by work of Koll┬┤ a r and Larsen [ KL09, Theorem 14], it is
+known that X becomes a product of a K3 or Abelian surface with an elliptic curve, af ter a quasi-┬┤ etale cover,
+--- TAIL (42) ---
+[KM98] J. Koll┬┤ ar and S. Mori, Birational geometry of algebraic varieties , Cambridge Tracts in Mathematics, vol. 134,
+Cambridge University Press, Cambridge, 1998. With the coll aboration of C. H. Clemens and A. Corti; Translated
+from the 1998 Japanese original. MR1658959 Γåæ5, 33
+[Lai11] C.-J. Lai, Varieties ∩¼übered by good minimal models , Math. Ann. 350 (2011), no. 3, 533ΓÇô547, DOI 10.1007/s00208-
+010-0574-7. MR2805635 Γåæ8, 12
+[Laz04] R. Lazarsfeld, Positivity in algebraic geometry. I , Ergebnisse der Mathematik und ihrer Grenzgebiete. 3. Folg e.
+A Series of Modern Surveys in Mathematics [Results in Mathem atics and Related Areas. 3rd Series. A Series of
+Modern Surveys in Mathematics], vol. 48, Springer-Verlag, Berlin, 2004. Classical setting: line bundles and linear
+series. MR2095471 Γåæ34
+[Mor93] D. R. Morrison, Compacti∩¼ücations of moduli spaces inspired by mirror symme try, Ast┬┤ erisque218 (1993), 243ΓÇô271.
+Journ┬┤ ees de G┬┤ eom┬┤ etrie Alg┬┤ ebrique dΓÇÖOrsay (Orsay, 1992). MR1265317 Γåæ17
+[Mum70] D. Mumford, Abelian varieties, Tata Institute of Fundamental Research Studies in Mathematics, vol. 5, Published
+for the Tata Institute of Fundamental Research, Bombay; Oxf ord University Press, London, 1970. MR0282985
+Γåæ21
+[Nak88] N. Nakayama, On Weierstrass models , Algebraic geometry and commutative algebra, Vol. II, Kino kuniya, Tokyo,
+1988, pp. 405ΓÇô431. MR977771 Γåæ2
+[PS09] Yu. G. Prokhorov and V. V. Shokurov, Towards the second main theorem on complements , J. Algebraic Geom.
+18 (2009), no. 1, 151ΓÇô199, DOI 10.1090/S1056-3911-08-00498- 0. MR2448282 Γåæ11, 35
+[Rei87] M. Reid, The moduli space of 3-folds with K = 0 may nevertheless be irreducible , Math. Ann. 278 (1987), no. 1-4,
+329ΓÇô334, DOI 10.1007/BF01458074. MR0909231 Γåæ1
+[Tot10] B. Totaro, The cone conjecture for CalabiΓÇôYau pairs in dimension 2 , Duke Math. J. 154 (2010), no. 2, 241ΓÇô263,
+DOI 10.1215/00127094-2010-039. MR2682184 Γåæ16, 17
+[Tot12] B. Totaro, Jumping of the nef cone for Fano varieties , J. Algebraic Geom. 21 (2012), no. 2, 375ΓÇô396, DOI
+10.1090/S1056-3911-2011-00557-2. MR2877439 Γåæ5, 29, 30
+[TS21] The Stacks project authors, The Stacks project , 2021. Γåæ34
+[Ver76] J.-L. Verdier, Strati∩¼ücations de Whitney et th┬┤ eor` eme de Bertini-Sard , Invent. Math. 36 (1976), 295ΓÇô312, DOI
+10.1007/BF01390015 (French). MR481096 Γåæ51
+[Wil92] P. M. H. Wilson, The K┬¿ ahler cone on CalabiΓÇôYau threefolds , Invent. Math. 107 (1992), no. 3, 561ΓÇô583, DOI
+10.1007/BF01231902. MR1150602 Γåæ30, 31, 32, 34
+[Wil21] P. M. H. Wilson, Boundedness questions for Calabi-Yau threefolds , J. Algebraic Geom. 30 (2021), no. 4, 631ΓÇô684,
+DOI 10.1090/jag/781. Γåæ2
+[Wil20] P. M. H. Wilson, CalabiΓÇôYau threefolds with Picard number three , 2020. ArXiv e-print, arXiv:2011.12876v3. Γåæ2
+[Yau09] S.-T. Yau, A survey of CalabiΓÇôYau manifolds , Surveys in di∩¼Çerential geometry. Vol. XIII. Geometry, analysis, and
+algebraic geometry: forty years of the Journal of Di∩¼Çerenti al Geometry, Surv. Di∩¼Çer. Geom., vol. 13, Int. Press,
+Somerville, MA, 2009, pp. 277ΓÇô318, DOI 10.4310/SDG.2008.v 13.n1.a9. MR2537089 Γåæ1
+EPFL, SB MATH CAG, MA C3 625 (B ╦åatiment MA), Station 8, CH-1015 Lausanne, Switzerland
+Email address : stefano.filipazzi@epfl.ch
+Department of Mathematics, University of Utah, Salt Lake City , UT 84112, USA
+Email address : hacon@math.utah.edu
+Dipartimento di Matematica ΓÇ£F. EnriquesΓÇ¥, Universit `a degli Studi di Milano, Via Saldini 50, 20133 Milano (MI),
+Italy
+Email address : roberto.svaldi@unimi.it
+
+==========================================================================================
+### Huang_Taylor_2019_Fibration_Toric_Hypersurfaces.txt  (591 lines)
+--- HEAD (62) ---
+Prepared in the style of JHEP MIT-CTP-5132
+Fibration structure
+in toric hypersurface Calabi-Y au threefolds
+Yu-Chien Huang, Washington Taylor
+Center for Theoretical Physics
+Department of Physics
+Massachusetts Institute of Technology
+77 Massachusetts Avenue
+Cambridge, MA 02139, USA
+E-mail: yc_huang at mit.edu, wati at mit.edu
+Abstract: We ∩¼ünd through a systematic analysis that all but 29,223 of the 473.8 million
+4D re∩¼éexive polytopes found by Kreuzer and Skarke have a 2D re∩¼éexive subpolytope. Such
+a subpolytope is generally associated with the presence of an elliptic or genus one ∩¼übration
+in the corresponding birational equivalence class of Calabi-Yau threefolds. This extends the
+growing body of evidence that most Calabi-Yau threefolds have an elliptically ∩¼übered phase.
+arXiv:1907.09482v2  [hep-th]  10 Sep 2019
+
+Contents
+1 Introduction 1
+2 Re∩¼éexive subpolytopes and ∩¼übrations 2
+2.1 Methodology 2
+2.2 Implementation 4
+2.3 Fibrations of polytopes versus toric varieties 4
+3 Results 7
+3.1 Fiber analysis of all re∩¼éexive 4D polytopes 7
+3.2 Asymptotics at small h1,1 7
+3.3 Mirror symmetry 10
+4 Discussion 10
+1 Introduction
+Calabi-Yau manifolds have been studied intensively by physicists and mathematicians over
+the last several decades, since the ∩¼ürst realization that these geometric spaces can be used
+to construct supersymmetric compacti∩¼ücations of string theory [1]. Despite much work, the
+question of whether the number of distinct topological types of Calabi-Yau threefolds is ∩¼ünite
+or in∩¼ünite [2] is still unresolved. The special class of Calabi-Yau manifolds that have an
+elliptic or genus one ∩¼übration, on the other hand, is better understood mathematically and
+it has been proven that there are a ∩¼ünite number of distinct Calabi-Yau threefolds of this
+type, up to birational equivalence [3]. In recent years, elliptic Calabi-Yau manifolds have been
+studied in great detail by physicists due to their role in the nonperturbative formulation of
+string theory known as F-theory [4ΓÇô6]. Using a combination of methods and insights from
+mathematics and physics, and building on GrassiΓÇÖs results for minimal models of the bases
+that support elliptic ∩¼übrations [7], we have a good global understanding of the connected
+space of elliptic Calabi-Yau threefolds, the bounds on their Hodge numbers, and a systematic
+approach to constructing such threefolds that can be used to essentially enumerate all elliptic
+Calabi-Yau threefolds at largeh2,1, though there are technical issues that make a complete
+enumeration at smaller values ofh2,1 currently out of reach (see e.g. [8ΓÇô13]).
+There is a growing body of evidence that most known Calabi-Yau threefolds are in fact
+elliptic or genus one ∩¼übered (at least up to birational equivalence). Some of the largest known
+sets of Calabi-Yau threefolds are the 7,890 complete intersection Calabi-Yau (CICY) threefolds
+[14], more generalized complete intersection Calabi-Yaus [15], and the Calabi-Yau threefolds
+ΓÇô 1 ΓÇô
+
+constructed as hypersurfaces in toric varieties associated with the 473.8 million re∩¼éexive 4D
+polytopes [16]. It was shown in [17, 18] that 99.3% of the CICY threefolds have an ΓÇ£obviousΓÇ¥
+genus one or elliptic ∩¼übration, and that many of these threefolds admit many such ∩¼übrations;
+similar results hold for discrete quotients of the CICY threefolds [19]. It was shown in [20] that
+many polytopes in the Kreuzer-Skarke (KS) database [21] have a structure compatible with
+a K3 ∩¼übration. A systematic construction of elliptic CY threefolds at large Hodge numbers
+over toric base surfaces [22] showed that all Hodge number pairs in the KS database with
+h1,1ΓëÑ 240 orh2,1ΓëÑ 240 are associated with such elliptic Calabi-Yau threefolds. A systematic
+direct study of the ∩¼übration structure of the polytopes in the KS database was initiated in
+[23]; in that paper we found that all polytopes associated with Calabi-Yau threefolds having
+h1,1ΓëÑ 150 or h2,1ΓëÑ 150 have a re∩¼éexive 2D subpolytope, indicating a structure compatible
+--- TAIL (42) ---
+[39] M. Cveti─ì, A. Grassi, D. Klevers and H. Piragua, ΓÇ£Chiral Four-Dimensional F-Theory
+Compacti∩¼ücations With SU(5) and Multiple U(1)-Factors,ΓÇ¥ JHEP1404, 010 (2014)
+arXiv:1306.3987 [hep-th] .
+ΓÇô 14 ΓÇô
+
+[40] M. Dierigl, P. K. Oehlmann and F. Ruehle, ΓÇ£Global Tensor-Matter Transitions in F-Theory,ΓÇ¥
+Fortsch. Phys.66, no. 7, 1800037 (2018)arXiv:1804.07386 [hep-th] .
+[41] I. Achmed-Zade, I. Garc├â┼ïa-Etxebarria and C. Mayrhofer, ΓÇ£A note on non-∩¼éat points in the
+SU(5) ├â┼« U(1)P Q F-theory model,ΓÇ¥ JHEP1905, 013 (2019)arXiv:1806.05612 [hep-th] .
+[42] J. Tian and Y. N. Wang, ΓÇ£E-string spectrum and typical F-theory geometry,ΓÇ¥
+arXiv:1811.02837 [hep-th] .
+[43] F. Apruzzi, L. Lin and C. Mayrhofer, ΓÇ£Phases of 5d SCFTs from M-/F-theory on Non-Flat
+Fibrations,ΓÇ¥ JHEP1905, 187 (2019)arXiv:1811.12400 [hep-th] .
+[44] F. Apruzzi, C. Lawrie, L. Lin, S. Schafer-Nameki and Y. N. Wang, ΓÇ£Fibers add Flavor, Part I:
+Classi∩¼ücation of 5d SCFTs, Flavor Symmetries and BPS States,ΓÇ¥arXiv:1907.05404 [hep-th] .
+[45] P. Berglund and T. Hubsch, ΓÇ£A Generalized Construction of Calabi-Yau Models and Mirror
+Symmetry,ΓÇ¥ SciPost Phys.4, no. 2, 009 (2018)arXiv:1611.10300 [hep-th] .
+[46] D. R. Morrison and W. Taylor, ΓÇ£Classifying bases for 6D F-theory models,ΓÇ¥ Central Eur. J.
+Phys. 10, 1072 (2012),arXiv:1201.1943 [hep-th] .
+[47] A. Klemm, B. Lian, S. S. Roan and S. T. Yau, ΓÇ£Calabi-Yau fourfolds for M theory and F theory
+compacti∩¼ücations,ΓÇ¥ Nucl. Phys. B518, 515 (1998)hep-th/9701023.
+[48] W. Taylor and Y. N. Wang, ΓÇ£A Monte Carlo exploration of threefold base geometries for 4d
+F-theory vacua,ΓÇ¥ JHEP1601, 137 (2016),arXiv:1510.04978 [hep-th] .
+[49] M. Demirtas, C. Long, L. McAllister and M. Stillman, ΓÇ£The Kreuzer-Skarke Axiverse,ΓÇ¥
+arXiv:1808.01282 [hep-th] .
+[50] R. Friedman, J. Morgan and E. Witten, ΓÇ£Vector bundles and F theory,ΓÇ¥ Commun. Math. Phys.
+187, 679 (1997)hep-th/9701162.
+[51] R. Davies, ΓÇ£The Expanding Zoo of Calabi-Yau Threefolds,ΓÇ¥ Adv. High Energy Phys.2011,
+901898 (2011) arXiv:1103.3156 [hep-th] .
+[52] V. Braun, T. W. Grimm and J. Keitel, ΓÇ£Complete Intersection Fibers in F-Theory,ΓÇ¥ JHEP
+1503, 125 (2015)arXiv:1411.2615 [hep-th] .
+[53] M. x. Huang, S. Katz and A. Klemm, ΓÇ£Topological String on elliptic CY 3-folds and the ring of
+Jacobi forms,ΓÇ¥ JHEP1510, 125 (2015)arXiv:1501.04891 [hep-th] .
+[54] J. Gray, A. S. Haupt and A. Lukas, ΓÇ£Topological Invariants and Fibration Structure of Complete
+Intersection Calabi-Yau Four-Folds,ΓÇ¥ JHEP1409, 093 (2014)arXiv:1405.2073 [hep-th] .
+[55] F. Schoeller and H. Skarke, ΓÇ£All Weight Systems for Calabi-Yau Fourfolds from Re∩¼éexive
+Polyhedra,ΓÇ¥arXiv:1808.02422 [hep-th] .
+[56] J. Halverson, C. Long and B. Sung, ΓÇ£Algorithmic universality in F-theory compacti∩¼ücations,ΓÇ¥
+Phys. Rev. D96, no. 12, 126006 (2017)arXiv:1706.02299 [hep-th] .
+[57] W. Taylor and Y. N. Wang, ΓÇ£Scanning the skeleton of the 4D F-theory landscape,ΓÇ¥ JHEP1801,
+111 (2018) arXiv:1710.11235 [hep-th]] .
+ΓÇô 15 ΓÇô

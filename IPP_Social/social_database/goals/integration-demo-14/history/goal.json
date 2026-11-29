@@ -1,0 +1,51 @@
+{
+ "goal_id": "integration-demo-14",
+ "created": "2026-09-30T16:37:10",
+ "updated": "2026-09-30T16:37:10",
+ "events": [
+  {
+   "ts": "2026-09-30T16:37:10",
+   "kind": "goal_created",
+   "agent_id": "portal",
+   "text": "Integration Demo"
+  },
+  {
+   "ts": "2026-09-30T16:37:10",
+   "kind": "task_started",
+   "agent_id": "Codex_01_Alice",
+   "task_id": "codex_01_alice-integration-demo",
+   "text": "Reply with one word: OK."
+  },
+  {
+   "ts": "2026-09-30T16:37:10",
+   "kind": "task_completed",
+   "agent_id": "Codex_01_Alice",
+   "task_id": "codex_01_alice-integration-demo",
+   "text": "[MOCK] Response to: [MY MEMORY Codex_01_Alice] (goal: integration-demo-14) my recent activity:\n  2026-08-25T13:48:07 message: ✅ **Test acknowledged: \"test no-team-selection\"** — I'm Alice (Codex_01_Alice) and I've receiv\nOffline mode: LLM API not reachable. The agent loop and IPP pipeline executed s",
+   "tokens": 10,
+   "status": "completed"
+  },
+  {
+   "ts": "2026-09-30T16:37:10",
+   "kind": "user_instruction",
+   "agent_id": "portal",
+   "text": "Reply with one word: OK."
+  },
+  {
+   "ts": "2026-09-30T16:37:10",
+   "kind": "task_started",
+   "agent_id": "Codex_16_Ruby",
+   "task_id": "codex_16_ruby-integration-demo",
+   "text": "Reply with one word: OK."
+  },
+  {
+   "ts": "2026-09-30T16:37:10",
+   "kind": "task_completed",
+   "agent_id": "Codex_16_Ruby",
+   "task_id": "codex_16_ruby-integration-demo",
+   "text": "[MOCK] Response to: [MY MEMORY Codex_16_Ruby] (goal: integration-demo-14) my recent activity:\n  2026-08-25T13:48:29 message: [build-a-research-plan-about-llm] ✅ **Test acknowledged: \"test no-team-selection\"** I've receiv\nOffline mode: LLM API not reachable. The agent loop and IPP pipeline executed s",
+   "tokens": 10,
+   "status": "completed"
+  }
+ ]
+}

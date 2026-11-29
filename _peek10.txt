@@ -1,0 +1,327 @@
+
+==========================================================================================
+### Gray_Wang_2021_Free_Quotients_Favorable_CY.txt  (1733 lines)
+--- HEAD (62) ---
+Free Quotients of Favorable Calabi-Yau Manifolds
+James Gray 1 and Juntao Wang 2,3
+1Department of Physics, Robeson Hall, Virginia Tech
+Blacksburg, VA 24061, U.S.A.
+2Yanqi Lake Beijing Institute of Mathematical Sciences and Applications,
+Yanqihu, Huairou District, Beijing, 101408, China
+3Yau Mathematical Sciences Center, Tsinghua University,
+Beijing, 100084, China
+Abstract
+Non-simply connected Calabi-Yau threefolds play a central role in the study of string compact-
+i∩¼ücations. Such manifolds are usually described by quotienting a simply connected Calabi-Yau
+variety by a freely acting discrete symmetry. For the Calabi-Yau threefolds described as com-
+plete intersections in products of projective spaces, a classi∩¼ücation of such symmetries descending
+from linear actions on the ambient spaces of the varieties has been given in [16]. However, which
+symmetries can be described in this manner depends upon the description that is being used to
+represent the manifold. In [25] new, favorable, descriptions were given of this data set of Calabi-
+Yau threefolds. In this paper, we perform a classi∩¼ücation of cyclic symmetries that descend from
+linear actions on the ambient spaces of these new favorable descriptions. We present a list of 129
+symmetries/non-simply connected Calabi-Yau threefolds. Of these, at least 33, and potentially
+many more, are topologically new varieties.
+jamesgray@vt.edu
+juntao.wang@bimsa.cn
+arXiv:2112.12683v1  [hep-th]  23 Dec 2021
+
+Contents
+1 Introduction 1
+2 Scanning Algorithm 3
+2.1 Symmetries from linear actions on ambient spaces . . . . . . . . . . . . . . . . . . . . 3
+2.1.1 An example . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+2.2 The algorithm . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+2.3 Fixed point freeness checks from character valued indices . . . . . . . . . . . . . . . . 10
+2.3.1 Character valued cohomology on a single projective space . . . . . . . . . . . . 11
+2.3.2 Character valued indices on products of projective spaces . . . . . . . . . . . . 12
+2.3.3 Character valued indices on CICYs . . . . . . . . . . . . . . . . . . . . . . . . . 14
+3 Results 16
+3.1 Statistics and database of results . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+3.2 Ruling out non-permuting cyclic symmetries for the new favorable CICYs . . . . . . . 18
+3.3 An example of a symmetry appearing in both favorable and non-favorable con∩¼ügurations 20
+3.4 An example of a new symmetry . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+4 Conclusions and Future Directions 23
+A Appendix 24
+1 Introduction
+Non-simply connected Calabi-Yau threefolds play a central role in many studies of string theory
+compacti∩¼ücations. In heterotic string model building, a non-trivial fundamental group is needed to
+allow for the possibility of Wilson line breaking of Grand Uni∩¼üed groups [1, 2] (see [3ΓÇô11] for recent
+examples with the exact spectrum of the minimal supersymmetric standard model). This is especially
+important given work which shows that other approaches to achieving the standard model gauge group
+are hard to realize [12]. In many other applications, non-simply connected Calabi-Yau threefolds are
+used simply because, due to their construction via quotients, they often have fewer moduli. This
+leads to more tractable computations in providing concrete examples of various physical phenomena
+(see [13,14] for some illustrative examples of this type). Unfortunately, non-simply connected Calabi-
+Yau threefolds are rare in the known set of such manifolds. A set of 1695 such spaces associated to
+the complete intersection Calabi-Yau manifolds in products of projective spaces (CICYs) was initially
+studied in [15] with a complete classi∩¼ücation being provided in [16]. There are 16 cases with non-trivial
+fundamental group in the set of hypersurfaces in toric varieties [17] and two more cases related to this
+data set were isolated in [18]. These are the only known examples related to these two constructions,
+which are the data sets most commonly used in the physics literature.
+In this paper we will classify a new set of non-simply connected Calabi-Yau threefolds. This will
+be achieved by classifying a set of discrete, freely acting symmetries on simply connected Calabi-Yau
+manifolds, which can then be used to form a non-simply connected and smooth Calabi-Yau quotient.
+The symmetries we have classi∩¼üed are available at this online database.
+In [16], Volker Braun classi∩¼üed a particular set of freely acting symmetries on the CICYs which
+--- TAIL (42) ---
+077 (2017) doi:10.1007/JHEP10(2017)077 [arXiv:1708.07907 [hep-th]].
+[26] P. Candelas, P. S. Green and T. Hubsch, ΓÇ£Rolling Among Calabi-Yau Vacua,ΓÇ¥ Nucl. Phys. B
+330, 49 (1990) doi:10.1016/0550-3213(90)90302-T
+[27] T. Hubsch, ΓÇ£Calabi-Yau manifolds: A Bestiary for physicists,ΓÇ¥
+[28] A. Constantin, J. Gray and A. Lukas, ΓÇ£Hodge Numbers for All CICY Quotients,ΓÇ¥ JHEP 01,
+001 (2017) doi:10.1007/JHEP01(2017)001 [arXiv:1607.01830 [hep-th]].
+[29] P. Candelas and A. Constantin, ΓÇ£Completing the Web of Z3 - Quotients of Complete
+Intersection Calabi-Yau Manifolds,ΓÇ¥ Fortsch. Phys. 60, 345-369 (2012)
+doi:10.1002/prop.201200044 [arXiv:1010.1878 [hep-th]].
+[30] P. Candelas, A. Constantin and C. Mishra, ΓÇ£Hodge Numbers for CICYs with Symmetries of
+Order Divisible by 4,ΓÇ¥ Fortsch. Phys. 64, no.6-7, 463-509 (2016) doi:10.1002/prop.201600005
+[arXiv:1511.01103 [hep-th]].
+[31] P. Candelas, A. Constantin and C. Mishra, ΓÇ£Calabi-Yau Threefolds with Small Hodge
+Numbers,ΓÇ¥ Fortsch. Phys. 66, no.6, 1800029 (2018) doi:10.1002/prop.201800029
+[arXiv:1602.06303 [hep-th]].
+27
+
+[32] L. B. Anderson, F. Apruzzi, X. Gao, J. Gray and S. J. Lee, ΓÇ£A new construction of CalabiΓÇôYau
+manifolds: Generalized CICYs,ΓÇ¥ Nucl. Phys. B 906, 441-496 (2016)
+doi:10.1016/j.nuclphysb.2016.03.016 [arXiv:1507.03235 [hep-th]].
+[33] P. Berglund and T. H┬¿ ubsch, ΓÇ£On CalabiΓÇôYau generalized complete intersections from
+Hirzebruch varieties and novel K3-∩¼übrations,ΓÇ¥ Adv. Theor. Math. Phys. 22, 261-303 (2018)
+doi:10.4310/ATMP.2018.v22.n2.a1 [arXiv:1606.07420 [hep-th]].
+[34] P. Berglund and T. Hubsch, ΓÇ£A Generalized Construction of Calabi-Yau Models and Mirror
+Symmetry,ΓÇ¥ SciPost Phys. 4, no.2, 009 (2018) doi:10.21468/SciPostPhys.4.2.009
+[arXiv:1611.10300 [hep-th]].
+[35] A. Garbagnati and B. van Geemen, ΓÇ£A remark on generalized complete intersections,ΓÇ¥ Nucl.
+Phys. B 925, 135-143 (2017) doi:10.1016/j.nuclphysb.2017.10.006 [arXiv:1708.00517
+[math.AG]].
+[36] Q. Jia and H. Lin, ΓÇ£Calabi-Yau generalized complete intersections and aspects of cohomology
+of sheaves,ΓÇ¥ J. Math. Phys. 61, no.5, 052301 (2020) doi:10.1063/1.5058139 [arXiv:1809.04714
+[hep-th]].
+[37] L. B. Anderson, J. Gray, Y.-H. He, S.-J. Lee, and A. Lukas, ΓÇ£ΓÇ£CICY packageΓÇ¥, based on
+methods described in arXiv:0911.1569, arXiv:0911.0865, arXiv:0805.2875, hep-th/0703249,
+hep-th/0702210,ΓÇ¥.
+[38] The GAP Group, GAP ΓÇô Groups, Algorithms, and Programming, Version 4.11.1 ; 2021,
+https://www.gap-system.org.
+[39] Decker, W., Greuel, G.-M., P∩¼üster, G., Sch┬¿ onemann, H.: Singular 4-2-1 ΓÇö A computer
+algebra system for polynomial computations. http://www.singular.uni-kl.de (2021).
+[40] Harris, J., Fulton, W. ΓÇ£Representation Theory: A First CourseΓÇ¥. Germany: Springer New
+York, 2013.
+28
+
+==========================================================================================
+### Candelas_Constantin_2010_Z3_Quotients_Web.txt  (1321 lines)
+--- HEAD (62) ---
+Completing the Web of Z3 - Quotients
+of Complete Intersection Calabi-Yau Manifolds
+Philip Candelas 1 and Andrei Constantin 2
+1Mathematical Institute
+Oxford University
+24-29 St. GilesΓÇÖ
+Oxford OX1 3LB, UK
+2Rudolf Peierls Centre for Theoretical Physics
+Oxford University
+1 Keble Road
+Oxford OX1 4NP, UK
+Abstract
+We complete the study [1] of smoothZ3-quotients of complete intersection Calabi-Yau
+threefolds by discussing the six new manifolds that admit free Z3 actions that were
+discovered in [2]. These manifolds were missed in [1] and complete the web of smooth
+Z3-quotients in a nice way. We discuss the transitions between these manifolds and
+include also the other manifolds of the web. This leads to the conclusion that the
+web of Z3-free quotients of complete intersection Calabi-Yau threefolds is connected
+by conifold transitions.
+arXiv:1010.1878v1  [hep-th]  9 Oct 2010
+
+Contents
+1 Introduction and Generalities 1
+1.1 Important aspects of CICY quotients . . . . . . . . . . . . . . . . . . . . . . 3
+1.2 Conifold transitions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+2 The new Z3 quotients 6
+2.1 The manifold X 12,18 with quotient X 6,8 = X 12,18/Z3 . . . . . . . . . . . . . 6
+2.2 The manifold X 9,21 with quotient X 5,9 = X 9,21/Z3 . . . . . . . . . . . . . . 9
+2.3 The manifold X 11,26 with quotient X 5,10 = X 11,26/Z3 . . . . . . . . . . . . 11
+2.4 The manifold X 8,29 with quotient X 4,11 = X 8,29/Z3 . . . . . . . . . . . . . 13
+2.5 The manifold X 7,37 with quotient X 3,13 = X 7,37/Z3 . . . . . . . . . . . . . 15
+2.6 The manifold X 11,29 with quotient X 5,11 = X 11,29/Z3 . . . . . . . . . . . . 17
+3 The web of Z3 quotients 19
+3.1 Conifold transitions between smooth quotients of Calabi-Yau threefolds . . . 19
+3.2 The web of Z3 quotients . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+A The list of smooth Z3 quotients of CICYΓÇÖs 22
+
+1. Introduction and Generalities
+Non-simply connected Calabi-Yau threefolds have played an important role in the compact-
+i∩¼ücation of the heterotic string theory for a long time [3,4]. Most of the known examples
+of such manifolds are quotients of complete intersection Calabi-Yau (CICY) manifolds by
+freely acting discrete symmetries.
+The interest in smooth quotients of CICY manifolds was renewed with the observation, made
+in [5], that there is an interesting corner in the string landscape, corresponding to Calabi-Yau
+threefolds with small Hodge numbers. Subsequently, this corner was populated with some 80
+new manifolds [1], constructed either as free or resolved quotients of CICY manifolds. The
+observation was made also that quotients with isomorphic fundamental groups form webs
+connected by conifold transitions. The search for CICY manifolds admitting free linear group
+actions was completed, for the con∩¼ügurations of the CICY list, by Braun [2] by means of an
+automated scan, leading to a classi∩¼ücation of all linear actions of discrete groups on the CICY
+manifolds constructed in [6]. Together with many new examples of free quotients this search
+revealed also a new manifold with Euler number ΓêÆ6, leading to a physical model with three
+generations of particles interacting according to the gauge group of the Standard Model. This
+manifold [7], realized as a quotient by a group of order 12, enjoys the remarkable property
+of having the smallest possible Hodge numbers for a manifold for which three generations of
+particles is achieved via the standard embedding, namely ( h1,1, h2,1) = (1, 4).
+It would be both interesting and important to give a detailed account of all the new manifolds
+and symmetries uncovered by [2]. Our aim here, however, is more modest: we give instead a
+detailed description of the six new Z3 quotients appearing in the list [2], which were missed
+in [1]. This more modest goal is nevertheless worthwhile since the new Z3 manifolds ∩¼üt into
+the web of Z3 manifolds in an interesting way, as may be seen by referring to Figure 1, which
+shows this web, with the six new quotient manifolds indicated by red dots.
+--- TAIL (42) ---
+[1] P. Candelas and R. Davies, ΓÇ£New Calabi-Yau Manifolds with Small Hodge NumbersΓÇ¥,
+Fortsch. Phys. 58, 383 (2010), arXiv:0809.4681 [hep-th].
+[2] V. Braun, ΓÇ£On Free Quotients of Complete Intersection Calabi-Yau ManifoldsΓÇ¥,
+arXiv:1003.3235 [hep-th].
+[3] P. Candelas, G. Horowitz, A. Strominger and E. Witten, ΓÇ£Vacuum con∩¼ügurations for
+superstringsΓÇ¥, Nucl. Phys. B 258: 46-74 (1985).
+[4] S.-T. Yau, ΓÇ£Compact three-dimensional K┬¿ ahler manifolds with zero Ricci curvatureΓÇ¥,
+in: Proc. of Symposium on Anomalies, Geometry, Topology, 395, World Scienti∩¼üc, Sin-
+gapore, 1985.
+G. Tian and S.-T. Yau, ΓÇ£Three-dimensional algebraic manifolds with c1 = 0 and
+╧ç = ΓêÆ6ΓÇ¥, in: Mathematical aspects of string theory (San Diego, Calif., 1986), 543,
+Adv. Ser. Math. Phys., 1, World Scienti∩¼üc, Singapore, 1987.
+[5] P. Candelas, X. de la Ossa, Y. H. He and B. Szendroi, ΓÇ£Triadophilia: A Special Corner
+in the LandscapeΓÇ¥, Adv. Theor. Math. Phys. 12 429 (2008), arXiv:0706.3134 [hep-th].
+[6] P. Candelas, A. M. Dale, C. A. L┬¿ utken and R. Schimmrigk, ΓÇ£Complete Intersection
+Calabi-Yau ManifoldsΓÇ¥, Nucl. Phys. B 298, 493 (1988).
+[7] V. Braun, P. Candelas and R. Davies ΓÇ£A Three-Generation Calabi-Yau Manifold with
+Small Hodge NumbersΓÇ¥, Fortsch. Phys. 58, 467 (2010), arxiv: 0910.5464 [hep-th].
+[8] T. H┬¿ ubsch, ΓÇ£Calabi-Yau Manifolds, a Bestiary for PhysicistsΓÇ¥, World Scienti∩¼ü, Singa-
+pore, 1994.
+[9] V. Bouchard and R. Donagi, ΓÇ£On a Class of Non-Simply Connected Calabi-Yau Three-
+foldsΓÇ¥, Comm. Numb. Theor. Phys. 2, 1-61 (2008) , arXiv:0704.3096 [math.AG].
+[10] http://thp.uni-bonn.de/Supplements/cy.html .
+[11] http://www-thphys.physics.ox.ac.uk/user/AndreLukas .
+[12] P. Green and T. H┬¿ ubsch, ΓÇ£Polynomial Deformations And Cohomology Of Calabi-Yau
+ManifoldsΓÇ¥, Commun. Math. Phys. 113 (1987) 505.
+[13] G.-M. Greuel, G. P∩¼üster, and H. Sch┬¿ onemann. Singular 3.0.4. A Computer Alge-
+bra System for Polynomial Computations. Centre for Computer Algebra, University of
+Kaiserslautern (2007). http://www.singular.uni-kl.de.
+27
+
+[14] J. Gray, Y. H. He, A. Ilderton and A. Lukas, ΓÇ£STRINGVACUA: A Mathematica Package
+for Studying Vacuum Con∩¼ügurations in String Phenomenology,ΓÇ¥ arXiv:0801.1508. See
+also: http://www-thphys.physics.ox.ac.uk/projects/Stringvacua
+[15] P. S. Green and T. H┬¿ ubsch, ΓÇ£Possible Phase Transitions among Calabi-Yau Compacti-
+∩¼ücationsΓÇ¥, Phys. Rev. Lett. 61 (1988) 1163, ΓÇ£Connecting Moduli Spaces of Calabi-Yau
+ThreefoldsΓÇ¥, Comm. Math. Phys. 119 (1988) 431.
+[16] P. Candelas, P. S. Green and T. H┬¿ ubsch, ΓÇ£Rolling Among Calabi-Yau VacuaΓÇ¥, Nucl.
+Phys. B 330 (1990) 49.
+[17] P. Candelas and X. C. de la Ossa, ΓÇ£Comments on ConifoldsΓÇ¥, Nucl. Phys. B 342 (1990)
+246.
+28
+
+==========================================================================================
+### Monti_2023_Automorphisms_Quotients_TypeA.txt  (2010 lines)
+--- HEAD (62) ---
+arXiv:2308.14615v3  [math.AG]  16 Sep 2024
+THE CLASSIFICA TION OF AUTOMORPHISMS AND QUOTIENTS
+OF CALABI-Y AU THREEFOLDS OF TYPE A
+MARTINA MONTI
+Abstract. The aim of the paper is to investigate the only two families F A
+G of Calabi-
+Yau 3-folds A/G with A an abelian 3-fold and G Γëñ Aut(A) a ∩¼ünite group acting freely:
+one in constructed in [ 11] and the other is presented here. We provide a complete
+classi∩¼ücation of the automorphism group of X Γêê F A
+G . Additionally, we construct and
+classify the quotients X/╬Ñ for any ╬Ñ Γëñ Aut(X). Speci∩¼ücally, for those groups ╬Ñ
+that preserve the volume form of X then X/╬Ñ admits a desingularization Y which is
+a Calabi-Yau 3-fold: we compute the Hodge numbers and the fundamental grou p of
+these Y , thereby determining all topological in-equivalent Calab i-Yau 3-folds obtained
+in this way.
+Introduction
+In the last years free quotients of complex tori are not again complex tori, called
+Generalized Hyperelliptic Manifolds (GHM) , have gained signi∩¼ücant attention as they
+are the natural generalizations of the bi-elliptic surface s, see [ 24], [ 9], [ 11], [ 26], [ 22], [ 18],
+[14], [ 7].
+We are interested in GHMs that have trivial canonical bundle , speci∩¼ücally in those
+that Calabi-Yau manifolds. The GHMs that are also Calabi-Ya u manifolds were ∩¼ürst
+introduced by Oguiso and Sakurai in [ 26]. As the authors observed these Calabi-Yau
+manifolds have in∩¼ünite fundamental group, c2 = 0 and they donΓÇÖt contain rational curves.
+Moreover, we observe that they appear only in odd dimension h igher than 1 and the
+complex torus in always projective, in fact they are called Calabi-Yau manifolds of type
+A, see lemma 1.11. In [ 26] the authors provided a full classi∩¼ücation of these manifol ds
+in dimension 3. There are only two possible groups to construct Calabi-Yau threefolds
+of type A: the group (Z/2Z)2 and the dihedral group D4 of order 8. In this article we
+consider the two families F A
+G of Calabi-Yau threefolds of type A. The main purpose is
+to classify the automorphism group and the quotients of A/G = X Γêê F A
+G and we mainly
+focus on the case G Γëâ D4.
+The family F A
+D4 is constructed in [ 11] and using similar techniques we construct the
+F A
+(Z/2Z)2 , see Section 7. Both the families are irreducible and the space of parameter s has
+dimension equal to h2,1(X) = h1,1(X) =
+∩ú▒
+∩ú▓
+∩ú│
+2 G Γëâ D4
+3 G Γëâ (Z/2Z)2
+with X Γêê F A
+G . According
+to a well-known result, see Theorem
+1.7, the automorphism group of X Γêê F A
+G can
+be computed by study the normalizer N Aut(A)(G). We ∩¼ünd that Aut (X) is ∩¼ünite and
+Key words and phrases. Cone Conjecture, Generalized Hyperelliptic Manifolds, Co nvex Geometry
+2020 Mathematics Subject Classi∩¼ücation. 14E20, 14E30, 14J40, 14K99.
+1
+
+2 MARTINA MONTI
+contains only elements of order 2 for every X Γêê F A
+G . In particular, we explicitly describe
+the generators: for G Γëâ D4 see Theorem
+5.1 and for G Γëâ (Z/2Z)2 see Theorem 6.1. This
+knowledge allows us to construct and classify all the possib le quotients Y of X Γêê F A
+G , up
+to a desingularization.
+--- TAIL (42) ---
+Ekedahl). Commun. Contemp. Math. , 22(7):1950092, 15, 2020.
+[13] W. Chen and Y. Ruan. A new cohomology theory of orbifold. Comm. Math. Phys. , 248(1):1ΓÇô31,
+2004.
+[14] A. Demleitner and C. Gleissner. The classi∩¼ücation of ri gid hyperelliptic fourfolds. Ann. Mat. Pura
+Appl. (4) , 202(3):1425ΓÇô1450, 2023.
+[15] R. Donagi and K. Wendland. On orbifolds and free fermion constructions. J. Geom. Phys. ,
+59(7):942ΓÇô968, 2009.
+[16] A. Fujiki. Finite automorphism groups of complex tori o f dimension two. Res. Inst. Math. Sci. ,
+24(1):1ΓÇô97, 1998.
+[17] M. Gross, D. Huybrechts, and D. Joyce. Calabi-Yau manifolds and related geometries . Universitext.
+Springer-Verlag, Berlin, 2003. Lectures from the Summer Sc hool held in Nordfjordeid, June 2001.
+[18] M. Halenda and R. Lutowski. Symmetry of complex ∩¼éat mani fols. arXiv:1905.11178.
+[19] Robin Hartshorne. Ample subvarieties of algebraic varieties , volume Vol. 156 of Lecture Notes in
+Mathematics. Springer-Verlag, Berlin-New York, 1970. Notes written in collaboration with C. Musili.
+[20] Allen Hatcher. Algebraic topology. Cambridge University Press, Cambridge, 2002.
+[21] Daniel Huybrechts. Complex geometry. Universitext. Springer-Verlag, Berlin, 2005. An introdu ction.
+[22] Atsushi Kanazawa. Calabi-Yau threefolds with in∩¼ünite fundamental group. In String-Math 2014 ,
+volume 93 of Proc. Sympos. Pure Math. , pages 335ΓÇô341. Amer. Math. Soc., Providence, RI, 2016.
+
+30 MARTINA MONTI
+[23] J. Koll├ír. Shafarevich maps and plurigenera of algebra ic varieties. Invent. Math. , 113(1):177ΓÇô215,
+1993.
+[24] Herbert Lange. Hyperelliptic varieties. Tohoku Math. J. (2) , 53(4):491ΓÇô510, 2001.
+[25] Robert Lazarsfeld. Positivity in algebraic geometry. I , volume 48 of Ergebnisse der Mathematik und
+ihrer Grenzgebiete. 3. Folge. A Series of Modern Surveys in M athematics [Results in Mathematics
+and Related Areas. 3rd Series. A Series of Modern Surveys in M athematics]. Springer-Verlag, Berlin,
+2004. Classical setting: line bundles and linear series.
+[26] K. Oguiso and J. Sakurai. Calabi-Yau threefolds of quot ient type. Asian J. Math. , 5(1):43ΓÇô77, 2001.
+[27] Keiji Oguiso. Automorphism groups of Calabi-Yau manif olds of Picard number 2. J. Algebraic
+Geom., 23(4):775ΓÇô795, 2014.
+[28] Shi-Shyr Roan. Minimal resolutions of Gorenstein orbi folds in dimension three. Topology, 35(2):489ΓÇô
+508, 1996.
+[29] Claire Voisin. Hodge theory and complex algebraic geometry. I , volume 76 of Cambridge Studies in
+Advanced Mathematics. Cambridge University Press, Cambridge, english edition, 2007. Translated
+from the French by Leila Schneps.
+[30] J. A. Wolf. Spaces of constant curvature . AMS Chelsea Publishing, Providence, RI, sixth edition,
+2011.
+Dipar timento di Ma tema tica Federigo Enriques - UNIMI, Via C esare Saldini, 50, 20133
+Milano MI, Italia and Labora toire de Ma th├⌐ma tiques et Appli ca tions - Universit├⌐ de
+Poitiers, UMR 7348 du CNRS, 11 bd Marie et Pierre Curie, 86073 Poitiers Cedex 9,
+Frances
+Email address : martina.monti1@unimi.it

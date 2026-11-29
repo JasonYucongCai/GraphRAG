@@ -1,0 +1,51 @@
+{
+ "goal_id": "integration-demo-10",
+ "created": "2026-08-25T08:43:46",
+ "updated": "2026-08-25T08:43:46",
+ "events": [
+  {
+   "ts": "2026-08-25T08:43:46",
+   "kind": "goal_created",
+   "agent_id": "portal",
+   "text": "Integration Demo"
+  },
+  {
+   "ts": "2026-08-25T08:43:46",
+   "kind": "task_started",
+   "agent_id": "Codex_01_Alice",
+   "task_id": "codex_01_alice-integration-demo",
+   "text": "Reply with one word: OK."
+  },
+  {
+   "ts": "2026-08-25T08:43:46",
+   "kind": "task_completed",
+   "agent_id": "Codex_01_Alice",
+   "task_id": "codex_01_alice-integration-demo",
+   "text": "[MOCK] Response to: [MY MEMORY Codex_01_Alice] (goal: integration-demo-10) my recent activity:\n  2026-08-25T08:38:17 reply -> user: [MOCK] Response to: [MY MEMORY Codex_01_Alice] my recent activity: 2026-08-25T08:38:17 t\nOffline mode: DeepSeek API not reachable. The agent loop and IPP pipeline execu",
+   "tokens": 10,
+   "status": "completed"
+  },
+  {
+   "ts": "2026-08-25T08:43:46",
+   "kind": "user_instruction",
+   "agent_id": "portal",
+   "text": "Reply with one word: OK."
+  },
+  {
+   "ts": "2026-08-25T08:43:46",
+   "kind": "task_started",
+   "agent_id": "Codex_16_Ruby",
+   "task_id": "codex_16_ruby-integration-demo",
+   "text": "Reply with one word: OK."
+  },
+  {
+   "ts": "2026-08-25T08:43:46",
+   "kind": "task_completed",
+   "agent_id": "Codex_16_Ruby",
+   "task_id": "codex_16_ruby-integration-demo",
+   "text": "[MOCK] Response to: [MY MEMORY Codex_16_Ruby] (goal: integration-demo-10) my recent activity:\n  2026-08-25T08:38:17 task_started: [SOCIAL REPLY 1/3] Codex_07_Iris (Codex_07_Iris) sent YOU a direct message: \"Thanks Ruby! \nOffline mode: DeepSeek API not reachable. The agent loop and IPP pipeline execu",
+   "tokens": 10,
+   "status": "completed"
+  }
+ ]
+}
